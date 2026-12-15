@@ -4,14 +4,15 @@ description: The map next to the conversation. Show, explore, audit, map and per
 template: splash
 hero:
   tagline: The map next to the conversation. Show, explore, audit, map and personalize MapVX maps from Claude Code, with drafts that MapVX staff approve.
-  # Relative on purpose: Starlight does not add the base to hero links, and this page is the
-  # site's root, so `get-started/app/` resolves under /claude-plugin/ and under a preview alike.
+  # Root-relative to the site, like every other link: src/routeData.ts adds the base, which
+  # Starlight does not do for hero links. Never relative: this page is also served without the
+  # final slash, where `get-started/app/` would resolve outside /claude-plugin/.
   actions:
     - text: Install in the desktop app
-      link: get-started/app/
+      link: /en/get-started/app/
       icon: right-arrow
     - text: Install in the console
-      link: get-started/terminal/
+      link: /en/get-started/terminal/
       variant: minimal
 ---
 

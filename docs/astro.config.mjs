@@ -3,8 +3,8 @@
 //
 // DOCS_BASE picks where it lives: /claude-plugin/ (default, what main publishes) or
 // /develop/claude-plugin/ (a preview). Every internal link is written root-relative to the site
-// (`/guides/security/`) and gets the base here, in the sidebar and in the content (rehypeBase), so
-// the same sources serve both places.
+// (`/guides/security/`) and gets the base here, in the sidebar, in the content (rehypeBase) and in
+// the home page's buttons (src/routeData.ts), so the same sources serve both places.
 import starlight from "@astrojs/starlight"
 import { defineConfig } from "astro/config"
 import { readFileSync } from "node:fs"
@@ -63,6 +63,7 @@ export default defineConfig({
       },
       customCss: ["./src/styles/mapvx.css"],
       components: { SiteTitle: "./src/components/SiteTitle.astro" },
+      routeMiddleware: "./src/routeData.ts",
       social: [
         {
           icon: "github",
