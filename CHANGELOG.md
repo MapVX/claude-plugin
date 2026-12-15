@@ -2,6 +2,12 @@
 
 Every version of the `mapvx` plugin. semantic-release writes each new section from the commits on `main`; the sections up to 0.7.0 were written by hand.
 
+## [0.15.0](https://github.com/MapVX/claude-plugin/compare/v0.14.1...v0.15.0) (2026-12-15)
+
+### Features
+
+* **connector:** support the new connector tools and document their flows ([0d43a15](https://github.com/MapVX/claude-plugin/commit/0d43a156d8851a0548f9ab4aaa068cdb2f98b67d))
+
 ## 0.14.1 (2026-12-10)
 
 ### Bug Fixes

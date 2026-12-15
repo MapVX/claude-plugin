@@ -1,6 +1,6 @@
 {
   "name": "mapvx",
-  "version": "0.14.1",
+  "version": "0.15.0",
   "description": "Show MapVX maps and places on a real map next to the conversation, audit a map's content, show routes, draft MapVX content through the agent connector, and get help with the MapVX web SDK.",
   "author": {
     "name": "MapVX"
