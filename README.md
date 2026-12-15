@@ -341,8 +341,8 @@ then `claude plugin update mapvx@mapvx`.
 
 The CI (`.github/workflows/ci.yml`) runs on every push and pull request: lint, format, types, tests
 with coverage, and a check that the committed `plugin/dist` and `plugin/viewer/vendor` are what the
-sources build to. It then sends the analysis to SonarQube (`sonar-project.properties`, project
-`MapVX_mapvx-claude-plugin` on `sonarqube.mapvx.app`) when the repository has a `SONAR_TOKEN`
+sources build to. It then sends the analysis to SonarQube (the project in
+`sonar-project.properties`, on `sonarqube.mapvx.app`) when the repository has a `SONAR_TOKEN`
 secret; the quality gate lives in SonarQube and does not block the CI.
 
 To work on the page without Claude Code:
