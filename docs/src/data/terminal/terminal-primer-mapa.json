@@ -1,0 +1,13 @@
+{
+  "id": "terminal-primer-mapa",
+  "cwd": "~/proyecto",
+  "isolated": false,
+  "capturedAt": "2026-12-04T15:55:52.293Z",
+  "steps": [
+    {
+      "command": "claude -p \"Muéstrame el mapa de ETM Day\" --allowedTools \"mcp__plugin_mapvx_viewer__*\"",
+      "output": "Para mostrarte ETM Day necesito que primero abras el visor de MapVX. Todavía no está abierto, así que aún no busqué el mapa.\n\n1. **Abre este enlace en tu navegador:**\n   http://localhost:47822/#…\n   El enlace es solo para ti y se usa para abrir el visor. No lo compartas.\n2. **Si te lo pide, inicia sesión** con tu cuenta de MapVX (Google o correo y contraseña). Se hace en el visor, nunca en este chat.\n3. Si ETM Day no aparece en la lista de mapas, **elige su cliente** en el selector del encabezado del visor.\n\nAvísame cuando esté abierto y yo busco ETM Day y lo cargo.\n",
+      "exitCode": 0
+    }
+  ]
+}

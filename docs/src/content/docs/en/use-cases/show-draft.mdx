@@ -1,0 +1,79 @@
+---
+title: Show where a store will go before publishing it
+description:
+  "A store that is still a draft, as a pin in the viewer and in the chat, to review it before
+  publishing."
+---
+
+import { Aside, CardGrid, LinkCard } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+import Shot from "../../../../components/Shot.astro"
+import pin from "../../../../assets/capturas/borrador-pin.jpg"
+import chat from "../../../../assets/capturas/borrador-chat.jpg"
+
+The viewer shows the same thing visitors see: the published content. A store that was just loaded
+isn't published yet, so it doesn't show up. To review it before publishing, Claude reads the draft
+with the connector and puts a pin at its position, with a label that says it's a draft.
+
+It helps the content team or MapVX staff confirm that a new store ended up in the right spot before
+asking to publish. The example uses Heladería Polar, a made-up store in “QA Prod 26-11”, a MapVX
+test map.
+
+<Chat>
+  <User>Where will the Heladería Polar we loaded yesterday in QA Prod 26-11 go?</User>
+  <Action run="completar-ficha" />
+  <Action run="borrador-plano" />
+  <Action run="borrador-pin" />
+  <Action run="borrador-chat" />
+  <Claude>
+    **Heladería Polar** is an unpublished draft, on the *Second QA* floor. I put a pin at its
+    position, over that floor's editor draft: it sits inside its store's shape, in the floor's
+    southwest corner, south of the elevator. I left you the same map here in the chat.
+
+    Since it's a draft, it doesn't show up in the viewer's list of places and visitors don't see it.
+
+  </Claude>
+</Chat>
+
+<Shot
+  src={pin}
+  alt="A blue pin with the label Heladería Polar (borrador), inside the Heladería Polar store, on the second floor's draft with its four stores, the elevator, the stairs and the route network"
+  caption="The pin in the viewer, over the floor's draft: the stores, the elevator, the stairs and the route network."
+/>
+
+<Shot
+  src={chat}
+  alt="The same map inside the chat, with the second floor's draft and the pin Heladería Polar (borrador)"
+  caption="The same map in the desktop app's chat."
+/>
+
+<Aside type="note" title="Why a pin and not the store">
+  The viewer draws the map with the SDK, which only returns what is published. That's why a draft is
+  shown as a separate pin. When the store is published, it appears on the map with its icon and its
+  shape, and the pin is no longer needed. In this example, “QA Prod 26-11” isn't published: the
+  viewer opens another MapVX map in the same building and draws the draft and the pin on top.
+</Aside>
+
+## If the pin is in the wrong spot
+
+Say where it should go (“it's across from the stairs, not next to the elevator”). A store's position
+is changed in the portal, in its record. If the store has a shape in the map editor, Claude can
+propose moving it with a preview, as in the example on [mapping a floor](/en/use-cases/map-a-floor/).
+
+## Next
+
+<CardGrid>
+  <LinkCard
+    title="Load the new stores"
+    description="A spreadsheet checked and saved as drafts."
+    href="/en/use-cases/load-stores/"
+  />
+  <LinkCard
+    title="Find and show places"
+    description="The published places, by name or category."
+    href="/en/use-cases/find-places/"
+  />
+</CardGrid>

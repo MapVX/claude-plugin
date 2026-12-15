@@ -1,0 +1,108 @@
+---
+title: Solución de problemas
+description: El viewer no responde, una tarea falla por tiempo, un 403, la versión de Node y otros problemas comunes, con su solución.
+---
+
+import { Aside, LinkCard, Steps, Tabs, TabItem } from "@astrojs/starlight/components"
+
+Casi todos los problemas del plugin tienen una de tres causas: el viewer no está a la vista, tu
+cuenta no tiene acceso a algo, o el `node` que encuentra Claude Code es viejo. Cada sección empieza
+con el mensaje que vas a ver (en inglés, como lo devuelve el plugin) y sigue con qué hacer.
+
+## El viewer no responde
+
+> The viewer did not answer in time. It may be hidden: a hidden pane or tab cannot draw the map.
+
+Casi siempre significa que **el viewer está oculto**. Un navegador no le da cuadros de animación a
+una pestaña o un panel que no se ve, y el mapa espera uno para dibujarse. Cada pedido espera 10
+segundos (60 si carga un mapa) y después falla. Un timeout **no** significa que falten datos.
+
+<Tabs>
+  <TabItem label="App de escritorio">
+    Abre el Browser pane (Cmd+Shift+B en macOS, Ctrl+Shift+B en Windows) con la pestaña del viewer
+    al frente, y revisa que la ventana de Claude no esté minimizada ni tapada por otra. Después,
+    pídele a Claude que lo intente otra vez.
+  </TabItem>
+  <TabItem label="Terminal">
+    Deja la pestaña del viewer al frente en tu navegador, en una ventana visible. Después, pídele a
+    Claude que lo intente otra vez.
+  </TabItem>
+</Tabs>
+
+## «The viewer is not open»
+
+> The viewer is not open. Call viewer_open and open the address it returns.
+
+No hay ninguna página del viewer conectada. Pídele a Claude que abra el viewer, o escribe `/mapvx`,
+y abre el enlace completo, con su `#k=…` al final. Si abres el viewer en dos pestañas, los pedidos
+van a la más nueva: cierra la otra.
+
+## Un enlace viejo no funciona
+
+La launch key cambia cada vez que arranca el viewer, es decir, en cada sesión de Claude Code. Un
+enlace de otra sesión no sirve; pídele uno nuevo a Claude.
+
+## 403: «refused this account»
+
+El acceso del plugin es el de tu cuenta del portal. Este cuadro resume los mensajes que puedes ver:
+
+| Mensaje                                                   | Qué significa                                                                         |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `The MapVX portal refused this account (403).`            | El portal no reconoce la cuenta para el viewer. Revisa en el portal que tu usuario esté activo. |
+| `This account may not compute routes on this map (403).`  | Tu cuenta no puede calcular rutas en ese mapa.                                        |
+| `…: the configuration of maps is for MapVX staff`         | La personalización de kioscos y QR es solo para el staff de MapVX.                    |
+| `…: this account cannot open that maps group`             | No tienes acceso a ese grupo de mapas del editor.                                     |
+
+Claude no busca cómo rodear un 403. Pide el acceso a quien administra el cliente en el portal. Las
+métricas de uso, además, necesitan que el cliente tenga la analítica activa (salvo para el staff);
+si no la tiene, la respuesta es un error en vez de números.
+
+## Node.js
+
+> mapvx viewer: Node.js 20 or later is required, but "node" resolved to 18.x.
+
+El viewer corre con el `node` del `PATH` con el que Claude Code inicia programas, que puede no ser
+el de tu terminal.
+
+<Steps>
+
+1. Comprueba la versión con `node --version`. Tiene que ser 20 o posterior.
+
+2. Si usas nvm, fnm o asdf, deja una versión 20 o posterior como predeterminada (por ejemplo,
+   `nvm alias default 22`). El viewer no ve la versión fijada por un proyecto.
+
+3. Escribe `/mcp`. Si `plugin:mapvx:viewer` aparece con error, reconéctalo ahí o abre una sesión
+   nueva.
+
+</Steps>
+
+## Pide iniciar sesión otra vez
+
+La sesión del viewer se guarda en el navegador, para su dirección exacta. Si cambiaste el puerto, o
+el 47821 estaba ocupado y el viewer usó otro (prueba los nueve siguientes), la dirección es otra y
+hay que iniciar sesión de nuevo. Para no repetirlo, deja el puerto fijo en la
+[configuración](/reference/configuration/).
+
+## Los widgets no aparecen en el chat
+
+Solo la [app de escritorio](/get-started/app-and-terminal/) dibuja el mapa, las métricas y el kiosco dentro
+del chat; en la terminal llegan como texto. Si estás en la app y no aparecen después de actualizar
+el plugin, abre una sesión nueva: cada sesión guarda las páginas de los widgets de cuando empezó.
+
+## Un cambio publicado no aparece
+
+El viewer muestra lo publicado tal como lo sirve el SDK, y eso puede tardar unos minutos. Los
+borradores no aparecen nunca en el viewer, porque los lee el conector; para ver dónde iría un
+borrador, pídele a Claude que lo marque con un pin.
+
+## No aparece el conector
+
+Autorízalo en `/mcp` (ver [Autorizar el conector](/get-started/connector/)). Si ya lo habías hecho y
+actualizaste el plugin, vuelve a mirar `/mcp`: puede pedir la autorización otra vez.
+
+<Aside type="tip" title="¿Nada de esto?">
+  Escríbele a soporte de MapVX con lo que pediste, lo que respondió Claude y el mensaje de error. No
+  incluyas el enlace del viewer: lleva tu launch key.
+</Aside>
+
+<LinkCard title="Reporta un problema del plugin" description="Issues en el repositorio de GitHub." href="https://github.com/MapVX/claude-plugin/issues" />

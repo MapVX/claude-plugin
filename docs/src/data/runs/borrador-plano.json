@@ -1,0 +1,94 @@
+{
+  "id": "borrador-plano",
+  "tool": "viewer_show_layout",
+  "arguments": {
+    "group": "eb6f4642-75b3-4e0b-afec-36f842fd4cd0",
+    "floor": "1c0aea97-ee9e-4916-ac03-c3e00a665ac9"
+  },
+  "isError": false,
+  "text": "{\"group\":{\"id\":\"eb6f4642-75b3-4e0b-afec-36f842fd4cd0\",\"name\":\"QA Prod 26-11 editado\"},\"environment\":\"production\",\"map\":{\"id\":\"-Oisf_2DGZmIr0SU4-Bs\",\"title\":\"oficina\"},\"layoutFloor\":\"Second QA\",\"floors\":[{\"floorId\":\"b65795d7-65a6-4144-aa68-7c2001a33aef\",\"name\":\"Lobby QA\",\"level\":1,\"viewerFloor\":null,\"revision\":12,\"features\":21,\"byType\":{\"routePoint:stairs\":3,\"routePoint\":3,\"routePoint:elevator\":2,\"poi\":1,\"space\":9,\"wallThick\":1,\"stairs\":2},\"arcs\":4,\"plane\":{\"imageWidth\":1838,\"imageHeight\":4096,\"widthMeters\":14.1126029,\"rotationDeg\":47.20219202201014}},{\"floorId\":\"1c0aea97-ee9e-4916-ac03-c3e00a665ac9\",\"name\":\"Second QA\",\"level\":2,\"viewerFloor\":null,\"revision\":9,\"features\":16,\"byType\":{\"routePoint:stairs\":2,\"routePoint\":3,\"routePoint:elevator\":2,\"space\":7,\"stairs\":2},\"arcs\":4,\"plane\":{\"imageWidth\":1200,\"imageHeight\":800,\"widthMeters\":60,\"rotationDeg\":0}},{\"floorId\":\"1979fcb0-3dd5-44c6-8e98-39249dd53148\",\"name\":\"Rooftop QA\",\"level\":3,\"viewerFloor\":null,\"revision\":3,\"features\":1,\"byType\":{\"routePoint:stairs\":1},\"arcs\":0,\"plane\":{\"imageWidth\":1000,\"imageHeight\":700,\"widthMeters\":60,\"rotationDeg\":0}}],\"note\":\"Second QA is not a floor of oficina: it is drawn at its own position over the floor on screen. Choose layout floors with `floor`.\",\"reminder\":\"This is the saved editor draft, not what visitors see. Pass each floor's revision to the connector's layout writes.\"}",
+  "structuredContent": {
+    "group": {
+      "id": "eb6f4642-75b3-4e0b-afec-36f842fd4cd0",
+      "name": "QA Prod 26-11 editado"
+    },
+    "environment": "production",
+    "map": {
+      "id": "-Oisf_2DGZmIr0SU4-Bs",
+      "title": "oficina"
+    },
+    "layoutFloor": "Second QA",
+    "floors": [
+      {
+        "floorId": "b65795d7-65a6-4144-aa68-7c2001a33aef",
+        "name": "Lobby QA",
+        "level": 1,
+        "viewerFloor": null,
+        "revision": 12,
+        "features": 21,
+        "byType": {
+          "routePoint:stairs": 3,
+          "routePoint": 3,
+          "routePoint:elevator": 2,
+          "poi": 1,
+          "space": 9,
+          "wallThick": 1,
+          "stairs": 2
+        },
+        "arcs": 4,
+        "plane": {
+          "imageWidth": 1838,
+          "imageHeight": 4096,
+          "widthMeters": 14.1126029,
+          "rotationDeg": 47.20219202201014
+        }
+      },
+      {
+        "floorId": "1c0aea97-ee9e-4916-ac03-c3e00a665ac9",
+        "name": "Second QA",
+        "level": 2,
+        "viewerFloor": null,
+        "revision": 9,
+        "features": 16,
+        "byType": {
+          "routePoint:stairs": 2,
+          "routePoint": 3,
+          "routePoint:elevator": 2,
+          "space": 7,
+          "stairs": 2
+        },
+        "arcs": 4,
+        "plane": {
+          "imageWidth": 1200,
+          "imageHeight": 800,
+          "widthMeters": 60,
+          "rotationDeg": 0
+        }
+      },
+      {
+        "floorId": "1979fcb0-3dd5-44c6-8e98-39249dd53148",
+        "name": "Rooftop QA",
+        "level": 3,
+        "viewerFloor": null,
+        "revision": 3,
+        "features": 1,
+        "byType": {
+          "routePoint:stairs": 1
+        },
+        "arcs": 0,
+        "plane": {
+          "imageWidth": 1000,
+          "imageHeight": 700,
+          "widthMeters": 60,
+          "rotationDeg": 0
+        }
+      }
+    ],
+    "note": "Second QA is not a floor of oficina: it is drawn at its own position over the floor on screen. Choose layout floors with `floor`.",
+    "reminder": "This is the saved editor draft, not what visitors see. Pass each floor's revision to the connector's layout writes."
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-13T19:50:55.687Z",
+  "ms": 523
+}

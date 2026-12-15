@@ -1,0 +1,59 @@
+---
+title: Show accessible routes between two places
+description: "A walking route between two places on your map, without stairs if you ask, with distance, time and steps, drawn in the viewer."
+---
+
+import { Aside, CardGrid, LinkCard } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+import Shot from "../../../../components/Shot.astro"
+import route from "../../../../assets/capturas/viewer-ruta-accesible.jpg"
+
+Ask for a route between two places, by name. Claude calculates it with the same routing engine your
+kiosks and your app use, and draws it in the viewer. If you say “without stairs”, “accessible” or
+“in a wheelchair”, it asks for the accessible route, the one designed for people with reduced
+mobility. The answer includes the distance, the walking time, the floors it crosses and the steps.
+
+It's useful to prepare directions before an event, to check that an accessible route really exists,
+or to answer “how does someone get from the parking lot to the auditorium?” in a meeting.
+
+This is a real session on **ETM Day!**.
+
+<Chat>
+  <User>How do I get from Acceso Sector Oriente to the MapVX booth without stairs?</User>
+  <Action run="ventas-ruta-accesible" />
+  <Claude>
+    The accessible route from **Acceso Sector Oriente** to the **MapVX** booth is 273 m, about 3
+    minutes on foot, without changing levels. It has 12 segments; it's drawn in the viewer.
+  </Claude>
+</Chat>
+
+<Shot src={route} alt="The viewer draws the route in blue over ETM Day! from a green dot at Acceso Sector Oriente to the pin with the MapVX logo" caption="The route in the viewer: the green dot is the start and the pin with the logo is the destination." />
+
+## Routes between floors
+
+On a map with several floors, the answer tells you at which step you change floors and how: by
+stairs, escalator or elevator. With “without stairs”, Claude asks for the step-free route, which
+goes through elevators and ramps when the map has them. Read the steps in the answer: that's where
+you see where the floor change happens.
+
+<Aside type="tip" title="Stairs on the accessible route are a finding">
+  If the accessible route between two places goes through stairs, or doesn't show up, check in the
+  map editor that the elevators and ramps on that stretch are connected to the route network. It's
+  a fix to the map, not to the plugin.
+</Aside>
+
+## How to name places
+
+Name places as they appear in MapVX (“Acceso Sector Oriente”, “Baños Piso 2”) or by their code. If
+a name matches several places, Claude asks you which one before calculating. Distances and times are
+the ones MapVX returns: Claude doesn't estimate or round them on its own.
+
+## Next
+
+<CardGrid>
+  <LinkCard title="Check which paths they take" description="The routes your visitors ask for most, from where and to where." href="/en/use-cases/routes-taken/" />
+  <LinkCard title="Integrate routes into your app" description="The same route with the web SDK, with real ids." href="/en/use-cases/integrate-sdk/" />
+</CardGrid>

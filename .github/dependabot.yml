@@ -1,0 +1,13 @@
+# The workflows pin each action to a commit (a tag can be moved to other code); Dependabot proposes
+# the new commit when an action releases, with the version in the comment.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ":construction_worker: ci"
+    groups:
+      actions:
+        patterns: ["*"]

@@ -1,0 +1,14 @@
+{
+  "id": "carga-mapa",
+  "tool": "place_search",
+  "arguments": {
+    "map": "-P7P1F5MpLDnvEsbiuSZ",
+    "limit": 100
+  },
+  "isError": false,
+  "text": "{\"message\":\"0 place(s) in QA Prod 26-11\",\"link\":\"https://mapvx.app/maps/sub-places/90cef168-d037-42f3-9c5d-4f94a5496926\",\"data\":{\"map\":{\"id\":\"90cef168-d037-42f3-9c5d-4f94a5496926\",\"firebaseId\":\"-P7P1F5MpLDnvEsbiuSZ\",\"name\":\"QA Prod 26-11\",\"clientId\":\"2ff9ee95-400a-4761-94c5-c868ca5d5e2b\"},\"items\":[],\"total\":0,\"limit\":100,\"offset\":0,\"hasMore\":false,\"nextOffset\":null}}",
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-11T20:36:00.548Z",
+  "ms": 0
+}

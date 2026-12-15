@@ -1,0 +1,121 @@
+---
+title: Debug an SDK map that doesn't load
+description:
+  "A blank map in your web app: Claude reads the console error, finds the cause and proposes the
+  change."
+---
+
+import { Aside, CardGrid, LinkCard, Steps, Tabs, TabItem } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+
+You integrated the MapVX web SDK (`@mapvx/web-js`) and the map comes up blank, with no error on
+screen. With the plugin, Claude knows the most common causes of a map that doesn't load and checks
+them in order: the console, the container, the credentials. You give it the error and your code, and
+it proposes the change.
+
+This example shows the two problems that cost the most time: the site's content security policy
+(CSP) and a signed-in map that is missing the client.
+
+## The security policy blocks the map
+
+The SDK draws with MapLibre, which creates a _worker_ from a `blob:` address. If the site's CSP
+doesn't allow it, the map stays empty and the only trace is an error in the console.
+
+<Chat>
+  <User>The MapVX map comes up blank in my Angular app. The console shows: “Refused to create a worker from 'blob:http://localhost:4200/…' because it violates the following Content Security Policy directive: "script-src 'self'"”.</User>
+  <Claude>
+    It's your site's CSP. MapLibre, which the SDK uses to draw, creates its *worker* from a `blob:`
+    address. Your policy has no `worker-src`, so the browser applies `script-src 'self'`, which
+    doesn't allow `blob:`, and the map never finishes loading.
+
+    Add `worker-src blob:` to the policy, in the same place where you define it (the `index.html` or
+    the server headers). If your policy can't allow `blob:`, the alternative is
+    `setMapLibreWorkerUrl()`, which loads the *worker* from a file on your site.
+
+  </Claude>
+</Chat>
+
+<Tabs>
+  <TabItem label="Before">
+    ```html
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; …">
+    ```
+  </TabItem>
+  <TabItem label="After">
+    ```html
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src blob:; …">
+    ```
+  </TabItem>
+</Tabs>
+
+## A signed-in map, without the client
+
+An app where people sign in with their MapVX account uses the SDK without an api key, with the
+session's token. There, each map needs its own token and something that tells it which style to load.
+
+<Chat>
+  <User>Now the map doesn't load and the console shows a 404 when requesting the style. I start the SDK with the user's token, without an api key.</User>
+  <Claude>
+    In that mode, `createMap` needs the `authToken` (the map does not inherit the SDK's) and one of
+    three options that say which style to load: `style`, `institutionId` (the id of the client that
+    owns the map) or `styleRef`. With the token alone the SDK cannot work out the map's style: it
+    asks for a generic base style and answers 404 when it cannot serve that either. Your code passes
+    none of the three, so add `institutionId`. If the map will change place or style after loading,
+    use `styleRef`.
+
+    Also add `onMapError`: if a credential can't read the style or a place, the error arrives right
+    away, with the HTTP code in `error.cause`, instead of leaving you waiting.
+
+  </Claude>
+</Chat>
+
+```typescript
+const sdk = initializeSDK("", { authToken })
+
+const map = sdk.createMap(container, {
+  parentPlaceId: mapId,
+  authToken, // the map does not inherit the SDK's token
+  institutionId, // the id of the client that owns the map (or styleRef, or style)
+  onMapReady: () => {
+    /* you can draw from here */
+  },
+  onMapError: (error) => console.error("The map did not load", error.cause),
+})
+```
+
+<Aside type="caution" title="Never paste an api key or a token">
+  To debug, give Claude the error message and your code, not your credentials. If the code has an
+  api key written in it, replace it with a configuration variable before sharing it.
+</Aside>
+
+## The order Claude follows
+
+<Steps>
+
+1. **The console.** A CSP error, a 403 on `/api/sdk/v2/` (the api key has no access to that map) or
+   a 404 on the style (a signed-in map has no `style`, `institutionId` or `styleRef`).
+
+2. **The container.** A hidden container or one with no height draws nothing. After showing it or
+   changing its size, call `map.resize()`.
+
+3. **The viewer.** If the plugin's viewer shows the same map, the data is fine and the problem is in
+   the integration.
+
+</Steps>
+
+## Next
+
+<CardGrid>
+  <LinkCard
+    title="Integrate your map into your app"
+    description="The web SDK with real ids from your map."
+    href="/en/use-cases/integrate-sdk/"
+  />
+  <LinkCard
+    title="SDK skill"
+    description="What Claude knows about the web SDK."
+    href="/en/reference/skills/sdk-integration/"
+  />
+</CardGrid>

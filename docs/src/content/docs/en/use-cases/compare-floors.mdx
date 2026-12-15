@@ -1,0 +1,64 @@
+---
+title: Compare your map's floors
+description: "What kind of stores each floor has, in a table, to plan where offerings are missing."
+---
+
+import { Aside, CardGrid, LinkCard } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+
+To plan a season, a sales team wants to know what each floor offers: where the services are, where
+to eat, which floor has little variety. Claude reads the map's places with their floor and category,
+and answers with a table, without filling the conversation with lists.
+
+The example uses the ten made-up stores in “QA Prod 26-11”, a MapVX test map with three floors. They
+are still drafts, so Claude reads them with the connector.
+
+<Chat>
+  <User>What kind of stores does each floor of QA Prod 26-11 have? Where is food missing?</User>
+  <Action run="comparar-lugares" />
+  <Claude>
+    **QA Prod 26-11** has 10 stores, all unpublished drafts:
+
+    | Floor | Stores | Categories |
+    | --- | --- | --- |
+    | Lobby QA | 4 | Cafeteria, Pharmacy, Optical Shop, Newsstand |
+    | Second QA | 4 | Bookstore, Clothing Store, Ice Cream Shop, Salon / Barbershop |
+    | Rooftop QA | 2 | Restaurants, Cafeteria and Ice Cream Parlors (both) |
+
+    There is food on all three floors, but different kinds: on the Lobby only a café, on the second
+    floor only the ice cream shop, and both restaurants are on the Rooftop. The services (pharmacy
+    and optical shop) are all on the Lobby.
+
+  </Claude>
+</Chat>
+
+<Aside type="tip" title="On a large published map">
+  With hundreds of places, Claude hands the comparison to the map expert agent, which reads all the
+  published places in its own context and returns only the table. That way the conversation doesn't
+  fill up with data. See the [agent](/en/reference/agent/).
+</Aside>
+
+## Other useful questions
+
+Compare two maps from the same client (“which categories does the north mall have that the south one
+doesn't?”), or a floor before and after a season. Ask it to highlight in the viewer the places of
+one category on a floor, to see them on the map. The counts are from the moment Claude reads the
+map: if someone publishes changes, ask for the comparison again.
+
+## Next
+
+<CardGrid>
+  <LinkCard
+    title="Find and show places"
+    description="Highlight in the viewer the places of a category."
+    href="/en/use-cases/find-places/"
+  />
+  <LinkCard
+    title="Audit your map"
+    description="Places with no shape, no category or duplicated."
+    href="/en/use-cases/audit-map/"
+  />
+</CardGrid>

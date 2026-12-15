@@ -1,0 +1,77 @@
+---
+title: Get usage data for your products
+description: "Sessions, interactions, routes and users of your kiosks, your web, your QR and your SDK, with a chart by day, by asking in the chat."
+---
+
+import { Aside, CardGrid, LinkCard, Tabs, TabItem } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+import Shot from "../../../../components/Shot.astro"
+import metrics from "../../../../assets/capturas/widget-metricas.jpg"
+
+How much is your map used, and from where? Ask in the conversation, the way you would ask someone
+on your team. Claude reads MapVX analytics for the period you ask for, compares it with the previous
+period and answers with the numbers that matter. In the desktop app, the answer is drawn in the chat
+as a panel: indicators, a chart by day and a table by product, ready to copy into a report or show
+in a meeting.
+
+<Aside type="note" title="Sample data">
+  A client's metrics belong to them, so this page uses **made-up data** for a “Mapa de ejemplo”.
+  They have the same shape as a real answer, and the panel is the same one the desktop app draws.
+</Aside>
+
+<Chat>
+  <User>How did the map do this quarter? Show me in charts</User>
+  <Action run="marketing-metricas" />
+  <Claude>
+    From September 1 to November 30, the map had 6377 sessions (+29.2% over the previous three
+    months), 17,409 interactions and 1018 routes. Kiosks account for half of the sessions (3285),
+    followed by the web (1902), the QR (719) and the web SDK (471). The peak from October 14 to 16
+    matches the event. Here is the summary with the chart by day.
+  </Claude>
+</Chat>
+
+<Shot src={metrics} alt="A usage summary with sample data: indicators for sessions, interactions, routes and users, a chart of sessions by day with a peak in mid-October and a table by source" caption="The usage summary, as the desktop app draws it (sample data)." />
+
+## How to read the summary
+
+A **session** is a visit to the map on a product: someone who uses a kiosk, opens the web or scans
+the QR. **Interactions** are what they do during that visit (search, open a place, change floors),
+and **routes** are the directions they asked for. Each percentage compares with the previous period
+of the same length: a quarter against the previous quarter, a month against the previous month.
+Kiosks don't count users, because many people share them, so they show up in the table with “—”.
+Analytics is updated once a day, and days are counted in Chile time: today's data shows up
+tomorrow.
+
+## Questions that work
+
+<Tabs>
+  <TabItem label="A period">
+    “How many sessions did the kiosks have in November?” or “how did we do the week of the event?”.
+    Claude takes the dates you give; if you give none, it uses the last 30 days and tells you so.
+  </TabItem>
+  <TabItem label="Compare">
+    “Compare the web and the QR since the event started” or “did kiosk usage go up after we moved
+    it?”. Claude answers with both numbers and the difference.
+  </TabItem>
+  <TabItem label="Find the peak">
+    “Which day had the most usage on the map this month?”. Claude reads the sessions by day and
+    tells you which one it was.
+  </TabItem>
+</Tabs>
+
+## Who can see it
+
+MapVX staff can see the metrics for any client, and a client's accounts can see them for their own
+client if it has analytics turned on. If your client doesn't have it, the answer is an error instead
+of numbers: ask your MapVX contact for it. In the terminal, the answer comes as text, without the
+panel, and Claude sums it up in a table.
+
+## Next
+
+<CardGrid>
+  <LinkCard title="Find out what your users search for" description="The most searched and what can't be found." href="/en/use-cases/searches/" />
+  <LinkCard title="Check which paths they take" description="The most requested routes, from where and to where." href="/en/use-cases/routes-taken/" />
+</CardGrid>

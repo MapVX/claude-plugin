@@ -1,0 +1,11 @@
+---
+import Page from "../../../components/reference/pages/ToolPage.astro"
+import { reference, type Tool } from "../../../lib/reference"
+
+export const getStaticPaths = () =>
+  reference.tools.map((tool) => ({ params: { name: tool.name }, props: { tool } }))
+
+const { tool } = Astro.props as { tool: Tool }
+---
+
+<Page tool={tool} lang="es" />

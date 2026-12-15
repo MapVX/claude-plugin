@@ -1,0 +1,56 @@
+{
+  "id": "carga-pines",
+  "tool": "viewer_add_markers",
+  "prompt": "Muéstrame en el mapa dónde quedan los del segundo piso",
+  "arguments": {
+    "markers": [
+      {
+        "lat": -33.4251394,
+        "lng": -70.6175525,
+        "label": "Librería Páginas"
+      },
+      {
+        "lat": -33.4251394,
+        "lng": -70.6172525,
+        "label": "Tienda Lana Sur"
+      },
+      {
+        "lat": -33.4252794,
+        "lng": -70.6175525,
+        "label": "Heladería Polar"
+      },
+      {
+        "lat": -33.4252794,
+        "lng": -70.6172525,
+        "label": "Barbería Norte"
+      }
+    ]
+  },
+  "isError": false,
+  "text": "{\"added\":[{\"id\":\"1AD965DC77\",\"floor\":\"every floor\"},{\"id\":\"DC78833879\",\"floor\":\"every floor\"},{\"id\":\"ABB097C3CC\",\"floor\":\"every floor\"},{\"id\":\"506B0CE0E2\",\"floor\":\"every floor\"}],\"total\":4}",
+  "structuredContent": {
+    "added": [
+      {
+        "id": "1AD965DC77",
+        "floor": "every floor"
+      },
+      {
+        "id": "DC78833879",
+        "floor": "every floor"
+      },
+      {
+        "id": "ABB097C3CC",
+        "floor": "every floor"
+      },
+      {
+        "id": "506B0CE0E2",
+        "floor": "every floor"
+      }
+    ],
+    "total": 4
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-11T21:20:04.373Z",
+  "ms": 6
+}

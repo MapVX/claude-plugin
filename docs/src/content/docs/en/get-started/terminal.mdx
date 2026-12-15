@@ -1,0 +1,128 @@
+---
+title: Install in the console
+description: Install the MapVX plugin in Claude Code from the terminal, with the MapVX marketplace, and configure it.
+---
+
+import { Aside, CardGrid, LinkCard, Steps, Tabs, TabItem } from "@astrojs/starlight/components"
+import Terminal from "../../../../components/Terminal.astro"
+
+The plugin is installed from the MapVX marketplace, which lives in the
+[`MapVX/claude-plugin`](https://github.com/MapVX/claude-plugin) repository. It takes two
+commands: one adds the marketplace and the other installs the plugin. What you install in the
+terminal is also available in the [desktop app](/en/get-started/app/) and in VS Code, because all three
+read the same Claude Code configuration (`~/.claude`).
+
+## Before you start
+
+You need **Claude Code** installed and signed in (if `claude --version` answers, it is
+ready) and **Node.js 20 or later** in the `PATH`. Claude Code does not need Node, but the plugin's
+viewer runs with `node` on your machine; check it with `node --version`. To clone the marketplace,
+the machine needs `git` and access to `github.com`. Finally, you need a **MapVX portal
+account** to [sign in to the viewer](/en/get-started/sign-in/).
+
+<Aside type="caution" title="nvm, fnm or asdf">
+  Claude Code starts the viewer with the `node` from its own `PATH`, which may not be the one in your
+  project. Set version 20 or later as the default (for example, `nvm alias default
+  22`) so the viewer finds it.
+</Aside>
+
+## Install
+
+<Steps>
+
+1. Add the MapVX marketplace. You only do this once per machine:
+
+   ```bash
+   claude plugin marketplace add MapVX/claude-plugin
+   ```
+
+2. Install the plugin. `mapvx@mapvx` is the `mapvx` plugin from the `mapvx` marketplace:
+
+   ```bash
+   claude plugin install mapvx@mapvx
+   ```
+
+3. Start a new session with `claude`. If you already had one open, type `/reload-plugins`.
+
+4. Ask Claude for a map, or type `/mapvx`. Claude gives you the viewer link so you can open it
+   in your browser and [sign in](/en/get-started/sign-in/). The first time you ask for a change,
+   [authorize the connector](/en/get-started/connector/) in `/mcp`.
+
+</Steps>
+
+This is what it looks like in a freshly created Claude Code configuration (captured with Claude Code 2.1.332):
+
+<Terminal log="instalacion-consola" only={[1, 2, 4]} title="Installing from scratch" />
+
+The three options shown as *not yet set* are optional and already have a default value:
+production, Spanish and port 47821.
+
+## From an open session
+
+Inside Claude Code you can do the same with slash commands. In a session, `/plugin install`
+opens the plugins panel on the `mapvx` entry, where you choose the installation scope (just
+you, this project or this directory). `/plugin` with no arguments opens the same panel, with its
+*Discover*, *Installed*, *Marketplaces* and *Errors* tabs.
+
+```text
+/plugin marketplace add MapVX/claude-plugin
+/plugin install mapvx@mapvx
+```
+
+## Configure
+
+The plugin has three options: the MapVX **environment** (production or staging), the **language** of
+place names and map labels, and the viewer's **port**. All three are optional, and
+changes apply in the next session. Each one is described in
+[Configuration](/en/reference/configuration/).
+
+<Tabs>
+  <TabItem label="View the configuration">
+    From the terminal, this command shows the options and whether they are set:
+
+    ```bash
+    claude plugin configure mapvx@mapvx
+    ```
+  </TabItem>
+  <TabItem label="Change it">
+    In a Claude Code session, open the options form with:
+
+    ```text
+    /plugin configure mapvx@mapvx
+    ```
+
+    It is also in `/plugin` → *Installed* → `mapvx` → *Configure options*.
+  </TabItem>
+</Tabs>
+
+<Aside type="tip" title="Keep the port fixed">
+  The browser saves the viewer session per address. If the port changes, the address changes,
+  and you have to sign in again.
+</Aside>
+
+## Update
+
+When a new version of the plugin comes out, update the marketplace and then the plugin:
+
+```bash
+claude plugin marketplace update mapvx
+claude plugin update mapvx@mapvx
+```
+
+The new version loads in the next session, or with `/reload-plugins`. For marketplaces that are not
+from Anthropic, automatic updates are off by default; you can turn them on in `/plugin` →
+*Marketplaces*. After updating, check `/mcp`: the connector may ask you to authorize it
+again.
+
+## Uninstall
+
+`claude plugin uninstall mapvx@mapvx` removes the plugin, and `claude plugin marketplace remove mapvx`
+removes the marketplace. The viewer session stays saved in your browser until you sign out from
+the account menu, or clear the site data for `localhost`.
+
+## Next
+
+<CardGrid>
+  <LinkCard title="Sign in to the viewer" description="Your portal account, on the viewer's page." href="/en/get-started/sign-in/" />
+  <LinkCard title="What you see in the terminal and in the app" description="The viewer in your browser, and the widgets as text." href="/en/get-started/app-and-terminal/" />
+</CardGrid>

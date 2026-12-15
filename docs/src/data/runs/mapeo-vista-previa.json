@@ -1,0 +1,187 @@
+{
+  "id": "mapeo-vista-previa",
+  "tool": "viewer_layout_preview",
+  "arguments": {
+    "floor": "Piso 8",
+    "features": [
+      {
+        "type": "space",
+        "spaceKind": "room",
+        "name": "Sala Andes",
+        "pixels": [
+          [
+            40,
+            40
+          ],
+          [
+            400,
+            40
+          ],
+          [
+            400,
+            290
+          ],
+          [
+            40,
+            290
+          ]
+        ]
+      },
+      {
+        "type": "space",
+        "spaceKind": "room",
+        "name": "Baño",
+        "pixels": [
+          [
+            1080,
+            40
+          ],
+          [
+            1260,
+            40
+          ],
+          [
+            1260,
+            290
+          ],
+          [
+            1080,
+            290
+          ]
+        ],
+        "placeId": "73f145e3-c315-4c01-ba99-5ed3efc062fc"
+      },
+      {
+        "type": "door",
+        "pixels": [
+          [
+            1130,
+            290
+          ]
+        ],
+        "category": "entrance",
+        "storeOf": "#4"
+      }
+    ],
+    "edges": [
+      {
+        "a": "#18",
+        "b": "#19",
+        "direction": "two-ways",
+        "reducedMobility": true
+      },
+      {
+        "a": "#19",
+        "b": "#20",
+        "direction": "two-ways",
+        "reducedMobility": true
+      }
+    ]
+  },
+  "isError": false,
+  "text": "{\"group\": {\"id\": \"fa163f32-55f8-5241-abe9-f447f0d21b3f\", \"name\": \"oficina\"}, \"floor\": {\"floorId\": \"0bc0b1dd-b225-4ab1-a7d5-0322adf50603\", \"name\": \"Piso 8\", \"revision\": 0}, \"written\": false, \"features\": [{\"type\": \"space\", \"points\": [{\"lat\": -33.4252295, \"lng\": -70.6176515}, {\"lat\": -33.4251703, \"lng\": -70.6175841}, {\"lat\": -33.4252093, \"lng\": -70.6175348}, {\"lat\": -33.4252686, \"lng\": -70.6176022}], \"name\": \"Sala Andes\", \"properties\": {\"spaceKind\": \"room\"}}, {\"type\": \"space\", \"points\": [{\"lat\": -33.4250584, \"lng\": -70.6174569}, {\"lat\": -33.4250288, \"lng\": -70.6174232}, {\"lat\": -33.4250678, \"lng\": -70.617374}, {\"lat\": -33.4250974, \"lng\": -70.6174076}], \"name\": \"Baño\", \"placeId\": \"73f145e3-c315-4c01-ba99-5ed3efc062fc\", \"properties\": {\"spaceKind\": \"room\"}}, {\"type\": \"door\", \"points\": [{\"lat\": -33.4250892, \"lng\": -70.6173983}], \"properties\": {\"category\": \"entrance\", \"storeId\": \"73f145e3-c315-4c01-ba99-5ed3efc062fc\"}}], \"edges\": [{\"a\": \"#18\", \"b\": \"#19\", \"direction\": \"two-ways\", \"reducedMobility\": true, \"rampAccess\": false, \"autoMessages\": true}, {\"a\": \"#19\", \"b\": \"#20\", \"direction\": \"two-ways\", \"reducedMobility\": true, \"rampAccess\": false, \"autoMessages\": true}], \"errors\": [], \"warnings\": [], \"note\": \"Nothing was saved: this is drawn in orange in the viewer only. Show the person; on a yes, send `features` as they are to layout_features_upsert {group, floor, revision}, then `edges` to layout_edges_upsert with the revision it answers, replacing each #k with the id of feature k in its answer.\"}",
+  "structuredContent": {
+    "group": {
+      "id": "fa163f32-55f8-5241-abe9-f447f0d21b3f",
+      "name": "oficina"
+    },
+    "floor": {
+      "floorId": "0bc0b1dd-b225-4ab1-a7d5-0322adf50603",
+      "name": "Piso 8",
+      "revision": 0
+    },
+    "written": false,
+    "features": [
+      {
+        "type": "space",
+        "points": [
+          {
+            "lat": -33.4252295,
+            "lng": -70.6176515
+          },
+          {
+            "lat": -33.4251703,
+            "lng": -70.6175841
+          },
+          {
+            "lat": -33.4252093,
+            "lng": -70.6175348
+          },
+          {
+            "lat": -33.4252686,
+            "lng": -70.6176022
+          }
+        ],
+        "name": "Sala Andes",
+        "properties": {
+          "spaceKind": "room"
+        }
+      },
+      {
+        "type": "space",
+        "points": [
+          {
+            "lat": -33.4250584,
+            "lng": -70.6174569
+          },
+          {
+            "lat": -33.4250288,
+            "lng": -70.6174232
+          },
+          {
+            "lat": -33.4250678,
+            "lng": -70.617374
+          },
+          {
+            "lat": -33.4250974,
+            "lng": -70.6174076
+          }
+        ],
+        "name": "Baño",
+        "placeId": "73f145e3-c315-4c01-ba99-5ed3efc062fc",
+        "properties": {
+          "spaceKind": "room"
+        }
+      },
+      {
+        "type": "door",
+        "points": [
+          {
+            "lat": -33.4250892,
+            "lng": -70.6173983
+          }
+        ],
+        "properties": {
+          "category": "entrance",
+          "storeId": "73f145e3-c315-4c01-ba99-5ed3efc062fc"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "a": "#18",
+        "b": "#19",
+        "direction": "two-ways",
+        "reducedMobility": true,
+        "rampAccess": false,
+        "autoMessages": true
+      },
+      {
+        "a": "#19",
+        "b": "#20",
+        "direction": "two-ways",
+        "reducedMobility": true,
+        "rampAccess": false,
+        "autoMessages": true
+      }
+    ],
+    "errors": [],
+    "warnings": [],
+    "note": "Nothing was saved: this is drawn in orange in the viewer only. Show the person; on a yes, send `features` as they are to layout_features_upsert {group, floor, revision}, then `edges` to layout_edges_upsert with the revision it answers, replacing each #k with the id of feature k in its answer."
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-09T19:08:29.248Z",
+  "ms": 10,
+  "excerpt": true
+}

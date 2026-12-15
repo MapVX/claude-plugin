@@ -1,0 +1,546 @@
+{
+  "id": "marketing-kiosco",
+  "tool": "viewer_appearance",
+  "prompt": "¿Cómo se ve hoy el kiosco de ETM Day?",
+  "arguments": {
+    "product": "totem"
+  },
+  "isError": false,
+  "text": "Personalization of ETM Day! (kiosk).\n{\"map\":{\"id\":\"-O8b2HffXkbfjbZEObLh\",\"title\":\"ETM Day!\"},\"place\":\"-O8b2HffXkbfjbZEObLh\",\"product\":\"totem\",\"products\":{\"totem\":{\"layer\":\"14ab379b-e1bf-4f63-9300-e0bfa708a3b3\",\"themeFrom\":null,\"unpublishedDraft\":false,\"draftHash\":null,\"overriddenByVariant\":false,\"settings\":{\"colors\":{\"primary\":\"#0C0C0C\",\"secondary\":\"#276EF1\",\"icons\":\"#667085\"},\"layout\":{\"columns\":3,\"rows\":3,\"horizontalGap\":7,\"verticalGap\":7,\"cornerRadius\":7,\"borderWidth\":1,\"innerSpacing\":4,\"mapControls\":{\"floorSelector\":{\"spot\":\"top-left\",\"orientation\":\"vertical\"},\"mapButtons\":{\"spot\":\"top-right\"}}},\"icons\":{\"mapIconSource\":\"fontAwesome\",\"labelPlacement\":\"top\",\"filter\":{\"icons\":true,\"names\":true,\"outline\":true},\"pinShape\":\"pin\",\"customPin\":null,\"customFamilies\":{},\"familyStyles\":{\"menu\":{\"size\":34,\"color\":null},\"categories\":{\"size\":34,\"color\":null},\"place\":{\"size\":34,\"color\":null}},\"pinPadding\":4,\"pinOffset\":3,\"pinSize\":20},\"typography\":{\"font\":\"Open Sans\",\"customFont\":null,\"roles\":{\"headings\":{\"weight\":800,\"size\":34,\"lineHeight\":1.1,\"tracking\":-1,\"textCase\":\"none\"},\"body\":{\"weight\":400,\"size\":16,\"lineHeight\":1.5,\"tracking\":0,\"textCase\":\"none\"},\"labels\":{\"weight\":700,\"size\":13,\"lineHeight\":1.2,\"tracking\":0,\"textCase\":\"none\"}}},\"directory\":{\"tileStyle\":\"icon\"}}},\"directory\":{\"layer\":null,\"themeFrom\":null,\"unpublishedDraft\":false,\"draftHash\":null,\"overriddenByVariant\":false,\"settings\":{\"colors\":{\"primary\":\"#0C0C0C\",\"secondary\":\"#276EF1\",\"icons\":\"#667085\"},\"layout\":{\"columns\":3,\"rows\":3,\"horizontalGap\":7,\"verticalGap\":7,\"cornerRadius\":7,\"borderWidth\":1,\"innerSpacing\":4,\"mapControls\":{\"floorSelector\":{\"spot\":\"top-left\",\"orientation\":\"vertical\"},\"mapButtons\":{\"spot\":\"top-right\"}}},\"icons\":{\"mapIconSource\":\"fontAwesome\",\"labelPlacement\":\"top\",\"filter\":{\"icons\":true,\"names\":true,\"outline\":true},\"pinShape\":\"pin\",\"customPin\":null,\"customFamilies\":{},\"familyStyles\":{\"menu\":{\"size\":34,\"color\":null},\"categories\":{\"size\":34,\"color\":null},\"place\":{\"size\":34,\"color\":null}},\"pinPadding\":4,\"pinOffset\":3,\"pinSize\":20},\"typography\":{\"font\":\"Open Sans\",\"customFont\":null,\"roles\":{\"headings\":{\"weight\":800,\"size\":34,\"lineHeight\":1.1,\"tracking\":-1,\"textCase\":\"none\"},\"body\":{\"weight\":400,\"size\":16,\"lineHeight\":1.5,\"tracking\":0,\"textCase\":\"none\"},\"labels\":{\"weight\":700,\"size\":13,\"lineHeight\":1.2,\"tracking\":0,\"textCase\":\"none\"}}},\"directory\":{\"tileStyle\":\"icon\"}}}},\"welcome\":{\"logo\":\"-P5hXF8EdOOSiQvMvQQf\",\"text\":{\"en\":\"Welcome to EtMday 2026\",\"es\":\"Bienvenidos a EtMday 2026\",\"default\":\"Welcome to EtMday 2026\"}},\"languages\":[\"es\",\"es\"],\"categories\":[{\"id\":\"-O8b2HffXkbfjbZEObLh0\",\"type\":null,\"key\":{\"es\":\"Accesos y Salidas\",\"default\":\"Accesos y Salidas\"},\"text\":{\"es\":\"\",\"default\":\"\"},\"icon\":\"door-open\",\"iconPrefix\":null,\"iconMode\":null,\"iconText\":null,\"logo\":null,\"children\":3},{\"id\":\"-O8b2HffXkbfjbZEObLh1\",\"type\":null,\"key\":{\"es\":\"Acreditación\",\"default\":\"Acreditación\"},\"text\":{\"es\":\"\",\"default\":\"\"},\"icon\":\"check\",\"iconPrefix\":null,\"iconMode\":null,\"iconText\":null,\"logo\":null,\"children\":3},{\"id\":\"-O8b2HffXkbfjbZEObLh2\",\"type\":null,\"key\":{\"es\":\"Actividades de Conexión \",\"default\":\"Actividades de Conexión \"},\"text\":{\"es\":\"\",\"default\":\"\"},\"icon\":\"handshake\",\"iconPrefix\":null,\"iconMode\":null,\"iconText\":null,\"logo\":null,\"children\":7},{\"id\":\"-O8b2HffXkbfjbZEObLh3\",\"type\":null,\"key\":{\"es\":\"Baños\",\"default\":\"Baños\"},\"text\":{\"es\":\"\",\"default\":\"\"},\"icon\":\"restroom\",\"iconPrefix\":null,\"iconMode\":null,\"iconText\":null,\"logo\":null,\"children\":5},{\"id\":\"-O8b2HffXkbfjbZEObLh4\",\"type\":null,\"key\":{\"en\":\"Food\",\"es\":\"Comida\",\"default\":\"Comida\"},\"text\":{\"es\":\"\",\"default\":\"\"},\"icon\":\"hamburger\",\"iconPrefix\":null,\"iconMode\":null,\"iconText\":null,\"logo\":null,\"children\":4},{\"id\":\"-O8b2HffXkbfjbZEObLh5\",\"type\":null,\"key\":{\"es\":\"Emprendedores\",\"default\":\"Emprendedores\"},\"text\":{\"es\":\"\",\"default\":\"\"},\"icon\":\"users-rays\",\"iconPrefix\":null,\"iconMode\":null,\"iconText\":null,\"logo\":null,\"children\":724},{\"id\":\"-O8b2HffXkbfjbZEObLh6\",\"type\":null,\"key\":{\"es\":\"Escenarios\",\"default\":\"Escenarios\"},\"text\":{\"es\":\"\",\"default\":\"\"},\"icon\":\"messages\",\"iconPrefix\":\"\",\"iconMode\":null,\"iconText\":null,\"logo\":null,\"children\":6},{\"id\":\"-O8b2HffXkbfjbZEObLh7\",\"type\":null,\"key\":{\"es\":\"Informaciones\",\"default\":\"Informaciones\"},\"text\":{\"es\":\"\",\"default\":\"\"},\"icon\":\"info\",\"iconPrefix\":null,\"iconMode\":null,\"iconText\":null,\"logo\":null,\"children\":5},{\"id\":\"-O8b2HffXkbfjbZEObLh8\",\"type\":null,\"key\":{\"es\":\"Pabellón España\",\"default\":\"Pabellón España\"},\"text\":{\"es\":\"\",\"default\":\"\"},\"icon\":\"flag\",\"iconPrefix\":null,\"iconMode\":null,\"iconText\":null,\"logo\":null,\"children\":1},{\"id\":\"-O8b2HffXkbfjbZEObLh9\",\"type\":null,\"key\":{\"es\":\"Puntos de Hidratación\",\"default\":\"Puntos de Hidratación\"},\"text\":{\"es\":\"\",\"default\":\"\"},\"icon\":\"droplet\",\"iconPrefix\":null,\"iconMode\":null,\"iconText\":null,\"logo\":null,\"children\":5},{\"id\":\"-O8b2HffXkbfjbZEObLh10\",\"type\":null,\"key\":{\"es\":\"Primeros Auxilios\",\"default\":\"Primeros Auxilios\"},\"text\":{\"es\":\"\",\"default\":\"\"},\"icon\":\"house-medical-flag\",\"iconPrefix\":null,\"iconMode\":null,\"iconText\":null,\"logo\":null,\"children\":4},{\"id\":\"-O8b2HffXkbfjbZEObLh11\",\"type\":null,\"key\":{\"es\":\"Sponsors y Partners\",\"default\":\"Sponsors y Partners\"},\"text\":{\"es\":\"\",\"default\":\"\"},\"icon\":\"users\",\"iconPrefix\":null,\"iconMode\":null,\"iconText\":null,\"logo\":null,\"children\":66},{\"id\":\"-O8b2HffXkbfjbZEObLh12\",\"type\":null,\"key\":{\"es\":\"Stands Startups\",\"default\":\"Stands Startups\"},\"text\":{\"es\":\"\",\"default\":\"\"},\"icon\":\"business-time\",\"iconPrefix\":null,\"iconMode\":null,\"iconText\":null,\"logo\":null,\"children\":22},{\"id\":\"-O8b2HffXkbfjbZEObLh13\",\"type\":null,\"key\":{\"es\":\"Jueves 19\",\"default\":\"Jueves 19\"},\"text\":{\"es\":\"\",\"default\":\"\"},\"icon\":\"calendar-day\",\"iconPrefix\":null,\"iconMode\":null,\"iconText\":null,\"logo\":null,\"children\":44},{\"id\":\"-O8b2HffXkbfjbZEObLh14\",\"type\":null,\"key\":{\"es\":\"Viernes 20\",\"default\":\"Viernes 20\"},\"text\":{\"es\":\"\",\"default\":\"\"},\"icon\":\"calendar-day\",\"iconPrefix\":null,\"iconMode\":null,\"iconText\":null,\"logo\":null,\"children\":52},{\"id\":\"-O8b2HffXkbfjbZEObLh15\",\"type\":null,\"key\":{\"es\":\"Sábado 21\",\"default\":\"Sábado 21\"},\"text\":{\"es\":\"\",\"default\":\"\"},\"icon\":\"calendar-day\",\"iconPrefix\":null,\"iconMode\":null,\"iconText\":null,\"logo\":null,\"children\":41},{\"id\":\"-O8b2HffXkbfjbZEObLh16\",\"type\":null,\"key\":{\"es\":\"Estacionamientos\",\"default\":\"Estacionamientos\"},\"text\":{\"es\":\"\",\"default\":\"\"},\"icon\":\"parking\",\"iconPrefix\":null,\"iconMode\":null,\"iconText\":null,\"logo\":null,\"children\":1},{\"id\":\"-O8b2HffXkbfjbZEObLh17\",\"type\":null,\"key\":{\"es\":\"Zona de oportunidades\",\"default\":\"Zona de oportunidades\"},\"text\":{\"es\":\"\",\"default\":\"\"},\"icon\":\"star\",\"iconPrefix\":\"\",\"iconMode\":null,\"iconText\":null,\"logo\":null,\"children\":0}],\"mapProblem\":\"The viewer is not being drawn: the Browser pane or the browser tab is hidden. Bring it to the front, then try again.\"}",
+  "structuredContent": {
+    "map": {
+      "id": "-O8b2HffXkbfjbZEObLh",
+      "title": "ETM Day!"
+    },
+    "place": "-O8b2HffXkbfjbZEObLh",
+    "product": "totem",
+    "products": {
+      "totem": {
+        "layer": "14ab379b-e1bf-4f63-9300-e0bfa708a3b3",
+        "themeFrom": null,
+        "unpublishedDraft": false,
+        "draftHash": null,
+        "overriddenByVariant": false,
+        "settings": {
+          "colors": {
+            "primary": "#0C0C0C",
+            "secondary": "#276EF1",
+            "icons": "#667085"
+          },
+          "layout": {
+            "columns": 3,
+            "rows": 3,
+            "horizontalGap": 7,
+            "verticalGap": 7,
+            "cornerRadius": 7,
+            "borderWidth": 1,
+            "innerSpacing": 4,
+            "mapControls": {
+              "floorSelector": {
+                "spot": "top-left",
+                "orientation": "vertical"
+              },
+              "mapButtons": {
+                "spot": "top-right"
+              }
+            }
+          },
+          "icons": {
+            "mapIconSource": "fontAwesome",
+            "labelPlacement": "top",
+            "filter": {
+              "icons": true,
+              "names": true,
+              "outline": true
+            },
+            "pinShape": "pin",
+            "customPin": null,
+            "customFamilies": {},
+            "familyStyles": {
+              "menu": {
+                "size": 34,
+                "color": null
+              },
+              "categories": {
+                "size": 34,
+                "color": null
+              },
+              "place": {
+                "size": 34,
+                "color": null
+              }
+            },
+            "pinPadding": 4,
+            "pinOffset": 3,
+            "pinSize": 20
+          },
+          "typography": {
+            "font": "Open Sans",
+            "customFont": null,
+            "roles": {
+              "headings": {
+                "weight": 800,
+                "size": 34,
+                "lineHeight": 1.1,
+                "tracking": -1,
+                "textCase": "none"
+              },
+              "body": {
+                "weight": 400,
+                "size": 16,
+                "lineHeight": 1.5,
+                "tracking": 0,
+                "textCase": "none"
+              },
+              "labels": {
+                "weight": 700,
+                "size": 13,
+                "lineHeight": 1.2,
+                "tracking": 0,
+                "textCase": "none"
+              }
+            }
+          },
+          "directory": {
+            "tileStyle": "icon"
+          }
+        }
+      },
+      "directory": {
+        "layer": null,
+        "themeFrom": null,
+        "unpublishedDraft": false,
+        "draftHash": null,
+        "overriddenByVariant": false,
+        "settings": {
+          "colors": {
+            "primary": "#0C0C0C",
+            "secondary": "#276EF1",
+            "icons": "#667085"
+          },
+          "layout": {
+            "columns": 3,
+            "rows": 3,
+            "horizontalGap": 7,
+            "verticalGap": 7,
+            "cornerRadius": 7,
+            "borderWidth": 1,
+            "innerSpacing": 4,
+            "mapControls": {
+              "floorSelector": {
+                "spot": "top-left",
+                "orientation": "vertical"
+              },
+              "mapButtons": {
+                "spot": "top-right"
+              }
+            }
+          },
+          "icons": {
+            "mapIconSource": "fontAwesome",
+            "labelPlacement": "top",
+            "filter": {
+              "icons": true,
+              "names": true,
+              "outline": true
+            },
+            "pinShape": "pin",
+            "customPin": null,
+            "customFamilies": {},
+            "familyStyles": {
+              "menu": {
+                "size": 34,
+                "color": null
+              },
+              "categories": {
+                "size": 34,
+                "color": null
+              },
+              "place": {
+                "size": 34,
+                "color": null
+              }
+            },
+            "pinPadding": 4,
+            "pinOffset": 3,
+            "pinSize": 20
+          },
+          "typography": {
+            "font": "Open Sans",
+            "customFont": null,
+            "roles": {
+              "headings": {
+                "weight": 800,
+                "size": 34,
+                "lineHeight": 1.1,
+                "tracking": -1,
+                "textCase": "none"
+              },
+              "body": {
+                "weight": 400,
+                "size": 16,
+                "lineHeight": 1.5,
+                "tracking": 0,
+                "textCase": "none"
+              },
+              "labels": {
+                "weight": 700,
+                "size": 13,
+                "lineHeight": 1.2,
+                "tracking": 0,
+                "textCase": "none"
+              }
+            }
+          },
+          "directory": {
+            "tileStyle": "icon"
+          }
+        }
+      }
+    },
+    "welcome": {
+      "logo": "-P5hXF8EdOOSiQvMvQQf",
+      "text": {
+        "en": "Welcome to EtMday 2026",
+        "es": "Bienvenidos a EtMday 2026",
+        "default": "Welcome to EtMday 2026"
+      }
+    },
+    "languages": [
+      "es",
+      "es"
+    ],
+    "categories": [
+      {
+        "id": "-O8b2HffXkbfjbZEObLh0",
+        "type": null,
+        "key": {
+          "es": "Accesos y Salidas",
+          "default": "Accesos y Salidas"
+        },
+        "text": {
+          "es": "",
+          "default": ""
+        },
+        "icon": "door-open",
+        "iconPrefix": null,
+        "iconMode": null,
+        "iconText": null,
+        "logo": null,
+        "children": 3
+      },
+      {
+        "id": "-O8b2HffXkbfjbZEObLh1",
+        "type": null,
+        "key": {
+          "es": "Acreditación",
+          "default": "Acreditación"
+        },
+        "text": {
+          "es": "",
+          "default": ""
+        },
+        "icon": "check",
+        "iconPrefix": null,
+        "iconMode": null,
+        "iconText": null,
+        "logo": null,
+        "children": 3
+      },
+      {
+        "id": "-O8b2HffXkbfjbZEObLh2",
+        "type": null,
+        "key": {
+          "es": "Actividades de Conexión ",
+          "default": "Actividades de Conexión "
+        },
+        "text": {
+          "es": "",
+          "default": ""
+        },
+        "icon": "handshake",
+        "iconPrefix": null,
+        "iconMode": null,
+        "iconText": null,
+        "logo": null,
+        "children": 7
+      },
+      {
+        "id": "-O8b2HffXkbfjbZEObLh3",
+        "type": null,
+        "key": {
+          "es": "Baños",
+          "default": "Baños"
+        },
+        "text": {
+          "es": "",
+          "default": ""
+        },
+        "icon": "restroom",
+        "iconPrefix": null,
+        "iconMode": null,
+        "iconText": null,
+        "logo": null,
+        "children": 5
+      },
+      {
+        "id": "-O8b2HffXkbfjbZEObLh4",
+        "type": null,
+        "key": {
+          "en": "Food",
+          "es": "Comida",
+          "default": "Comida"
+        },
+        "text": {
+          "es": "",
+          "default": ""
+        },
+        "icon": "hamburger",
+        "iconPrefix": null,
+        "iconMode": null,
+        "iconText": null,
+        "logo": null,
+        "children": 4
+      },
+      {
+        "id": "-O8b2HffXkbfjbZEObLh5",
+        "type": null,
+        "key": {
+          "es": "Emprendedores",
+          "default": "Emprendedores"
+        },
+        "text": {
+          "es": "",
+          "default": ""
+        },
+        "icon": "users-rays",
+        "iconPrefix": null,
+        "iconMode": null,
+        "iconText": null,
+        "logo": null,
+        "children": 724
+      },
+      {
+        "id": "-O8b2HffXkbfjbZEObLh6",
+        "type": null,
+        "key": {
+          "es": "Escenarios",
+          "default": "Escenarios"
+        },
+        "text": {
+          "es": "",
+          "default": ""
+        },
+        "icon": "messages",
+        "iconPrefix": "",
+        "iconMode": null,
+        "iconText": null,
+        "logo": null,
+        "children": 6
+      },
+      {
+        "id": "-O8b2HffXkbfjbZEObLh7",
+        "type": null,
+        "key": {
+          "es": "Informaciones",
+          "default": "Informaciones"
+        },
+        "text": {
+          "es": "",
+          "default": ""
+        },
+        "icon": "info",
+        "iconPrefix": null,
+        "iconMode": null,
+        "iconText": null,
+        "logo": null,
+        "children": 5
+      },
+      {
+        "id": "-O8b2HffXkbfjbZEObLh8",
+        "type": null,
+        "key": {
+          "es": "Pabellón España",
+          "default": "Pabellón España"
+        },
+        "text": {
+          "es": "",
+          "default": ""
+        },
+        "icon": "flag",
+        "iconPrefix": null,
+        "iconMode": null,
+        "iconText": null,
+        "logo": null,
+        "children": 1
+      },
+      {
+        "id": "-O8b2HffXkbfjbZEObLh9",
+        "type": null,
+        "key": {
+          "es": "Puntos de Hidratación",
+          "default": "Puntos de Hidratación"
+        },
+        "text": {
+          "es": "",
+          "default": ""
+        },
+        "icon": "droplet",
+        "iconPrefix": null,
+        "iconMode": null,
+        "iconText": null,
+        "logo": null,
+        "children": 5
+      },
+      {
+        "id": "-O8b2HffXkbfjbZEObLh10",
+        "type": null,
+        "key": {
+          "es": "Primeros Auxilios",
+          "default": "Primeros Auxilios"
+        },
+        "text": {
+          "es": "",
+          "default": ""
+        },
+        "icon": "house-medical-flag",
+        "iconPrefix": null,
+        "iconMode": null,
+        "iconText": null,
+        "logo": null,
+        "children": 4
+      },
+      {
+        "id": "-O8b2HffXkbfjbZEObLh11",
+        "type": null,
+        "key": {
+          "es": "Sponsors y Partners",
+          "default": "Sponsors y Partners"
+        },
+        "text": {
+          "es": "",
+          "default": ""
+        },
+        "icon": "users",
+        "iconPrefix": null,
+        "iconMode": null,
+        "iconText": null,
+        "logo": null,
+        "children": 66
+      },
+      {
+        "id": "-O8b2HffXkbfjbZEObLh12",
+        "type": null,
+        "key": {
+          "es": "Stands Startups",
+          "default": "Stands Startups"
+        },
+        "text": {
+          "es": "",
+          "default": ""
+        },
+        "icon": "business-time",
+        "iconPrefix": null,
+        "iconMode": null,
+        "iconText": null,
+        "logo": null,
+        "children": 22
+      },
+      {
+        "id": "-O8b2HffXkbfjbZEObLh13",
+        "type": null,
+        "key": {
+          "es": "Jueves 19",
+          "default": "Jueves 19"
+        },
+        "text": {
+          "es": "",
+          "default": ""
+        },
+        "icon": "calendar-day",
+        "iconPrefix": null,
+        "iconMode": null,
+        "iconText": null,
+        "logo": null,
+        "children": 44
+      },
+      {
+        "id": "-O8b2HffXkbfjbZEObLh14",
+        "type": null,
+        "key": {
+          "es": "Viernes 20",
+          "default": "Viernes 20"
+        },
+        "text": {
+          "es": "",
+          "default": ""
+        },
+        "icon": "calendar-day",
+        "iconPrefix": null,
+        "iconMode": null,
+        "iconText": null,
+        "logo": null,
+        "children": 52
+      },
+      {
+        "id": "-O8b2HffXkbfjbZEObLh15",
+        "type": null,
+        "key": {
+          "es": "Sábado 21",
+          "default": "Sábado 21"
+        },
+        "text": {
+          "es": "",
+          "default": ""
+        },
+        "icon": "calendar-day",
+        "iconPrefix": null,
+        "iconMode": null,
+        "iconText": null,
+        "logo": null,
+        "children": 41
+      },
+      {
+        "id": "-O8b2HffXkbfjbZEObLh16",
+        "type": null,
+        "key": {
+          "es": "Estacionamientos",
+          "default": "Estacionamientos"
+        },
+        "text": {
+          "es": "",
+          "default": ""
+        },
+        "icon": "parking",
+        "iconPrefix": null,
+        "iconMode": null,
+        "iconText": null,
+        "logo": null,
+        "children": 1
+      },
+      {
+        "id": "-O8b2HffXkbfjbZEObLh17",
+        "type": null,
+        "key": {
+          "es": "Zona de oportunidades",
+          "default": "Zona de oportunidades"
+        },
+        "text": {
+          "es": "",
+          "default": ""
+        },
+        "icon": "star",
+        "iconPrefix": "",
+        "iconMode": null,
+        "iconText": null,
+        "logo": null,
+        "children": 0
+      }
+    ],
+    "mapProblem": "The viewer is not being drawn: the Browser pane or the browser tab is hidden. Bring it to the front, then try again."
+  },
+  "images": 0,
+  "widget": true,
+  "calledAt": "2026-12-04T18:37:16.603Z",
+  "ms": 2490
+}

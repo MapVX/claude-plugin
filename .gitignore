@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+*.log
+.env
+.env.*
+# Local credentials for the dev viewer never belong in the repository.
+demo.config.js
+# The engine writes editor types here when the plugin is loaded.
+plugin/.claude-plugin/types/
+widget/generated.js
+coverage/
+.scannerwork/

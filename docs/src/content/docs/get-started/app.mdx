@@ -1,0 +1,98 @@
+---
+title: Instalar en la app de escritorio
+description: Instala el plugin de MapVX en la pestaña Code de la app de escritorio de Claude, en macOS o Windows, en unos minutos.
+---
+
+import { Aside, Card, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
+import Shot from "../../../components/Shot.astro"
+import addMenu from "../../../assets/capturas/app-plugins-agregar.jpg"
+import addMarketplace from "../../../assets/capturas/app-agregar-marketplace.jpg"
+import findPlugin from "../../../assets/capturas/app-buscar-mapvx.jpg"
+
+La app de escritorio de Claude (macOS y Windows) trae Claude Code en su pestaña **Code**, y es donde
+el plugin rinde más: el viewer se abre en el **Browser pane**, al lado de la conversación, y el
+mapa, las métricas y la personalización de kioscos se dibujan dentro del chat. Instalarlo toma unos
+minutos: agregas el marketplace de MapVX una vez, agregas el plugin y abres una sesión nueva.
+
+## Antes de empezar
+
+Revisa que tengas estas tres cosas. Ninguna es específica de MapVX salvo la cuenta del portal.
+
+<CardGrid>
+  <Card title="La app de escritorio" icon="laptop">
+    La app de Claude con la sesión iniciada y acceso a la pestaña **Code**, en macOS o Windows.
+  </Card>
+  <Card title="Node.js 20 o posterior" icon="node">
+    El viewer del plugin corre con `node` en tu máquina. Compruébalo en una terminal con
+    `node --version`.
+  </Card>
+  <Card title="Una cuenta del portal" icon="padlock">
+    La misma cuenta con la que entras al portal de MapVX. El viewer muestra lo que esa cuenta puede
+    ver.
+  </Card>
+</CardGrid>
+
+La app sincroniza el marketplace con git desde GitHub, así que tu máquina también necesita `git`
+y salida a `github.com`.
+
+## Instalar
+
+<Steps>
+
+1. En la barra lateral de la app, entra a **Plugins**, abre **Agregar** y elige
+   **Agregar marketplace**. Esto se hace una sola vez por máquina.
+
+   <Shot src={addMenu} alt="La página Plugins de la app de escritorio con el menú Agregar abierto: Subir plugin, Agregar conector personalizado, Crear con Claude, Agregar marketplace y Administrar marketplaces" caption="Plugins → Agregar → Agregar marketplace." />
+
+2. Elige **Agregar desde un repositorio** y escribe el repositorio de GitHub
+   `MapVX/claude-plugin`. La app lo clona con git y lee el catálogo de plugins que trae.
+
+   <Shot src={addMarketplace} alt="El diálogo Agregar marketplace, con las opciones Explorar fuentes de Anthropic y Agregar desde un repositorio" caption="Agregar desde un repositorio de GitHub o una URL de git." />
+
+3. Busca **mapvx** en Plugins y elige **Agregar a esta computadora**.
+
+   <Shot src={findPlugin} alt="La búsqueda «mapvx» en Plugins muestra el plugin Mapvx, de MapVX, con el botón Agregar a esta computadora" caption="El plugin de MapVX, listo para agregar." />
+
+4. Abre una sesión nueva en la pestaña Code. Si ya tenías una abierta, escribe `/reload-plugins`
+   para que cargue el plugin.
+
+5. Escribe `/mapvx`, o pídele un mapa a Claude: «Muéstrame el mapa de ETM Day». Claude abre el
+   viewer en el Browser pane y te pide [iniciar sesión](/get-started/sign-in/) ahí, con tu
+   cuenta del portal.
+
+6. La primera vez que pidas un cambio, como guardar un borrador, [autoriza el
+   conector](/get-started/connector/) en `/mcp`.
+
+</Steps>
+
+<Aside type="tip" title="También desde la terminal">
+  La app lee la misma configuración que Claude Code (`~/.claude`). Si prefieres, agrega el
+  marketplace e instala el plugin con `claude plugin marketplace add MapVX/claude-plugin` y
+  `claude plugin install mapvx@mapvx`, y sigue desde el paso 4.
+</Aside>
+
+<Aside type="caution" title="Usa una sesión local">
+  Las sesiones de Claude Code en la nube no cargan los plugins de tu máquina, y las sesiones WSL
+  tampoco los tienen. El viewer corre en tu computador, así que necesita una sesión local.
+</Aside>
+
+## Actualizar
+
+Cuando sale una versión nueva, actualízala desde la página **Plugins** de la app (**Agregar** →
+**Administrar marketplaces**) o desde una terminal:
+
+```bash
+claude plugin marketplace update mapvx
+claude plugin update mapvx@mapvx
+```
+
+Las sesiones que ya estaban abiertas siguen con la versión anterior hasta que escribes
+`/reload-plugins` o abres una sesión nueva. Después de actualizar, mira `/mcp`: el conector puede
+pedir que lo autorices otra vez.
+
+## Lo siguiente
+
+<CardGrid>
+  <LinkCard title="Inicia sesión en el viewer" description="Tu cuenta del portal, en la página del viewer, nunca en el chat." href="/get-started/sign-in/" />
+  <LinkCard title="Prueba un primer caso" description="Abre un mapa y destaca lugares por nombre." href="/use-cases/find-places/" />
+</CardGrid>

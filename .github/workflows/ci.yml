@@ -1,0 +1,138 @@
+# Quality on every push and pull request; on main, a release after it.
+#
+# quality  lint, format, types, tests with coverage, the committed build matching the sources,
+#          and a SonarQube analysis (reported, never gating: the quality gate lives in SonarQube).
+# release  semantic-release on pushes to main once quality passes: it reads the commits since the
+#          last tag and, when one calls for a release, bumps the version, writes CHANGELOG.md,
+#          commits them back to main and publishes the tag and the GitHub release.
+# docs     when release published a version, the documentation site of that tag goes to
+#          docs.mapvx.app/claude-plugin/ (docs.yml). A release made with GITHUB_TOKEN triggers no
+#          other workflow, so this job calls it.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+# Nothing by default; each job asks for what it needs.
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  quality:
+    name: Quality
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # SonarQube reads the history to attribute new code.
+          fetch-depth: 0
+          # Nothing in this job pushes: the token stays out of .git/config, where install scripts
+          # could read it.
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          # Node 24 brings npm 11, which reads this lockfile (written by npm 11) the way it was
+          # written; the tests also need Node 22.18 or later to run TypeScript directly.
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci --omit=optional
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Format
+        run: npm run format:check
+
+      - name: Types
+        run: npm run typecheck
+
+      - name: Tests with coverage
+        run: npm run test:coverage
+
+      # plugin/dist, plugin/viewer/vendor, the third-party notices and the plugin's copy of the
+      # license are committed (a plugin installs with no build step), so they must be what the
+      # sources build to: no changed file, and no new one the build wrote.
+      - name: Committed build is up to date
+        run: |
+          npm run build
+          built="plugin/dist plugin/viewer/vendor plugin/THIRD_PARTY_NOTICES.md plugin/LICENSE"
+          if [ -n "$(git status --porcelain -- $built)" ]; then
+            git status --short -- $built
+            echo "::error::The committed build is out of date: run npm run build and commit the result."
+            exit 1
+          fi
+
+      # Skipped until the repository has a SONAR_TOKEN secret.
+      - name: SonarQube
+        if: env.SONAR_TOKEN != ''
+        continue-on-error: true
+        uses: SonarSource/sonarqube-scan-action@fd88b7d7ccbaefd23d8f36f73b59db7a3d246602 # v6.0.0
+        env:
+          SONAR_HOST_URL: https://sonarqube.mapvx.app
+
+  release:
+    name: Release
+    needs: quality
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      # Push the release commit and tag, and publish the GitHub release.
+      contents: write
+      issues: write
+      pull-requests: write
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    outputs:
+      tag: ${{ steps.published.outputs.tag }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci --omit=optional
+
+      - name: semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx semantic-release
+
+      # semantic-release tags the release commit it made, which is HEAD here. With no release,
+      # HEAD is the pushed commit, which has no version tag (release commits skip CI).
+      - name: Published version
+        id: published
+        run: |
+          tag=$(git tag --points-at HEAD --list 'v*' | head -n 1)
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          if [ -n "$tag" ]; then echo "Released ${tag}"; else echo "No release"; fi
+
+  docs:
+    name: Docs
+    needs: release
+    if: needs.release.outputs.tag != ''
+    permissions:
+      contents: read
+      id-token: write # OIDC for the docs deploy role
+    uses: ./.github/workflows/docs.yml
+    with:
+      ref: ${{ needs.release.outputs.tag }}
+      deploy: true

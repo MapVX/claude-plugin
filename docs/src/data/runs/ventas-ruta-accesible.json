@@ -1,0 +1,125 @@
+{
+  "id": "ventas-ruta-accesible",
+  "tool": "viewer_show_route",
+  "prompt": "¿Cómo llego del Acceso Sector Oriente al stand de MapVX sin escaleras?",
+  "arguments": {
+    "from": "-OBE0qS97PxtddTPqMTP",
+    "to": "-OCGcg5g0PliAvNV14KP",
+    "accessible": true
+  },
+  "isError": false,
+  "text": "{\"from\":{\"id\":\"-OBE0qS97PxtddTPqMTP\",\"code\":\"ETM_3633\",\"title\":\"Acceso Sector Oriente\",\"category\":\"Acceso\",\"floors\":[\"Nivel General\"],\"position\":{\"lat\":-33.401024655286164,\"lng\":-70.60170051247039}},\"to\":{\"id\":\"-OCGcg5g0PliAvNV14KP\",\"code\":\"\",\"title\":\"MapVX\",\"category\":\"Stand\",\"floors\":[\"Nivel General\"],\"position\":{\"lat\":-33.3992467297688,\"lng\":-70.60248770642728}},\"accessible\":true,\"distanceMeters\":273,\"durationSeconds\":195,\"floors\":[\"Nivel General\"],\"steps\":[{\"instruction\":\"Continúa recto\",\"floor\":\"Nivel General\",\"distanceMeters\":35,\"elevator\":false},{\"instruction\":\"Gira a la izquierda\",\"floor\":\"Nivel General\",\"distanceMeters\":13,\"elevator\":false},{\"instruction\":\"Gira a la derecha\",\"floor\":\"Nivel General\",\"distanceMeters\":20,\"elevator\":false},{\"instruction\":\"Gira a la izquierda\",\"floor\":\"Nivel General\",\"distanceMeters\":16,\"elevator\":false},{\"instruction\":\"Gira a la derecha\",\"floor\":\"Nivel General\",\"distanceMeters\":38,\"elevator\":false},{\"instruction\":\"Gira a la izquierda\",\"floor\":\"Nivel General\",\"distanceMeters\":37,\"elevator\":false},{\"instruction\":\"Gira a la derecha\",\"floor\":\"Nivel General\",\"distanceMeters\":18,\"elevator\":false},{\"instruction\":\"Gira levemente a la izquierda\",\"floor\":\"Nivel General\",\"distanceMeters\":11,\"elevator\":false},{\"instruction\":\"Gira a la izquierda\",\"floor\":\"Nivel General\",\"distanceMeters\":11,\"elevator\":false},{\"instruction\":\"Gira levemente a la derecha\",\"floor\":\"Nivel General\",\"distanceMeters\":25,\"elevator\":false},{\"instruction\":\"Continúa recto\",\"floor\":\"Nivel General\",\"distanceMeters\":42,\"elevator\":false},{\"instruction\":\"Gira a la izquierda\",\"floor\":\"Nivel General\",\"distanceMeters\":7,\"elevator\":false}],\"stepsOmitted\":0}",
+  "structuredContent": {
+    "from": {
+      "id": "-OBE0qS97PxtddTPqMTP",
+      "code": "ETM_3633",
+      "title": "Acceso Sector Oriente",
+      "category": "Acceso",
+      "floors": [
+        "Nivel General"
+      ],
+      "position": {
+        "lat": -33.401024655286164,
+        "lng": -70.60170051247039
+      }
+    },
+    "to": {
+      "id": "-OCGcg5g0PliAvNV14KP",
+      "code": "",
+      "title": "MapVX",
+      "category": "Stand",
+      "floors": [
+        "Nivel General"
+      ],
+      "position": {
+        "lat": -33.3992467297688,
+        "lng": -70.60248770642728
+      }
+    },
+    "accessible": true,
+    "distanceMeters": 273,
+    "durationSeconds": 195,
+    "floors": [
+      "Nivel General"
+    ],
+    "steps": [
+      {
+        "instruction": "Continúa recto",
+        "floor": "Nivel General",
+        "distanceMeters": 35,
+        "elevator": false
+      },
+      {
+        "instruction": "Gira a la izquierda",
+        "floor": "Nivel General",
+        "distanceMeters": 13,
+        "elevator": false
+      },
+      {
+        "instruction": "Gira a la derecha",
+        "floor": "Nivel General",
+        "distanceMeters": 20,
+        "elevator": false
+      },
+      {
+        "instruction": "Gira a la izquierda",
+        "floor": "Nivel General",
+        "distanceMeters": 16,
+        "elevator": false
+      },
+      {
+        "instruction": "Gira a la derecha",
+        "floor": "Nivel General",
+        "distanceMeters": 38,
+        "elevator": false
+      },
+      {
+        "instruction": "Gira a la izquierda",
+        "floor": "Nivel General",
+        "distanceMeters": 37,
+        "elevator": false
+      },
+      {
+        "instruction": "Gira a la derecha",
+        "floor": "Nivel General",
+        "distanceMeters": 18,
+        "elevator": false
+      },
+      {
+        "instruction": "Gira levemente a la izquierda",
+        "floor": "Nivel General",
+        "distanceMeters": 11,
+        "elevator": false
+      },
+      {
+        "instruction": "Gira a la izquierda",
+        "floor": "Nivel General",
+        "distanceMeters": 11,
+        "elevator": false
+      },
+      {
+        "instruction": "Gira levemente a la derecha",
+        "floor": "Nivel General",
+        "distanceMeters": 25,
+        "elevator": false
+      },
+      {
+        "instruction": "Continúa recto",
+        "floor": "Nivel General",
+        "distanceMeters": 42,
+        "elevator": false
+      },
+      {
+        "instruction": "Gira a la izquierda",
+        "floor": "Nivel General",
+        "distanceMeters": 7,
+        "elevator": false
+      }
+    ],
+    "stepsOmitted": 0
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-04T18:32:03.327Z",
+  "ms": 1667
+}

@@ -1,0 +1,116 @@
+---
+title: The MapVX plugin for Claude Code
+description: The map next to the conversation. Show, explore, audit, map and personalize MapVX maps from Claude Code, with drafts that a person approves.
+template: splash
+hero:
+  tagline: The map next to the conversation. Show, explore, audit, map and personalize MapVX maps from Claude Code, with drafts that a person approves.
+  # Relative on purpose: Starlight does not add the base to hero links, and this page is the
+  # site's root, so `get-started/app/` resolves under /claude-plugin/ and under a preview alike.
+  actions:
+    - text: Install in the desktop app
+      link: get-started/app/
+      icon: right-arrow
+    - text: Install in the console
+      link: get-started/terminal/
+      variant: minimal
+---
+
+import { Aside, Card, CardGrid, LinkCard, Tabs, TabItem } from "@astrojs/starlight/components"
+
+The plugin connects [Claude Code](https://claude.com/claude-code) to your MapVX maps. You ask
+Claude for something in your own words (“where are the stages?”, “audit the map before the event”,
+“map floor 8 from the floor plan”) and Claude opens the map, looks up what it needs and shows you the
+result on the map. To read, it uses your MapVX portal account. When something changes, it stays
+as a draft, and it is only published when a person approves it in the portal.
+
+## What it includes
+
+<CardGrid>
+  <Card title="A map viewer" icon="laptop">
+    A local page that draws your maps with the MapVX web SDK, signed in with your portal account.
+    Claude moves it for you: it opens maps, changes floors, highlights places and draws routes.
+  </Card>
+  <Card title="The map in the chat" icon="seti:image">
+    In the desktop app, the floor map, the usage metrics and the kiosk preview are drawn inside the
+    conversation, ready for a demo or a meeting.
+  </Card>
+  <Card title="Skills for each task" icon="open-book">
+    Audit a map, map a floor with AI, personalize kiosks and QR, and integrate the web SDK. Claude
+    loads each skill only when the task needs it: you do not have to name it.
+  </Card>
+  <Card title="Changes with approval" icon="approve-check">
+    The viewer only reads. Changes go through the MapVX connector as drafts, and publishing is a
+    proposal that a person with access to the client approves in the portal.
+  </Card>
+</CardGrid>
+
+## What a conversation looks like
+
+You do not need to know the plugin's tools or MapVX ids. You write what you want to see or do,
+Claude picks the steps and answers with the result, on the map or in the chat. Before it saves or
+publishes anything, it shows you what it is going to do and waits for your yes.
+
+<Tabs>
+  <TabItem label="Show">
+    “Show me the ETM Day map and highlight the stages.” Claude opens the map in the viewer, looks
+    up the stages by name and colors them. See [find
+    places](/en/use-cases/find-places/).
+  </TabItem>
+  <TabItem label="Ask">
+    “What do visitors search for and not find?” Claude reads MapVX analytics and answers with
+    the searches that had no results, in a panel inside the chat. See [what your users search
+    for](/en/use-cases/searches/).
+  </TabItem>
+  <TabItem label="Change">
+    “Map floor 8 from the floor plan.” Claude reads the floor plan, shows you the proposal in orange
+    and only saves it to the editor's draft when you say yes. See [map a floor](/en/use-cases/map-a-floor/).
+  </TabItem>
+</Tabs>
+
+## Use cases
+
+Each case shows a complete task as a conversation: what the person asks, what Claude does and
+what they get. The cases about map content use **ETM Day!**, an event published in MapVX. The ones
+about usage, searches, routes and campaigns use made-up data, because a client's metrics belong to
+the client.
+
+<CardGrid>
+  <LinkCard title="Get usage data for your products" description="Sessions, routes and users of kiosks, web, QR and SDK, with charts in the chat." href="/en/use-cases/usage-data/" />
+  <LinkCard title="Find out what your users search for" description="The top searches and what people search for without finding it." href="/en/use-cases/searches/" />
+  <LinkCard title="See which paths people take on your map" description="The most requested routes, where they start and where they end." href="/en/use-cases/routes-taken/" />
+  <LinkCard title="Create ad campaigns from your agent" description="Draft, video, schedules and activation with approval." href="/en/use-cases/ad-campaigns/" />
+  <LinkCard title="Personalize your kiosks and your QR" description="Try your colors in the preview, without saving." href="/en/use-cases/personalize/" />
+  <LinkCard title="Find and show places" description="Open the map and highlight places by name or category." href="/en/use-cases/find-places/" />
+  <LinkCard title="Show accessible routes" description="Distance, time and steps, drawn in the viewer." href="/en/use-cases/accessible-routes/" />
+  <LinkCard title="Audit your map before an event" description="Places with no shape, no logo or duplicated, as findings." href="/en/use-cases/audit-map/" />
+  <LinkCard title="Map a floor with AI" description="From the floor plan to the editor's draft, with a preview." href="/en/use-cases/map-a-floor/" />
+  <LinkCard title="Integrate your map into your app" description="@mapvx/web-js with real ids from the map." href="/en/use-cases/integrate-sdk/" />
+</CardGrid>
+
+## In two commands
+
+If you already use Claude Code in the terminal, these two commands add the MapVX marketplace and
+install the plugin. Then open a session and ask “Show me the ETM Day map”, or type `/mapvx`.
+
+```bash
+claude plugin marketplace add MapVX/claude-plugin
+claude plugin install mapvx@mapvx
+```
+
+<Aside type="note" title="What you need">
+  Claude Code (in the terminal or in the Code tab of the desktop app), Node.js 20 or later
+  and a MapVX portal account. The guides for [the desktop app](/en/get-started/app/) and [the
+  console](/en/get-started/terminal/) go step by step.
+</Aside>
+
+## Reference
+
+The reference is generated from the plugin's code in each version: the tools with their parameters,
+the skills and the agent with the text Claude reads, and the rules that load in each session.
+
+<CardGrid>
+  <LinkCard title="Tools" description="The viewer's tools, with their schemas, generated from the code." href="/en/reference/tools/" />
+  <LinkCard title="Skills, agent and rules" description="What Claude reads, exactly as it comes in the plugin." href="/en/reference/skills/" />
+  <LinkCard title="Security and usage rules" description="Your account, the launch key, each client's data, drafts and proposals." href="/en/guides/security/" />
+  <LinkCard title="MapVX MCP connector" description="The tools that read drafts and write changes." href="https://docs.mapvx.app/mcp/" />
+</CardGrid>

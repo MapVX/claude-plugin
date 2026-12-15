@@ -1,0 +1,88 @@
+---
+// Every tool of the plugin's local MCP server, by group: generated from the code.
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro"
+import { Badge } from "@astrojs/starlight/components"
+import { TOOL_GROUPS, TOOLS, type ToolGroup } from "../../../data/catalog"
+import { reference } from "../../../lib/reference"
+import { pathOf, type Lang } from "../../../lib/i18n"
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const en = lang === "en"
+const groups = Object.entries(TOOL_GROUPS) as [ToolGroup, (typeof TOOL_GROUPS)[ToolGroup]][]
+const groupText = (group: (typeof TOOL_GROUPS)[ToolGroup]) => (en ? group.en : group)
+const headings = groups.map(([id, group]) => ({ depth: 2, slug: id, text: groupText(group).label }))
+const count = reference.tools.length
+---
+
+<StarlightPage
+  frontmatter={{
+    title: en ? "Tools" : "Herramientas",
+    description: en
+      ? `The ${count} tools of the plugin's local MCP server (version ${reference.version}), generated from the code.`
+      : `Las ${count} herramientas del servidor MCP local del plugin (versión ${reference.version}), generadas desde el código.`,
+  }}
+  headings={headings}
+>
+  {
+    en ? (
+      <p>
+        The plugin brings a local MCP server, <code>viewer</code>, with {count} tools. In Claude Code they are named
+        <code>mcp__plugin_mapvx_viewer__&lt;name&gt;</code>. This list comes from the server of version
+        <strong>{reference.version}</strong>: the build registers it and asks for its tools, just as Claude Code does.
+        You never call them yourself: Claude picks them to do what you ask.
+      </p>
+    ) : (
+      <p>
+        El plugin trae un servidor MCP local, <code>viewer</code>, con {count} herramientas. En Claude Code se llaman
+        <code>mcp__plugin_mapvx_viewer__&lt;nombre&gt;</code>. Esta lista sale del servidor de la versión
+        <strong>{reference.version}</strong>: se registra en el build y se le piden sus herramientas, igual que hace
+        Claude Code. No las llamas tú: Claude las elige para hacer lo que le pides.
+      </p>
+    )
+  }
+  {
+    en ? (
+      <p>
+        All of them read MapVX or move the local viewer; none changes content. Changes go through the{" "}
+        <a href={pathOf(lang, "get-started/connector/")}>MapVX connector</a>, as drafts.
+      </p>
+    ) : (
+      <p>
+        Todas leen MapVX o mueven el viewer local; ninguna cambia contenido. Los cambios van por el{" "}
+        <a href={pathOf(lang, "get-started/connector/")}>conector de MapVX</a>, como borradores.
+      </p>
+    )
+  }
+  {
+    groups.map(([id, group]) => (
+      <>
+        <h2 id={id}>{groupText(group).label}</h2>
+        <p>{groupText(group).intro}</p>
+        <table>
+          <tbody>
+            {reference.tools
+              .filter((tool) => TOOLS[tool.name]?.group === id)
+              .map((tool) => {
+                const info = TOOLS[tool.name]
+                return (
+                  <tr>
+                    <td>
+                      <a href={pathOf(lang, `reference/tools/${tool.name}/`)}>
+                        <code>{tool.name}</code>
+                      </a>
+                      {tool.ui && <Badge text={en ? "in the chat" : "en el chat"} variant="note" />}
+                      {info?.access?.startsWith("Staff") && <Badge text="staff" variant="caution" />}
+                    </td>
+                    <td>{info && (en ? info.en.summary : info.summary)}</td>
+                  </tr>
+                )
+              })}
+          </tbody>
+        </table>
+      </>
+    ))
+  }
+</StarlightPage>

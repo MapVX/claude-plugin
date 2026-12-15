@@ -1,0 +1,83 @@
+---
+title: Desktop app and console
+description: What changes between the Code tab of the Claude desktop app and Claude Code in the terminal, and what each one shows.
+---
+
+import { Aside, Card, CardGrid, LinkCard, Tabs, TabItem } from "@astrojs/starlight/components"
+
+The plugin is the same in the terminal, in VS Code and in the **Code** tab of the desktop app:
+the same capabilities, the same skills and the same rules. What changes is **where you see the
+map**. In the app, the viewer opens next to the conversation and some results are drawn
+inside the chat. In the terminal, the viewer opens in your browser and those results arrive as
+text.
+
+|                            | Desktop app (Code tab)                                                | Terminal and VS Code                                |
+| -------------------------- | --------------------------------------------------------------------- | --------------------------------------------------- |
+| The viewer                 | Opens in the **Browser pane**, next to the conversation               | Claude gives you a link; you open it in your browser |
+| The map in the chat        | An interactive floor map, with zoom and a click on each place         | A text summary (map, floor, how many places)        |
+| Usage metrics              | Indicators, a chart per day and tables                                | The same numbers, which Claude summarizes in text   |
+| Kiosk personalization        | The kiosk preview, with tabs to edit                                  | The settings and what would be saved, in text       |
+| Signing in                 | In the Browser pane                                                   | In your browser                                     |
+| Connector (`/mcp`)         | Same                                                                  | Same                                                |
+
+## Where the viewer opens
+
+<Tabs>
+  <TabItem label="Desktop app">
+    The **Browser pane** is a browser inside the app (Cmd+Shift+B on macOS, Ctrl+Shift+B on
+    Windows), with its own profile, separate from your browser. When Claude opens the viewer there, you see
+    the map while you talk, and Claude moves it: it changes floors, highlights places, draws routes.
+    You sign in once and the Browser pane remembers it for the viewer's address.
+  </TabItem>
+  <TabItem label="Terminal and VS Code">
+    Claude gives you the viewer link. Open it **in the browser on the same machine** where
+    Claude Code runs and keep the tab visible while you work: routes, highlights and
+    audit findings show up there. With a single screen, put the terminal and the browser
+    side by side.
+  </TabItem>
+</Tabs>
+
+<Aside type="caution" title="The viewer has to be visible">
+  A browser does not give animation frames to a hidden tab or panel, and the map is not
+  drawn. If the Browser pane is closed, or the viewer tab is behind another one, requests
+  wait and time out. Bring it to the front and ask Claude to try again. See
+  [Troubleshooting](/en/guides/troubleshooting/#the-viewer-does-not-respond).
+</Aside>
+
+## The map, the metrics and the kiosk inside the chat
+
+Three of the plugin's results include, besides the text, a small page that the app draws under the
+answer. They are **MCP Apps**, and only the desktop app shows them.
+
+<CardGrid>
+  <Card title="The floor map" icon="seti:image">
+    A floor of the map with what the viewer shows: highlights, pins, the route and the editor's
+    draft. You can pan, zoom in and click each store.
+  </Card>
+  <Card title="The metrics" icon="analytics">
+    Indicators, a chart per day and tables per product, for the usage summary, searches or
+    routes.
+  </Card>
+  <Card title="The kiosk preview" icon="desktop">
+    The kiosk or the QR directory with the personalization you are trying out, with tabs to
+    keep editing.
+  </Card>
+</CardGrid>
+
+Each widget is a snapshot of the moment it was requested: you can move it and click on it, but it does not follow the
+viewer. For an updated one, ask for it again. The page loads nothing from the internet: the data comes
+inside the result, and the map geometry does not go through the model, which only sees a summary.
+
+<Aside type="note">
+  The Code tab draws MCP Apps with an option that Anthropic does not document and that may change without
+  notice. If a widget stops appearing, the result still arrives as text.
+</Aside>
+
+## From a script
+
+With `claude -p` (non-interactive) the plugin loads the same way, but nobody opens the viewer. It is useful for
+questions that Claude can answer with a viewer already open somewhere else, or to get the
+link. `/plugin` does not work in `claude -p`; to install, use `claude plugin …` from the
+terminal.
+
+<LinkCard title="Troubleshooting" description="The viewer does not respond, widgets do not appear, Node.js and more." href="/en/guides/troubleshooting/" />

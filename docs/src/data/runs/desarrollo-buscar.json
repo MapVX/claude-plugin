@@ -1,0 +1,39 @@
+{
+  "id": "desarrollo-buscar",
+  "tool": "sdk_place_search",
+  "prompt": "Necesito el id del stand de MapVX y del Acceso Sector Oriente para la ruta de ejemplo",
+  "arguments": {
+    "query": "MapVX",
+    "map": "-O8b2HffXkbfjbZEObLh",
+    "limit": 5
+  },
+  "isError": false,
+  "text": "{\"map\":{\"id\":\"-O8b2HffXkbfjbZEObLh\",\"title\":\"ETM Day!\",\"shown\":true},\"total\":1,\"places\":[{\"id\":\"-OCGcg5g0PliAvNV14KP\",\"code\":\"\",\"title\":\"MapVX\",\"category\":\"Stand\",\"floors\":[\"Nivel General\"],\"position\":{\"lat\":-33.3992467297688,\"lng\":-70.60248770642728}}]}",
+  "structuredContent": {
+    "map": {
+      "id": "-O8b2HffXkbfjbZEObLh",
+      "title": "ETM Day!",
+      "shown": true
+    },
+    "total": 1,
+    "places": [
+      {
+        "id": "-OCGcg5g0PliAvNV14KP",
+        "code": "",
+        "title": "MapVX",
+        "category": "Stand",
+        "floors": [
+          "Nivel General"
+        ],
+        "position": {
+          "lat": -33.3992467297688,
+          "lng": -70.60248770642728
+        }
+      }
+    ]
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-04T18:37:40.894Z",
+  "ms": 6
+}

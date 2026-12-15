@@ -1,0 +1,147 @@
+# @mapvx/web-js 4.10.0 — public methods
+
+Generated from the 4.10.0 release source (`src/sdk.ts`, `src/map/map.ts` of MapVX/sdk-web, tag 4.10.0):
+one line per method, the first sentence of its JSDoc. Full signatures and examples:
+https://docs.mapvx.app/sdk-web/ (API reference). Only these methods exist; do not call others.
+
+## `MapVXSDK` — returned by `initializeSDK(token, config?)`
+
+- `createMap()` — Creates a map within a specified HTML element container using the provided map configuration.
+- `getConfiguration()` — Obtain initial configuration of a parent place map
+- `getAnyConfiguration()` — Obtain the initial configuration of a parent place map with the user's auth token instead of the api key.
+- `getCampaigns()` — Obtain the campaigns configured for a maps-group (totem screensaver playlist).
+- `getCategories()` — Obtain categories of a place
+- `getTransport()` — Obtains the data of a particular transport according to the identifier
+- `getAvailablePlaces()` — Get the places associated to the token added on the class constructor.
+- `prefetchMapStyle()` — Fetch a place's map style ahead of createMap, so the map does not wait for it.
+- `getScene3DConfig()` — Get the 3D scene published for a place, ready for MapConfig.scene3D.
+- `getSubPlaces()` — Get the sub-places from a parent place.
+- `getInstitutions()` — Get information from all institutions of the apiKey.
+- `getRoute()` — Get a route.
+- `getRouteV2()` — Get a route.
+- `getLiveRoute()` — Get a route from the live routing endpoint (`/sdk/liveroute`).
+- `getPlacesByInput()` — Get a list of places that match a input.
+- `searchPlacesByTags()` — Search places by one or more tags.
+- `getPlacesByCategory()` **(deprecated)** — Get a list of places from a determined category.
+- `setGeoLocation()` — Set the geolocation object to use for tracking the user's location.
+- `getUserLocation()` — Get location of current user with latitude and longitude info
+- `watchUserPosition()` — Watches the user's position and calls the provided callback with a custom LatLng object.
+- `unWatchUserPosition()` — Unregister user location monitoring
+- `getPlaceDetail()` — Get the information from a place.
+- `getCachedPlaces()` — Get the cached information of the places.
+- `getAnyPlaceDetail()` — Get the information from a place.
+- `getPlacesFromInstitution()` — Get the list of places from a specific institution.
+- `getAnySubPlaces()` — Get the sub-places from a parent place.
+- `loadRoutesForOriginCache()` — Retrieves information of routes from an specific place to every other subplace of it's own parent place.
+- `getCacheTimestamp()` — Returns the timestamp of the last cache update for the specified parent place.
+- `cleanRoutesCache()` — Delete cache for normal and accessible routes if exist
+- `getCssCustomization()` — Get the CSS customization associated with the api key for the different products.
+- `watchUserHeading()` — Watches the user's heading and calls the provided callback with the heading value.
+- `unwatchUserHeading()` — Unregister user heading monitoring
+- `notifyHealth()` — Notify to the server the current status of the totem,
+- `setSdkLang()` — Set the language of the SDK.
+- `setAuthToken()` — Sets or renews the signed-in user's token (SDKConfig.authToken) the SDK's routes, search, categories, campaigns, CSS customization and institutions are requested with; it also renews the maps this SDK created with a token.
+
+## Errors — exported next to `initializeSDK`
+
+- `MVXAccessDeniedError` — What a request made with the user's token rejects with when that user may not read the venue (403); never a not-found.
+- `isAccessDeniedError(error)` — Whether `error`, or any error in its `cause` chain, is an `MVXAccessDeniedError`.
+
+## `MapVXMap` — returned by `sdk.createMap(container, mapConfig)`
+
+- `destroyMap()` — Destroys the map and frees its resources. (The MapLibre `Map` itself is the `map` property, for features the SDK does not wrap.)
+- `addMarker()` — Adding a marker to the map and to the list of current marker references.
+- `updateMarker()` — update a marker to the map and to the list of current marker references.
+- `updateMarkerPosition()` — Update the position of a marker on the map.
+- `removeMarker()` — Removes from the current map the marker that corresponds to the id provided
+- `removeAllMarkers()` — Removes all markers from the map.
+- `openMarkerPopup()` — Opens the popup of the marker with the specified ID (see `MarkerConfig.popup`).
+- `closeMarkerPopup()` — Closes the popup of the marker with the specified ID, if it is open.
+- `showMarker()` — Shows the marker with the specified ID.
+- `hideMarker()` — Hides the marker with the specified ID.
+- `addCircle()` — Adds a metric radius circle to the map and to the list of current circle references.
+- `updateCircle()` — Updates an existing circle, fully replacing its configuration by id.
+- `updateCirclePosition()` — Updates the center, and optionally the radius, of a circle on the map.
+- `updateCircleStyle()` — Updates the styling of an existing circle without recreating its geometry.
+- `getCircle()` — Retrieves a circle by id from the map.
+- `getCircles()` — Retrieves all circles currently on the map.
+- `hasCircle()` — Checks if a circle with the given id exists on the map.
+- `removeCircle()` — Removes from the current map the circle that corresponds to the id provided.
+- `removeAllCircles()` — Removes all circles from the map.
+- `showCircle()` — Shows the circle with the specified ID after it has been hidden.
+- `hideCircle()` — Hides the circle with the specified ID without deleting it.
+- `addPolyline()` — Draws a line through a list of positions — a path, a walked trajectory, the link between two points.
+- `addPolygon()` — Draws a filled area — a geofence, a zone, a highlighted region of a floor.
+- `updatePolyline()` — Replaces the polyline with the given `id` by a new configuration, keeping its hidden state.
+- `updatePolygon()` — Replaces the polygon with the given `id` by a new configuration, keeping its hidden state.
+- `getShape()` — Retrieves a polyline or polygon by id.
+- `getShapes()` — Retrieves every polyline and polygon on the map.
+- `hasShape()` — Checks whether a polyline or polygon with the given id exists on the map.
+- `removeShape()` — Removes the polyline or polygon with the given id.
+- `removeAllShapes()` — Removes every polyline and polygon from the map.
+- `showShape()` — Shows a polyline or polygon hidden with hideShape.
+- `hideShape()` — Hides a polyline or polygon without deleting it.
+- `addHeatmap()` — Draws weighted points as a heatmap: a smooth density surface rendered on the GPU, where busy areas glow and quiet ones fade out.
+- `updateHeatmap()` — Replaces an existing heatmap's configuration by id.
+- `getHeatmap()` — Retrieves a heatmap by id.
+- `getHeatmaps()` — Retrieves every heatmap on the map, in draw order.
+- `hasHeatmap()` — Checks whether a heatmap with the given id exists on the map.
+- `removeHeatmap()` — Removes the heatmap with the given id.
+- `removeAllHeatmaps()` — Removes every heatmap from the map.
+- `showHeatmap()` — Shows a heatmap hidden with hideHeatmap.
+- `hideHeatmap()` — Hides a heatmap without deleting it.
+- `updateCamera()` — Update the camera position on the map
+- `setMinZoom()` — Adjusts the lower zoom limit
+- `setMaxZoom()` — Adjusts the upper zoom limit
+- `setBearing()` — Sets the map bearing (rotation) in degrees, measured clockwise from north.
+- `setRotationEnabled()` — Enables or disables user rotation of the map at runtime.
+- `setPanEnabled()` — Enables or disables panning the map by dragging or swiping at runtime.
+- `setScrollZoomEnabled()` — Enables or disables zooming with the scroll wheel / trackpad at runtime.
+- `setMaxBounds()` — Limits the movement of the map to a bounding box calculated with the coordinate array If the coordinates are less than 2, then the function does nothing.
+- `fitCoordinates()` — Change the camera of the map to contain the visible area within an specific list of LatLng.
+- `easeToCoordinates()` — Like fitCoordinates, but performs the camera change with `easeTo` over an ORIENTED bounding box aligned to the target bearing.
+- `fitRouteByPlace()` — Adjusts the map view to show only the steps within a specific place/building.
+- `getBearing()` — Returns the map's current bearing.
+- `getZoomLevel()` — Obtain the current zoom level of the map.
+- `getCurrentFloor()` — Obtain the id of the current floor.
+- `updateFloor()` — Updates the floor shown on the map and the reference to the current floor.
+- `setStyle()` — Swaps the map's visual style in place, keeping the current parent place, floor, markers and camera.
+- `updateParentPlaceAndFloor()` — Update the current parent place and floor displayed on the map.
+- `getContainer()` — Returns the map's containing HTML element.
+- `resize()` — Forces the map to recalculate its container size and repaint.
+- `addRoute()` — Adds a new route to the map or replaces the old one.
+- `addLiveRoute()` — Adds a new live route to the map or replaces the old one, using the live routing endpoint (`/sdk/liveroute`).
+- `updateRouteProgress()` — Update the visual progress of a route based on an external user position.
+- `removeRoute()` — Removes a route from the map.
+- `removeRouteById()` — Remove a specific route from the map by its ID.
+- `removeAllRoutes()` — Remove all routes from the map.
+- `getActiveRouteIds()` — Get the IDs of all active routes on the map.
+- `setPlacesAsSelected()` — Colors specific places on the map based on provided place IDs.
+- `clearColoredPlaces()` — Clear the colored places on the map.
+- `addBorderToPlaces()` — Add a border to the specific places on the map.
+- `clearBorderedPlaces()` — Clear the borders added with addBorderToPlaces.
+- `startClickListener()` — Function to activate the listening to the clicks of places on the map Only clicks that land on a place are reported; use startCoordinateClickListener to hear about the re
+- `stopClickListener()` — Function to deactivate the listening to the clicks of places on the map Leaves a coordinate listener started with startCoordinateClickListener reporting.
+- `startCoordinateClickListener()` — Listen to every click on the map, with the coordinate it landed on.
+- `stopCoordinateClickListener()` — Function to deactivate the listener started by startCoordinateClickListener.
+- `getIndoorAreasAt()` — Returns the indoor areas (stores, rooms, corridors, the floor outline...) that contain a coordinate, as GeoJSON polygons in longitude/latitude.
+- `getIndoorAreaByPlaceId()` — Returns the indoor area of a place, as a GeoJSON polygon in longitude/latitude.
+- `startAnimateRoute()` — Start of the route animation on the map application starts the animation again after the user left the path (see RouteRequestOptions).
+- `startAnimateRouteV2()` — Start of the route animation on the map.
+- `pauseAnimateRoute()` — Pause of the route animation on the map.
+- `resumeAnimateRoute()` — Resume of the route animation on the map.
+- `restartAnimateRoute()` — Restart the animation of the route.
+- `stopAnimateRoute()` **(deprecated)** — Complete stop of the route animation on the map
+- `addStepAnimation()` — Add a step animation to the map.
+- `addStepAnimationV2()` — Add a step animation to the map.
+- `nextStepAnimation()` — Animate the current step and leave the map ready for the next step animation.
+- `previousStepAnimation()` — Leave the map ready to animate the previous step.
+- `centerOnCurrentStepAnimation()` — Center the map on the current marker position for animation based on steps
+- `addUserLocationTracking()` — Geolocate the user and track their current location on the current map
+- `removeUserLocationTracking()` — Remove user location tracking from the map
+- `setLang()` — function to change the lang of requests
+- `setAuthToken()` — Replaces the user's bearer token the map was created with (MapConfig.authToken).
+- `setParentPlace()` — Sets selected place as new parent place for loaded map and, if desired, loads new style
+- `removeParentPlace()` — Removes parent place property for current map
+- `isInsideBounds()` — Check if given position is inside map bounds or not
+- `clearTileCache()` — Clears the tile cache, forcing tiles to be re-fetched on next request.

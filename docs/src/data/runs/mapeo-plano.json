@@ -1,0 +1,41 @@
+{
+  "id": "mapeo-plano",
+  "tool": "viewer_layout_plane_image",
+  "arguments": {
+    "floor": "Piso 8"
+  },
+  "isError": false,
+  "text": "{\"floor\":{\"floorId\":\"0bc0b1dd-b225-4ab1-a7d5-0322adf50603\",\"name\":\"Piso 8\",\"revision\":0},\"plan\":{\"width\":1600,\"height\":720,\"placed\":true},\"region\":{\"x\":0,\"y\":0,\"width\":1600,\"height\":720},\"frame\":{\"x\":0,\"y\":0,\"scale\":0.98},\"grid\":true,\"image\":{\"width\":1568,\"height\":706}}",
+  "structuredContent": {
+    "floor": {
+      "floorId": "0bc0b1dd-b225-4ab1-a7d5-0322adf50603",
+      "name": "Piso 8",
+      "revision": 0
+    },
+    "plan": {
+      "width": 1600,
+      "height": 720,
+      "placed": true
+    },
+    "region": {
+      "x": 0,
+      "y": 0,
+      "width": 1600,
+      "height": 720
+    },
+    "frame": {
+      "x": 0,
+      "y": 0,
+      "scale": 0.98
+    },
+    "grid": true,
+    "image": {
+      "width": 1568,
+      "height": 706
+    }
+  },
+  "images": 1,
+  "widget": false,
+  "calledAt": "2026-12-09T19:08:29.191Z",
+  "ms": 46
+}

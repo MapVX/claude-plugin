@@ -1,0 +1,103 @@
+---
+title: Crea y agrega campañas de publicidad desde tu agente
+description: "Crear una campaña para los kioscos, subir su video, fijar sus horarios y pedir que se active, desde la conversación, con aprobación en el portal."
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
+import Chat from "../../../components/chat/Chat.astro"
+import User from "../../../components/chat/User.astro"
+import Claude from "../../../components/chat/Claude.astro"
+import Action from "../../../components/chat/Action.astro"
+
+Las campañas son la publicidad que muestran los kioscos: imágenes o videos,
+con fechas y horarios. Con el [conector de MapVX](/get-started/connector/), Claude arma la campaña
+completa desde la conversación (el borrador, el video, los horarios) y pide activarla en los kioscos
+que nombres. Ningún kiosco la muestra hasta que una persona con acceso al cliente aprueba esa
+activación en el portal.
+
+<Aside type="note" title="Datos de ejemplo">
+  Esta página usa una campaña, un video e ids **inventados**. Las respuestas tienen la forma real de
+  las respuestas del conector.
+</Aside>
+
+## Crear la campaña
+
+Dale a Claude el nombre, las fechas y el enlace del video o la imagen. Antes de crear nada, te dice
+qué va a hacer y espera tu sí.
+
+<Chat>
+  <User>Crea una campaña «Temporada de verano» para los kioscos, del 15 de diciembre al 31 de enero, con este video vertical: https://cdn.example.com/verano-vertical.mp4</User>
+  <Claude>
+    Voy a crear el borrador «Temporada de verano», del 15 de diciembre de 2026 al 31 de enero de
+    2027, y a agregarle el video para pantallas verticales. Ningún kiosco lo mostrará hasta que se
+    active. ¿Sigo?
+  </Claude>
+  <User>Sí</User>
+  <Action run="campanas-crear" />
+  <Action run="campanas-video" />
+  <Claude>
+    Listo: el borrador «Temporada de verano» tiene el video vertical. Todavía no corre en ningún
+    kiosco.
+  </Claude>
+</Chat>
+
+El video o la imagen se descarga de un enlace público. Sirven imágenes PNG, JPEG o WebP, y videos MP4
+o WebM, para pantallas horizontales o verticales. Si tus kioscos tienen las dos orientaciones,
+agrega una pieza para cada una.
+
+## Horarios
+
+Para que la campaña corra solo algunos días o en algunas horas, dile a Claude cuáles.
+
+<Chat>
+  <User>Que se muestre solo viernes, sábado y domingo, de 11:00 a 21:00</User>
+  <Action run="campanas-horario" />
+  <Claude>
+    La campaña queda los viernes, sábados y domingos de 11:00 a 21:00, hora local del kiosco.
+  </Claude>
+</Chat>
+
+## Activarla
+
+Activar una campaña es una **propuesta**: Claude la pide y una persona la aprueba.
+
+<Chat>
+  <User>Actívala en los dos kioscos de la entrada norte</User>
+  <Action run="campanas-activar" />
+  <Claude>
+    Pedí activar «Temporada de verano» en los dos kioscos de la entrada norte. Nada cambió todavía:
+    queda esperando que alguien con acceso al cliente la apruebe en el portal, en el enlace de la
+    respuesta.
+  </Claude>
+</Chat>
+
+<Steps>
+
+1. Claude busca los kioscos del mapa y los nombra en la propuesta. Activarla en todos los kioscos
+   del grupo pide que lo digas explícitamente.
+
+2. La persona que aprueba ve la propuesta en el portal, con la campaña, las piezas, los horarios y
+   los kioscos.
+
+3. Al aprobarla, la campaña empieza a correr en esos kioscos, en las fechas y los horarios del
+   borrador.
+
+</Steps>
+
+## Lo que también puedes pedir
+
+Puedes preguntar qué campañas tiene el cliente y en qué estado están («¿qué campañas corren este
+mes?»), revisar una campaña antes de activarla («muéstrame las piezas y los horarios de Temporada de
+verano») o cambiar sus horarios mientras sea un borrador. El conector se autoriza una vez en `/mcp`,
+con tu cuenta del portal: ver [autorizar el conector](/get-started/connector/).
+
+<Aside type="tip" title="Próximamente">
+  Subir el archivo desde el chat, sin un enlace público.
+</Aside>
+
+## Sigue con
+
+<CardGrid>
+  <LinkCard title="Personaliza tus kioscos" description="Colores, directorio e íconos, con vista previa." href="/use-cases/personalize/" />
+  <LinkCard title="Herramientas de campañas del conector" description="En la documentación del conector MCP." href="https://docs.mapvx.app/mcp/" />
+</CardGrid>

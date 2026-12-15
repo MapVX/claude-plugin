@@ -1,0 +1,86 @@
+---
+title: Sign in to the viewer
+description: The MapVX viewer shows your clients' maps with your portal account. You sign in yourself, in the viewer, never in the chat.
+---
+
+import { Aside, LinkCard, Steps, Tabs, TabItem } from "@astrojs/starlight/components"
+import Shot from "../../../../components/Shot.astro"
+import signIn from "../../../../assets/capturas/viewer-inicio-sesion.jpg"
+import Terminal from "../../../../components/Terminal.astro"
+
+The viewer is a local page (`http://localhost:47821/`) that draws MapVX maps with the web
+SDK. It shows what **your MapVX portal account** can see: your clients' maps, with their
+published content. It does not use API keys. You sign in once, on the viewer's page, and the browser
+remembers it for the next sessions.
+
+<Aside type="danger" title="You sign in yourself">
+  Sign in on the viewer's page, never in the chat. Claude will not ask you for your password, a
+  token or an API key. If it ever does, do not type them: the [usage
+  rules](/en/guides/security/) forbid it.
+</Aside>
+
+## How
+
+<Steps>
+
+1. Ask Claude for a map or type `/mapvx`. Claude starts the viewer on your machine and gets its
+   address.
+
+2. Open the viewer. In the **desktop app**, Claude opens it for you in the Browser pane, next to
+   the conversation. In the **terminal**, Claude gives you the link to open in the browser on
+   the same machine.
+
+3. Sign in with your portal account: with **Google**, or with **email and password**. It is the same
+   sign-in as the MapVX portal for the chosen environment (production, by default).
+
+4. If you work with several clients, pick one with the client button in the header. The viewer
+   remembers your choice per environment.
+
+</Steps>
+
+<Shot src={signIn} alt="The viewer's sign-in screen: Continue with Google button, or email and password" caption="The viewer, before signing in." width={400} />
+
+In the terminal, the first thing you see is the viewer link. This is a real answer, with the
+launch key at the end of the link replaced by an ellipsis:
+
+<Terminal log="terminal-primer-mapa" title="claude -p in the terminal" />
+
+## The viewer link is personal
+
+The link ends in `#k=…`. That is the **launch key**: a random value created each time the
+viewer starts, that is, in each Claude Code session. Without it, no other site or program on your
+machine can move the viewer. The browser never sends it to a server, because it comes after the
+`#`, and the viewer removes it from the address bar as soon as it reads it.
+
+That is why you do not share the link. Do not paste it into tickets, commits, documents or messages: whoever
+has it could move your viewer while it is open. A link from a previous session stops working,
+so if you need it again, ask Claude for a new one.
+
+## What it saves and what it does not
+
+The session is saved in the browser, for the viewer's exact address. If you change the
+[port](/en/reference/configuration/), the address changes and you have to sign in again. Your
+account's token stays in the page: the viewer does not record it in any log and does not
+send it to the plugin's local server or to Claude. What Claude receives are the results (maps,
+places, routes), never the credential.
+
+To sign out, open the account menu, under your name in the viewer's header. If an
+administrator set your password, the viewer asks you to change it in the portal first.
+
+## What you see depending on your account
+
+<Tabs>
+  <TabItem label="Client account">
+    You see the maps of the clients your account has access to in the portal, with their published
+    content. Usage metrics appear if your client has analytics turned on. If the portal
+    does not let you do something, neither does the viewer: a 403 is an answer, not a plugin error.
+  </TabItem>
+  <TabItem label="MapVX staff">
+    Accounts with the *MapVX Admin* or *MapVX View* roles can search for any client with the
+    client button and have a map style picker in the header. They are also the only ones
+    who see kiosk personalization. The [rules for
+    staff](/en/guides/security/#mapvx-staff) ask them to open only what the task needs.
+  </TabItem>
+</Tabs>
+
+<LinkCard title="Next: authorize the connector" description="To save drafts and request publishing." href="/en/get-started/connector/" />

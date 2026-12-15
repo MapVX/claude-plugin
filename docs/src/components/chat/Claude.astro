@@ -1,0 +1,24 @@
+---
+// Claude's answer, in Markdown.
+---
+
+<div class="claude sl-markdown-content"><slot /></div>
+
+<style>
+  .claude {
+    color: var(--sl-color-white);
+    padding: 0 0.15rem;
+  }
+  .claude :global(p:first-child) {
+    margin-top: 0;
+  }
+  .claude :global(table) {
+    font-size: var(--sl-text-sm);
+  }
+  .claude :global(th),
+  .claude :global(td) {
+    padding: 0.3rem 0.6rem;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+    text-align: start;
+  }
+</style>

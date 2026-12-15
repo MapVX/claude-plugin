@@ -1,0 +1,77 @@
+---
+// What Claude did between a request and its answer, in one line and in words (src/data/actions.ts),
+// from a run captured with docs/capture/harness.mjs. The tool's name, arguments and JSON stay out:
+// the reader follows the conversation, and the reference documents the calls.
+import { ACTIONS, type ActionKind } from "../../data/actions"
+import { getRun } from "../../lib/runs"
+import { langOf } from "../../lib/i18n"
+
+interface Props {
+  run: string
+}
+const { run: id } = Astro.props
+const run = getRun(id)
+const action = ACTIONS[id]
+if (!action) throw new Error(`No action text for run "${id}": add it to src/data/actions.ts.`)
+const lang = langOf(Astro)
+
+const ICONS: Record<ActionKind, string> = {
+  // A magnifier, a map pin, a chat bubble, a pencil and a person waiting.
+  look: "M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.2 4.2-1.4 1.4-4.2-4.2A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z",
+  map: "M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7Zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5Z",
+  chat: "M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 2v9h1v2l2.5-2H19V6H5Z",
+  draft: "M15.2 3.6a2 2 0 0 1 2.8 0l2.4 2.4a2 2 0 0 1 0 2.8L9 20.2 3 21l.8-6L15.2 3.6Zm1.4 1.4L5.7 16l-.3 2.6 2.6-.3L19 7.4 16.6 5Z",
+  request: "M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm1 3v4.6l3.2 1.9-1 1.7L11 12.7V7h2Z",
+}
+const NOTES = {
+  chat: { es: "en el chat", en: "in the chat" },
+  example: { es: "datos de ejemplo", en: "example data" },
+  error: { es: "falló", en: "failed" },
+}
+---
+
+<div class:list={["action", action.kind, { error: run.isError }]}>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[action.kind]}></path></svg>
+  <span class="text">{action[lang]}</span>
+  {run.widget && <span class="tag">{NOTES.chat[lang]}</span>}
+  {run.example && <span class="tag dashed">{NOTES.example[lang]}</span>}
+  {run.isError && <span class="tag err">{NOTES.error[lang]}</span>}
+</div>
+
+<style>
+  .action {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding: 0.1rem 0.15rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  svg {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+  }
+  .draft svg,
+  .request svg {
+    color: var(--sl-color-text-accent);
+  }
+  .text {
+    font-style: italic;
+  }
+  .tag {
+    font-size: var(--sl-text-xs);
+    padding: 0 7px;
+    border-radius: 999px;
+    border: 1px solid var(--sl-color-gray-5);
+  }
+  .dashed {
+    border-style: dashed;
+  }
+  .err {
+    border-color: #c0392b;
+    color: #c0392b;
+  }
+</style>

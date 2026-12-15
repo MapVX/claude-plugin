@@ -1,0 +1,98 @@
+---
+title: Install in the desktop app
+description: Install the MapVX plugin in the Code tab of the Claude desktop app, on macOS or Windows, in a few minutes.
+---
+
+import { Aside, Card, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
+import Shot from "../../../../components/Shot.astro"
+import addMenu from "../../../../assets/capturas/app-plugins-agregar.jpg"
+import addMarketplace from "../../../../assets/capturas/app-agregar-marketplace.jpg"
+import findPlugin from "../../../../assets/capturas/app-buscar-mapvx.jpg"
+
+The Claude desktop app (macOS and Windows) includes Claude Code in its **Code** tab, and that is
+where the plugin works best: the viewer opens in the **Browser pane**, next to the conversation, and
+the map, the metrics and kiosk personalization are drawn inside the chat. Installing it takes a few
+minutes: you add the MapVX marketplace once, add the plugin and open a new session.
+
+## Before you start
+
+Check that you have these three things. None of them is specific to MapVX except the portal account.
+
+<CardGrid>
+  <Card title="The desktop app" icon="laptop">
+    The Claude app, signed in and with access to the **Code** tab, on macOS or Windows.
+  </Card>
+  <Card title="Node.js 20 or later" icon="node">
+    The plugin's viewer runs with `node` on your machine. Check it in a terminal with
+    `node --version`.
+  </Card>
+  <Card title="A portal account" icon="padlock">
+    The same account you use to sign in to the MapVX portal. The viewer shows what that account can
+    see.
+  </Card>
+</CardGrid>
+
+The app syncs the marketplace from GitHub with git, so your machine also needs `git` and access to
+`github.com`.
+
+## Install
+
+<Steps>
+
+1. In the app's sidebar, go to **Plugins**, open **Add** and choose
+   **Add marketplace**. You only do this once per machine.
+
+   <Shot src={addMenu} alt="The Plugins page of the desktop app with the Add menu open: Upload plugin, Add custom connector, Create with Claude, Add marketplace and Manage marketplaces" caption="Plugins → Add → Add marketplace." />
+
+2. Choose **Add from a repository** and type the GitHub repository
+   `MapVX/claude-plugin`. The app clones it with git and reads the plugin catalog it contains.
+
+   <Shot src={addMarketplace} alt="The Add marketplace dialog, with the options Browse Anthropic sources and Add from a repository" caption="Add from a GitHub repository or a git URL." />
+
+3. Search for **mapvx** in Plugins and choose **Add to this computer**.
+
+   <Shot src={findPlugin} alt="Searching for “mapvx” in Plugins shows the Mapvx plugin, by MapVX, with the Add to this computer button" caption="The MapVX plugin, ready to add." />
+
+4. Open a new session in the Code tab. If you already had one open, type `/reload-plugins`
+   so it loads the plugin.
+
+5. Type `/mapvx`, or ask Claude for a map: “Show me the ETM Day map”. Claude opens the
+   viewer in the Browser pane and asks you to [sign in](/en/get-started/sign-in/) there, with
+   your portal account.
+
+6. The first time you ask for a change, such as saving a draft, [authorize the
+   connector](/en/get-started/connector/) in `/mcp`.
+
+</Steps>
+
+<Aside type="tip" title="From the terminal too">
+  The app reads the same configuration as Claude Code (`~/.claude`). If you prefer, add the
+  marketplace and install the plugin with `claude plugin marketplace add MapVX/claude-plugin` and
+  `claude plugin install mapvx@mapvx`, and continue from step 4.
+</Aside>
+
+<Aside type="caution" title="Use a local session">
+  Claude Code cloud sessions do not load the plugins on your machine, and WSL sessions do not
+  have them either. The viewer runs on your computer, so it needs a local session.
+</Aside>
+
+## Update
+
+When a new version comes out, update it from the app's **Plugins** page (**Add** →
+**Manage marketplaces**) or from a terminal:
+
+```bash
+claude plugin marketplace update mapvx
+claude plugin update mapvx@mapvx
+```
+
+Sessions that were already open keep the previous version until you type
+`/reload-plugins` or open a new session. After updating, check `/mcp`: the connector may
+ask you to authorize it again.
+
+## Next
+
+<CardGrid>
+  <LinkCard title="Sign in to the viewer" description="Your portal account, on the viewer's page, never in the chat." href="/en/get-started/sign-in/" />
+  <LinkCard title="Try a first case" description="Open a map and highlight places by name." href="/en/use-cases/find-places/" />
+</CardGrid>

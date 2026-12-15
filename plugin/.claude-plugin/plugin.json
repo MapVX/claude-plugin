@@ -1,0 +1,50 @@
+{
+  "name": "mapvx",
+  "version": "0.14.1",
+  "description": "Show MapVX maps and places on a real map next to the conversation, audit a map's content, show routes, draft MapVX content through the agent connector, and get help with the MapVX web SDK.",
+  "author": {
+    "name": "MapVX"
+  },
+  "homepage": "https://docs.mapvx.app/claude-plugin/",
+  "repository": "https://github.com/MapVX/claude-plugin",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": ["mapvx", "maps", "indoor", "places"],
+  "userConfig": {
+    "environment": {
+      "type": "string",
+      "title": "Environment",
+      "description": "Which MapVX environment the viewer talks to.",
+      "options": ["production", "staging"],
+      "default": "production"
+    },
+    "lang": {
+      "type": "string",
+      "title": "Language",
+      "description": "Language of place names and map labels (for example es, en, pt).",
+      "default": "es"
+    },
+    "port": {
+      "type": "number",
+      "title": "Viewer port",
+      "description": "Local port of the viewer. Keep it fixed so the browser remembers the viewer between sessions.",
+      "default": 47821,
+      "min": 1024,
+      "max": 65535
+    }
+  },
+  "mcpServers": {
+    "viewer": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/dist/server.mjs"],
+      "env": {
+        "MAPVX_ENVIRONMENT": "${user_config.environment}",
+        "MAPVX_LANG": "${user_config.lang}",
+        "MAPVX_VIEWER_PORT": "${user_config.port}"
+      }
+    },
+    "connector": {
+      "type": "http",
+      "url": "https://api-portal.mapvx.app/mcp"
+    }
+  }
+}

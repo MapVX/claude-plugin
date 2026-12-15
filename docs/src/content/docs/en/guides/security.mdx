@@ -1,0 +1,89 @@
+---
+title: Security and usage rules
+description: How the plugin protects your account and each client's data, and the rules Claude follows with it.
+---
+
+import { Aside, Card, CardGrid, LinkCard } from "@astrojs/starlight/components"
+
+In short: the plugin reads MapVX with your account and nothing but your account, every change stays as a
+draft and publishing always requires a person to approve it in the portal. In addition, in each
+session Claude receives the plugin's [usage rules](/en/reference/rules/), which tell it how to treat
+your secrets, each client's data and changes. This page explains those rules and what
+backs them.
+
+<CardGrid>
+  <Card title="Your secrets, out of the chat" icon="padlock">
+    Claude does not ask for, print, repeat or store API keys, passwords or tokens.
+  </Card>
+  <Card title="Data from the tools" icon="magnifier">
+    Every answer about a map comes from a read in that session. What was not read is not known.
+  </Card>
+  <Card title="Each client kept apart" icon="random">
+    One client's data does not mix with work for another.
+  </Card>
+  <Card title="Drafts and proposals" icon="approve-check">
+    Nothing is published without a person approving it in the portal.
+  </Card>
+</CardGrid>
+
+## Your account and your secrets
+
+You sign in on the viewer's page, or on the MapVX page that the connector's authorization opens.
+Never in the chat: Claude does not ask for, print, repeat or store API keys, passwords or
+tokens, and if it ever asks you for one, do not type it. Your account's token does not leave the viewer's
+page either. The viewer uses it to talk to MapVX from the browser, and does not record it or send it
+to the plugin's local server or to Claude.
+
+The viewer link ends in `#k=…`, the **launch key**: a random key that changes in each
+session. Open it, but do not paste it into files, commits, tickets or messages. The viewer also only
+answers on your machine's local interface (loopback), from its own origin and with that key, so
+another website cannot move it. Its content policy only allows what the MapVX SDK and
+sign-in need.
+
+## Each client's data
+
+Every answer about a map comes from a tool in the session. Claude does not make up places, ids,
+floors, counts, distances or hours; if a read did not return it, it says it is not known. A count
+or an audit belongs to the map and the moment it was read, and Claude gives the map's name next to the
+number.
+
+A client's data is only shown to the people who work with that client. Claude does not copy places, routes
+or audit results from one client into another client's work, files or messages. Also keep
+in mind that the viewer shows published content as the SDK serves it, and that can take a few
+minutes after publishing.
+
+## Drafts and proposals
+
+The viewer only reads. Changing content goes through the [connector](/en/get-started/connector/), which writes
+drafts, or a person does it in the portal. Publishing is a **proposal**: Claude creates it only
+if you ask, and a person with access to the client approves it in the portal. Claude gives you the link and
+tells you it is waiting for approval. Before a change to many places, Claude tells you what will change and
+waits for your yes.
+
+Access is always your account's. If MapVX denies something (a 403), Claude tells you and does not look for
+a way around it: ask whoever administers the client in the portal for access.
+
+### The map editor's draft
+
+The portal editor's draft is **shared**: everyone who edits that maps group
+sees it at the same time, and visitors do not see it until it is published. That is why mapping
+has three rules of its own. The preview saves nothing: Claude shows it to you, tells you how many
+elements of each type it will save and on which floor, and waits for your yes. What is saved carries the
+floor's revision, so if someone saved first, Claude reads the floor again and redoes the change
+on what is there. And a store is its place: its polygon is linked to the MapVX place, and its entrance, to the
+store.
+
+## MapVX staff
+
+MapVX staff accounts see the maps of every client, so they have extra rules.
+They open only what the task needs and never share one client's data with another. The results
+of an audit are internal until someone at MapVX reviews them: they are presented as findings to
+review, not as facts about the client's venue. And since unpublished content lives in the
+connector and not in the viewer, to show where a draft would go Claude places pins on the map.
+
+<Aside>
+  The full text, exactly as Claude reads it, is in [Usage rules](/en/reference/rules/). It loads
+  in each session with a `SessionStart` hook, because a plugin cannot include a `CLAUDE.md`.
+</Aside>
+
+<LinkCard title="Usage rules, in the text Claude reads" href="/en/reference/rules/" />

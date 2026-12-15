@@ -1,0 +1,117 @@
+{
+  "id": "mapeo-guardar",
+  "tool": "layout_features_upsert",
+  "arguments": {
+    "group": "fa163f32-55f8-5241-abe9-f447f0d21b3f",
+    "floor": "0bc0b1dd-b225-4ab1-a7d5-0322adf50603",
+    "revision": 0,
+    "features": [
+      {
+        "type": "space",
+        "points": [
+          {
+            "lat": -33.4252295,
+            "lng": -70.6176515
+          },
+          {
+            "lat": -33.4251703,
+            "lng": -70.6175841
+          },
+          {
+            "lat": -33.4252093,
+            "lng": -70.6175348
+          },
+          {
+            "lat": -33.4252686,
+            "lng": -70.6176022
+          }
+        ],
+        "name": "Sala Andes",
+        "properties": {
+          "spaceKind": "room"
+        }
+      },
+      {
+        "type": "space",
+        "points": [
+          {
+            "lat": -33.4250584,
+            "lng": -70.6174569
+          },
+          {
+            "lat": -33.4250288,
+            "lng": -70.6174232
+          },
+          {
+            "lat": -33.4250678,
+            "lng": -70.617374
+          },
+          {
+            "lat": -33.4250974,
+            "lng": -70.6174076
+          }
+        ],
+        "name": "Baño",
+        "placeId": "73f145e3-c315-4c01-ba99-5ed3efc062fc",
+        "properties": {
+          "spaceKind": "room"
+        }
+      },
+      {
+        "type": "door",
+        "points": [
+          {
+            "lat": -33.4250892,
+            "lng": -70.6173983
+          }
+        ],
+        "properties": {
+          "category": "entrance",
+          "storeId": "73f145e3-c315-4c01-ba99-5ed3efc062fc"
+        }
+      }
+    ]
+  },
+  "isError": false,
+  "text": "{\"message\": \"Layout features written on Piso 8: 26 created, 0 modified, 0 removed. Changes the map editor's saved draft only: people with the editor open see it (and must reload a floor you changed), visitors and totems see nothing until a person approves a layout_publish_request in the MapVX portal.\", \"data\": {\"floor\": {\"name\": \"Piso 8\"}, \"revision\": 1, \"written\": {\"created\": 26, \"modified\": 0, \"removed\": 0}, \"warnings\": [], \"features\": [{\"id\": \"d6ea7af8-8eea-49c3-a334-5d2bc367387f\", \"type\": \"space\", \"name\": \"Sala Andes\", \"created\": true}, {\"id\": \"826607f6-e9c6-4604-ba68-07c2f7eeb6bc\", \"type\": \"space\", \"name\": \"Baño\", \"created\": true}, {\"id\": \"9ef20a60-4fcb-4cdc-8e52-860fe61b3b5b\", \"type\": \"door\", \"name\": null, \"created\": true}]}}",
+  "structuredContent": {
+    "message": "Layout features written on Piso 8: 26 created, 0 modified, 0 removed. Changes the map editor's saved draft only: people with the editor open see it (and must reload a floor you changed), visitors and totems see nothing until a person approves a layout_publish_request in the MapVX portal.",
+    "data": {
+      "floor": {
+        "name": "Piso 8"
+      },
+      "revision": 1,
+      "written": {
+        "created": 26,
+        "modified": 0,
+        "removed": 0
+      },
+      "warnings": [],
+      "features": [
+        {
+          "id": "d6ea7af8-8eea-49c3-a334-5d2bc367387f",
+          "type": "space",
+          "name": "Sala Andes",
+          "created": true
+        },
+        {
+          "id": "826607f6-e9c6-4604-ba68-07c2f7eeb6bc",
+          "type": "space",
+          "name": "Baño",
+          "created": true
+        },
+        {
+          "id": "9ef20a60-4fcb-4cdc-8e52-860fe61b3b5b",
+          "type": "door",
+          "name": null,
+          "created": true
+        }
+      ]
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-09T19:09:00.000Z",
+  "ms": 0,
+  "excerpt": true
+}

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MapVX metrics</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --surface: #f6f8fa;
+        --text: #1f2328;
+        --muted: #59636e;
+        --border: #d1d9e0;
+        --accent: #6e56cf;
+        --up: #1a7f37;
+        --down: #cf222e;
+        --bar: #c8bdf3;
+        font:
+          12px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      :root[data-theme="dark"] {
+        --bg: #1c1c1f;
+        --surface: #26262b;
+        --text: #ececf0;
+        --muted: #a0a0ab;
+        --border: #3a3a42;
+        --accent: #9e8cfc;
+        --up: #4ac26b;
+        --down: #f47067;
+        --bar: #4b3f86;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 12px;
+        background: var(--bg);
+        color: var(--text);
+      }
+      h1 {
+        margin: 0;
+        font-size: 14px;
+      }
+      h2 {
+        margin: 16px 0 6px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+      .meta {
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .tile {
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+      .tile .label {
+        color: var(--muted);
+      }
+      .tile .value {
+        font-size: 18px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .tile .delta {
+        font-size: 11px;
+        font-variant-numeric: tabular-nums;
+      }
+      .up {
+        color: var(--up);
+      }
+      .down {
+        color: var(--down);
+      }
+      .chart {
+        width: 100%;
+        height: 190px;
+        display: block;
+      }
+      .chart text {
+        fill: var(--muted);
+        font-size: 10px;
+      }
+      .chart .grid {
+        stroke: var(--border);
+        stroke-width: 1;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        margin-top: 4px;
+      }
+      .legend i {
+        display: inline-block;
+        width: 10px;
+        height: 3px;
+        margin-right: 4px;
+        vertical-align: middle;
+        border-radius: 2px;
+      }
+      .tip {
+        position: fixed;
+        pointer-events: none;
+        padding: 4px 8px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        white-space: nowrap;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 4px 6px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        vertical-align: middle;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none;
+        white-space: nowrap;
+      }
+      th.num,
+      td.num {
+        text-align: right;
+      }
+      th[aria-sort="ascending"]::after {
+        content: " ▲";
+      }
+      th[aria-sort="descending"]::after {
+        content: " ▼";
+      }
+      td.bar {
+        width: 34%;
+      }
+      td.bar span {
+        display: block;
+        height: 8px;
+        border-radius: 4px;
+        background: var(--bar);
+      }
+      .filter {
+        width: 100%;
+        max-width: 260px;
+        margin: 2px 0 6px;
+        padding: 4px 8px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface);
+        color: var(--text);
+        font: inherit;
+      }
+      .empty,
+      .error {
+        padding: 10px 0;
+        color: var(--muted);
+      }
+      .error {
+        color: var(--down);
+      }
+      .scroll {
+        max-height: 320px;
+        overflow: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="title">MapVX metrics</h1>
+    <div class="meta" id="meta">Waiting for the data…</div>
+    <main id="content"></main>
+    <div class="tip" id="tip" hidden></div>
+    <script type="module">
+      /*WIDGET_SCRIPT*/
+    </script>
+  </body>
+</html>

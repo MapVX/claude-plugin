@@ -1,0 +1,14 @@
+{
+  "id": "carga-categorias",
+  "tool": "category_list",
+  "arguments": {
+    "search": "hela"
+  },
+  "isError": false,
+  "text": "{\"message\":\"3 categor(ies)\",\"link\":\"https://mapvx.app/maps\",\"data\":{\"items\":[{\"id\":\"3380963d-f7fd-4afc-a49c-72740feed239\",\"code\":\"4bf58dd8d48988d1c9941735\",\"names\":[{\"en\":\"Ice Cream Shop\",\"es\":\"Heladería\",\"pt\":\"Sorveteria\",\"fr\":\"Glacier\",\"default\":\"Ice Cream Shop\"}],\"icon\":null},{\"id\":\"5a07f738-fde9-4d05-8e2c-3e8bacfa8a2e\",\"code\":\"512e7cae91d4cbb4e5efe0af\",\"names\":[{\"en\":\"Frozen Yogurt Shop\",\"es\":\"Tienda de yogur helado\",\"pt\":\"Loja de Iogurte Gelado\",\"fr\":\"Boutique de yaourts glacés\",\"default\":\"Frozen Yogurt Shop\"}],\"icon\":null},{\"id\":\"ca50c51c-3c09-4d81-8f32-0532e41fe9f0\",\"code\":\"-OAxRciRSMV23tXccH_6\",\"names\":[{\"en\":\"Restaurants, Cafeteria and Ice Cream Parlors\",\"es\":\"Restaurantes, Cafeterías y Heladerías\",\"default\":\"Restaurantes, Cafeterías y Heladerías\"}],\"icon\":\"plate-utensils\"}],\"total\":3,\"limit\":25,\"offset\":0,\"hasMore\":false,\"nextOffset\":null}}",
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-11T20:36:00.595Z",
+  "ms": 0,
+  "excerpt": true
+}

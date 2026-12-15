@@ -1,0 +1,75 @@
+---
+title: Traduce las fichas de tu mapa
+description: "Las descripciones de tus locales en los otros idiomas de tu mapa, propuestas en una tabla, corregidas en la conversación y guardadas como borradores."
+---
+
+import { Aside, CardGrid, LinkCard } from "@astrojs/starlight/components"
+import Chat from "../../../components/chat/Chat.astro"
+import User from "../../../components/chat/User.astro"
+import Claude from "../../../components/chat/Claude.astro"
+import Action from "../../../components/chat/Action.astro"
+
+Un aeropuerto, un hotel o un centro de eventos recibe visitantes que no leen el idioma principal del
+mapa. Cada mapa de MapVX tiene un idioma principal y otros habilitados. Claude lee las fichas, te
+propone las traducciones en una tabla, ajusta lo que corriges y las guarda como borradores en los
+idiomas que el mapa tiene habilitados.
+
+Este ejemplo usa cuatro locales de comida inventados de «QA Prod 26-11», un mapa de prueba de MapVX
+que tiene el inglés como idioma principal y el español habilitado.
+
+## 1. Claude propone
+
+Claude revisa los idiomas del mapa antes de traducir: solo guarda en un idioma que el mapa tenga
+habilitado. Después lee cada ficha y te muestra el original junto a su propuesta.
+
+<Chat>
+  <User>Traduce al español las descripciones de los locales de comida de QA Prod 26-11</User>
+  <Action run="traducir-mapa" />
+  <Action run="traducir-ficha" />
+  <Claude>
+    **QA Prod 26-11** tiene el inglés como idioma principal y el español (es-CHL) habilitado. Estos
+    son los cuatro locales de comida, con mi propuesta:
+
+    | Local | Original | Propuesta |
+    | --- | --- | --- |
+    | Café Altura | Specialty coffee, pastries and sandwiches to take away. | Café de especialidad, pastelería y sándwiches para llevar. |
+    | Heladería Polar | Artisan ice cream, sorbets and milkshakes. | Helados artesanales, sorbetes y batidos. |
+    | Terraza Andina | Chilean cuisine with a view of the Andes. Lunch and dinner. | Cocina chilena con vista a la cordillera de los Andes. Almuerzo y cena. |
+    | Sushi Mirador | Sushi, poke bowls and Japanese hot dishes. | Sushi, poke bowls y platos calientes japoneses. |
+
+    No toqué los nombres: son marcas. ¿Ajusto algo antes de guardar?
+  </Claude>
+</Chat>
+
+## 2. Corriges y guarda
+
+Corrige como se lo dirías a una persona. Claude rehace la propuesta y, con tu sí, guarda cada
+traducción en el borrador de su local. El texto en inglés no cambia.
+
+<Chat>
+  <User>En Sushi Mirador pon «cocina caliente japonesa». El resto está bien, guárdalas</User>
+  <Action run="traducir-guardar" />
+  <Claude>
+    Guardé las cuatro descripciones en español como borradores, con «Sushi, poke bowls y cocina
+    caliente japonesa» para **Sushi Mirador**. Los visitantes las verán cuando se publiquen los
+    locales.
+  </Claude>
+</Chat>
+
+<Aside type="caution" title="Revisa las traducciones">
+  Claude traduce bien, pero no conoce cómo habla tu público ni los nombres que usa tu recinto. Lee
+  la tabla antes de aprobar, sobre todo en textos de seguridad, accesibilidad o salud.
+</Aside>
+
+## Otros idiomas
+
+Claude solo guarda textos en los idiomas que el mapa tiene habilitados. Para otro idioma, primero
+hay que habilitarlo en el mapa, desde el portal. El título y la descripción
+corta se traducen igual que la descripción: pídelos en la misma conversación.
+
+## Sigue con
+
+<CardGrid>
+  <LinkCard title="Carga los locales nuevos" description="Una planilla revisada y guardada como borradores." href="/use-cases/load-stores/" />
+  <LinkCard title="Completa las fichas a medias" description="La categoría y el horario que faltan." href="/use-cases/complete-records/" />
+</CardGrid>

@@ -1,0 +1,58 @@
+{
+  "id": "completar-horario",
+  "tool": "place_set_hours",
+  "arguments": {
+    "place": "d0fdb756-02eb-4473-8288-43248e0f0feb",
+    "revision": 0,
+    "openingHours": {
+      "mo": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "tu": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "we": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "th": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "fr": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "sa": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "su": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ]
+    }
+  },
+  "isError": false,
+  "text": "{\"message\":\"Draft opening hours set for 7 day(s). Changes the draft only: visitors and totems see nothing until a person publishes the place in the MapVX portal (the link in the answer).\",\"link\":\"https://mapvx.app/maps/edit-store/d0fdb756-02eb-4473-8288-43248e0f0feb\",\"id\":\"d0fdb756-02eb-4473-8288-43248e0f0feb\",\"data\":{\"revision\":1}}",
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-11T20:36:19.663Z",
+  "ms": 0
+}

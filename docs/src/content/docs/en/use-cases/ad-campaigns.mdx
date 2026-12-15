@@ -1,0 +1,103 @@
+---
+title: Create and add ad campaigns from your agent
+description: "Create a campaign for the kiosks, upload its video, set its schedule and request its activation, from the conversation, with approval in the portal."
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+
+Campaigns are the ads the kiosks show: images or videos,
+with dates and times. With the [MapVX connector](/en/get-started/connector/), Claude builds the whole
+campaign from the conversation (the draft, the video, the schedule) and requests its activation on
+the kiosks you name. No kiosk shows it until a person with access to the client approves that
+activation in the portal.
+
+<Aside type="note" title="Sample data">
+  This page uses a **made-up** campaign, video and ids. The answers have the real shape of the
+  connector's answers.
+</Aside>
+
+## Create the campaign
+
+Give Claude the name, the dates and the link to the video or image. Before creating anything, it
+tells you what it is going to do and waits for your yes.
+
+<Chat>
+  <User>Create a campaign “Temporada de verano” for the kiosks, from December 15 to January 31, with this vertical video: https://cdn.example.com/verano-vertical.mp4</User>
+  <Claude>
+    I'll create the draft “Temporada de verano”, from December 15, 2026 to January 31, 2027, and
+    add the video for vertical screens. No kiosk will show it until it is activated. Should I go
+    ahead?
+  </Claude>
+  <User>Yes</User>
+  <Action run="campanas-crear" />
+  <Action run="campanas-video" />
+  <Claude>
+    Done: the draft “Temporada de verano” has the vertical video. It isn't running on any kiosk
+    yet.
+  </Claude>
+</Chat>
+
+The video or image is downloaded from a public link. PNG, JPEG or WebP images and MP4 or WebM videos
+work, for horizontal or vertical screens. If your kiosks have both orientations, add one piece for
+each.
+
+## Schedule
+
+To have the campaign run only on some days or at some hours, tell Claude which ones.
+
+<Chat>
+  <User>Show it only on Friday, Saturday and Sunday, from 11:00 to 21:00</User>
+  <Action run="campanas-horario" />
+  <Claude>
+    The campaign is set for Fridays, Saturdays and Sundays from 11:00 to 21:00, in the kiosk's local
+    time.
+  </Claude>
+</Chat>
+
+## Activate it
+
+Activating a campaign is a **proposal**: Claude requests it and a person approves it.
+
+<Chat>
+  <User>Activate it on the two kiosks at the north entrance</User>
+  <Action run="campanas-activar" />
+  <Claude>
+    I requested the activation of “Temporada de verano” on the two kiosks at the north entrance.
+    Nothing has changed yet: it is waiting for someone with access to the client to approve it in
+    the portal, at the link in the answer.
+  </Claude>
+</Chat>
+
+<Steps>
+
+1. Claude looks up the map's kiosks and names them in the proposal. Activating it on every kiosk in
+   the group requires you to say so explicitly.
+
+2. The person who approves sees the proposal in the portal, with the campaign, the pieces, the
+   schedule and the kiosks.
+
+3. Once approved, the campaign starts running on those kiosks, on the draft's dates and times.
+
+</Steps>
+
+## What else you can ask
+
+You can ask which campaigns the client has and what state they are in (“which campaigns are running
+this month?”), review a campaign before activating it (“show me the pieces and the schedule of
+Temporada de verano”) or change its schedule while it is a draft. You authorize the connector once
+in `/mcp`, with your portal account: see [authorize the connector](/en/get-started/connector/).
+
+<Aside type="tip" title="Coming soon">
+  Upload the file from the chat, without a public link.
+</Aside>
+
+## Next
+
+<CardGrid>
+  <LinkCard title="Personalize your kiosks" description="Colors, directory and icons, with a preview." href="/en/use-cases/personalize/" />
+  <LinkCard title="The connector's campaign tools" description="In the MCP connector documentation." href="https://docs.mapvx.app/mcp/" />
+</CardGrid>

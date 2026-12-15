@@ -1,0 +1,118 @@
+---
+title: Resolve a complaint about a route with stairs
+description:
+  "A visitor complains that the accessible route sent them up the stairs. Claude checks the draft's
+  route network, finds the unconnected elevator and proposes the fix."
+---
+
+import { Aside, CardGrid, LinkCard, Steps, Tabs, TabItem } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+import Shot from "../../../../components/Shot.astro"
+import before from "../../../../assets/capturas/soporte-borrador.jpg"
+import after from "../../../../assets/capturas/soporte-vista-previa.jpg"
+import second from "../../../../assets/capturas/soporte-segundo-piso.jpg"
+
+A complaint reaches support: the accessible route took a wheelchair user up the stairs. A common
+cause is in the map, not in the routing engine: an elevator or a ramp that isn't connected to the
+route network. Claude opens the map editor's draft, reads that floor's network, finds the missing
+link and shows you the fix in orange before saving it.
+
+<Aside type="note" title="A staged complaint">
+  This example was made in “QA Prod 26-11”, a MapVX test map, with a route network built for the
+  example: in the Lobby, the elevator was left without its arc. It's the same error that shows up on
+  real maps.
+</Aside>
+
+## 1. Claude looks for the missing link
+
+The route network is points joined by arcs. A staircase or an elevator is a point that also joins
+floors. If the elevator has no arc on a floor, no route can reach it, and the accessible route has
+no way to go up without steps.
+
+<Chat>
+  <User>A wheelchair user complained that the accessible route from the Lobby to the second floor sent them up the stairs, in QA Prod 26-11. Why?</User>
+  <Action run="soporte-borrador" />
+  <Action run="soporte-red" />
+  <Claude>
+    I found the cause in the draft for **Lobby QA**. The elevator **A1** joins the Lobby with the
+    second floor, but in the Lobby it has no arc: no route can reach it. The staircase **E1** is
+    connected, through point G3. That's why the only way up from the Lobby is the stairs.
+
+    On the second floor the elevator is properly connected, to point S2. Only one arc is missing,
+    between A1 and G2 in the Lobby.
+
+  </Claude>
+</Chat>
+
+In the viewer, each floor of the draft is drawn with its spaces: stores in blue, the corridor in
+gray, and the elevator and the stairs in green. The stairs carry dotted purple lines, and the purple
+points are the accesses between floors.
+
+<Tabs>
+  <TabItem label="Lobby QA">
+    <Shot src={before} alt="The Lobby: a gray corridor with green points G1, G2 and G3 joined by dotted lines. On the right, the stairs E1 are connected to G3. On the left, the elevator A1 is loose, with no line" caption="Lobby QA: the elevator A1, on the left, has no arc. The stairs E1 do." />
+  </TabItem>
+  <TabItem label="Second QA">
+    <Shot src={second} alt="The second floor: the same corridor, with the stores Librería Páginas, Tienda Lana Sur, Heladería Polar and Barbería Norte. The elevator A1 is joined to point S2 and the stairs E1 to point S3" caption="Second QA: here the elevator is connected, to point S2." />
+  </TabItem>
+</Tabs>
+
+## 2. Review the fix and save it
+
+Claude draws the missing arc in orange, marked as accessible. The preview doesn't save anything.
+With your yes, it saves it to the editor's draft.
+
+<Chat>
+  <User>Show me the fix</User>
+  <Action run="soporte-vista-previa" />
+  <Claude>
+    In orange is the arc I propose: from **A1** to **G2**, accessible and in both directions. It's
+    the only change, on Lobby QA. **I haven't saved anything yet.** Should I save it to the draft?
+  </Claude>
+  <User>Yes</User>
+  <Action run="soporte-guardar" />
+  <Claude>
+    Saved to the draft for Lobby QA. The elevator is now connected to the network on both floors.
+    Visitors will see the new route when the map is published: should I request publishing?
+  </Claude>
+</Chat>
+
+<Shot src={after} alt="The Lobby again, with a dotted orange line joining the elevator A1 with point G2" caption="The preview on Lobby QA: in orange, the arc that isn't saved yet." />
+
+## When the fix reaches visitors
+
+<Steps>
+
+1. The arc stays in the editor's **draft**. Your team sees it in the portal; visitors don't.
+
+2. Publishing is a **proposal**: Claude creates it only if you ask, and a person with editor
+   permission approves it in the portal.
+
+3. After publishing, ask again for the accessible route between the two places to confirm it no
+   longer goes up the stairs.
+
+</Steps>
+
+<Aside type="tip" title="On a published map">
+  Start by asking for the [accessible route](/en/use-cases/accessible-routes/) between the two places in the
+  complaint. The steps in the answer say where the floor changes and how. If it says “stairs”,
+  continue with that floor's network, as in this example.
+</Aside>
+
+## Next
+
+<CardGrid>
+  <LinkCard
+    title="Show accessible routes"
+    description="Distance, time and steps, drawn in the viewer."
+    href="/en/use-cases/accessible-routes/"
+  />
+  <LinkCard
+    title="Map a floor with AI"
+    description="Spaces, doors and routes from the floor plan."
+    href="/en/use-cases/map-a-floor/"
+  />
+</CardGrid>

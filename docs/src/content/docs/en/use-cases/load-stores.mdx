@@ -1,0 +1,133 @@
+---
+title: Load new stores from a spreadsheet
+description:
+  "A spreadsheet with a season's stores, checked against the map, saved as drafts and ready to
+  publish when you ask."
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+import Shot from "../../../../components/Shot.astro"
+import pins from "../../../../assets/capturas/carga-pines.jpg"
+
+When a season opens, the new stores arrive in a spreadsheet: name, category, floor, hours and phone
+number. Instead of creating them one by one in the portal, you hand it to Claude. It checks it
+against the map, tells you what it will create and what it doesn't understand, and only when you say
+yes does it save them as **drafts**. Nobody sees them until a person publishes them from the portal.
+
+<Aside type="note" title="Sample data">
+  This example was made with ten made-up stores in “QA Prod 26-11”, a MapVX test map with three
+  floors. The drafts are still there, unpublished, for the other content examples. The spreadsheet
+  is [locales-temporada.csv](/examples/seasonal-stores.csv).
+</Aside>
+
+## What the spreadsheet has
+
+Each row is a store: its code, the name, the category in words (“Cafetería”, “Óptica”), the floor,
+the position in latitude and longitude, the hours, the phone number and a description. The position
+is required to create a place: without it, Claude doesn't make up where the store goes and asks you.
+Two rows come without a category and one without hours, as happens in real spreadsheets.
+
+## 1. Claude checks before saving
+
+Claude searches the map for any of the stores that already exist, by their code, so it doesn't
+duplicate them. It matches each written category to one from MapVX's shared catalog and does a test
+check of the ten rows, with the same rules as the portal. That check doesn't write anything.
+
+<Chat>
+  <User>Load the new stores from this spreadsheet into QA Prod 26-11 (locales-temporada.csv)</User>
+  <Action run="carga-mapa" />
+  <Action run="carga-categorias" />
+  <Action run="carga-revisar" />
+  <Claude>
+    I checked the ten rows against **QA Prod 26-11**. The map doesn't have any places yet, so all
+    ten would be new stores: four on *Lobby QA*, four on *Second QA* and two on *Rooftop QA*. The
+    check found no errors.
+
+    I gave each store the catalog category that matches what the spreadsheet says. **Kiosco
+    Prensa** and **Barbería Norte** have no category and **Heladería Polar** has no hours: I'll
+    leave them like that and we can fill them in later. The descriptions are in English, which is
+    this map's main language.
+
+    **I haven't saved anything yet.** Should I create them as drafts?
+
+  </Claude>
+</Chat>
+
+## 2. Save the drafts
+
+With your yes, Claude creates the ten stores in a single load. The answer includes the link to the
+portal, where your team reviews each record before publishing it.
+
+<Chat>
+  <User>Yes, create them</User>
+  <Action run="carga-guardar" />
+  <Claude>
+    Done: **10 stores created as drafts** in QA Prod 26-11, with their category, hours, phone number
+    and description. Nobody sees them until they are published; you can review them in the portal,
+    in the map's list of places.
+  </Claude>
+</Chat>
+
+## 3. See where they go
+
+The viewer shows what is published, and these stores aren't yet. To see them on the map, Claude puts
+a pin at the position of each draft.
+
+<Chat>
+  <User>Show me on the map where the second-floor ones go</User>
+  <Action run="carga-pines" />
+  <Claude>
+    There are the four second-floor stores, as pins: Librería Páginas, Tienda Lana Sur, Heladería
+    Polar and Barbería Norte. They are drafts, so they don't show up in the viewer's list.
+  </Claude>
+</Chat>
+
+<Shot
+  src={pins}
+  alt="Four blue pins on the map, with the names Librería Páginas, Tienda Lana Sur, Heladería Polar and Barbería Norte"
+  caption="The four second-floor drafts, as pins in the viewer."
+/>
+
+<Aside type="note" title="The background map">
+  “QA Prod 26-11” isn't published, so the viewer can't open it. The pins are drawn over another
+  MapVX map in the same building, which the viewer can open.
+</Aside>
+
+## Publish
+
+When the team has reviewed the records, ask “publish the new stores”. Claude creates a **publishing
+proposal** with the link to the portal, and the stores appear on the map when a person with access
+to the client approves it. Nothing was published in this example.
+
+<Steps>
+
+1. Review the spreadsheet before handing it over: Claude doesn't fix names or make up positions.
+
+2. Read the summary of the check. If something doesn't fit, like a category that doesn't exist in
+   the catalog, say so and Claude adjusts it before saving.
+
+3. Review the records in the portal and ask to publish only when they're right.
+
+</Steps>
+
+If you load the same spreadsheet again, Claude recognizes each store by its code and updates only
+the fields that changed. A load never deletes or moves a store that already exists.
+
+## Next
+
+<CardGrid>
+  <LinkCard
+    title="Complete half-finished records"
+    description="The category and hours the spreadsheet didn't have."
+    href="/en/use-cases/complete-records/"
+  />
+  <LinkCard
+    title="Show a store before publishing it"
+    description="A pin where a draft will go, in the viewer and in the chat."
+    href="/en/use-cases/show-draft/"
+  />
+</CardGrid>

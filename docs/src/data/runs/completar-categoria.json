@@ -1,0 +1,15 @@
+{
+  "id": "completar-categoria",
+  "tool": "place_set_category",
+  "arguments": {
+    "place": "30f413b8-82ce-4cff-8f7a-1127d6c8277a",
+    "revision": 0,
+    "category": "c1c2dd4f-3a9c-4377-8b6c-261e45d69dc3"
+  },
+  "isError": false,
+  "text": "{\"message\":\"Draft category set. Changes the draft only: visitors and totems see nothing until a person publishes the place in the MapVX portal (the link in the answer).\",\"link\":\"https://mapvx.app/maps/edit-store/30f413b8-82ce-4cff-8f7a-1127d6c8277a\",\"id\":\"30f413b8-82ce-4cff-8f7a-1127d6c8277a\",\"data\":{\"revision\":1}}",
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-11T20:36:19.597Z",
+  "ms": 0
+}

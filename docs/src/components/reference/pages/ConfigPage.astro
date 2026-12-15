@@ -1,0 +1,120 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro"
+import { Code } from "@astrojs/starlight/components"
+import { reference } from "../../../lib/reference"
+import { pathOf, type Lang } from "../../../lib/i18n"
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const en = lang === "en"
+const options = Object.entries(reference.manifest.userConfig as Record<string, Record<string, unknown>>)
+const servers = Object.entries(reference.manifest.mcpServers)
+const optionNotes: Record<string, { es: string; en: string }> = {
+  environment: {
+    es: "El ambiente de MapVX con el que habla el viewer. El conector usa siempre producción.",
+    en: "The MapVX environment the viewer talks to. The connector always uses production.",
+  },
+  lang: {
+    es: "El idioma de los nombres de lugares y las etiquetas del mapa (por ejemplo es, en, pt).",
+    en: "The language of place names and map labels (for example es, en, pt).",
+  },
+  port: {
+    es: "El puerto local del viewer. Déjalo fijo para que el navegador recuerde tu sesión.",
+    en: "The viewer's local port. Keep it fixed so the browser remembers your session.",
+  },
+}
+---
+
+<StarlightPage
+  frontmatter={{
+    title: en ? "Configuration" : "Configuración",
+    description: en
+      ? "The plugin's options and the MCP servers it brings, read from its manifest."
+      : "Las opciones del plugin y los servidores MCP que trae, leídos de su manifest.",
+  }}
+>
+  {
+    en ? (
+      <p>
+        Read from <code>plugin/.claude-plugin/plugin.json</code>, version <strong>{reference.version}</strong>. Every
+        option is optional. Change them with <code>/plugin configure mapvx@mapvx</code> in a session, or in
+        <code>/plugin</code> → <em>Installed</em> → <code>mapvx</code> → <em>Configure options</em>. They apply in the
+        next session.
+      </p>
+    ) : (
+      <p>
+        Leído de <code>plugin/.claude-plugin/plugin.json</code>, versión <strong>{reference.version}</strong>. Todas las
+        opciones son opcionales. Se cambian con <code>/plugin configure mapvx@mapvx</code> en una sesión, o en
+        <code>/plugin</code> → <em>Installed</em> → <code>mapvx</code> → <em>Configure options</em>. Se aplican en la
+        siguiente sesión.
+      </p>
+    )
+  }
+  <h2 id={en ? "options" : "opciones"}>{en ? "Options" : "Opciones"}</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>{en ? "Option" : "Opción"}</th>
+        <th>{en ? "Values" : "Valores"}</th>
+        <th>{en ? "Default" : "Por defecto"}</th>
+        <th>{en ? "What it is" : "Qué es"}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        options.map(([key, option]) => (
+          <tr>
+            <td>
+              <code>{key}</code>
+            </td>
+            <td>
+              {Array.isArray(option.options)
+                ? (option.options as string[]).map((value) => <code>{value}</code>)
+                : option.type === "number"
+                  ? `${option.min}–${option.max}`
+                  : String(option.type)}
+            </td>
+            <td>
+              <code>{String(option.default)}</code>
+            </td>
+            <td>{optionNotes[key]?.[lang] ?? String(option.description)}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  {
+    en ? (
+      <p>
+        Keep the port fixed: the browser keeps the viewer's session per address, so with another port you have to{" "}
+        <a href={pathOf(lang, "get-started/sign-in/")}>sign in again</a>.
+      </p>
+    ) : (
+      <p>
+        El puerto conviene dejarlo fijo: el navegador guarda la sesión del viewer por dirección, así que con otro puerto
+        hay que <a href={pathOf(lang, "get-started/sign-in/")}>volver a iniciar sesión</a>.
+      </p>
+    )
+  }
+  <h2 id={en ? "servers" : "servidores"}>{en ? "MCP servers" : "Servidores MCP"}</h2>
+  {
+    en ? (
+      <p>
+        <code>viewer</code> is the local server, with the <a href={pathOf(lang, "reference/tools/")}>plugin's
+        tools</a>; it runs with <code>node</code> on your machine (Node.js 20 or later). <code>connector</code> is the
+        remote <a href="https://docs.mapvx.app/mcp/">MapVX MCP connector</a>, in production, which is{" "}
+        <a href={pathOf(lang, "get-started/connector/")}>authorized in <code>/mcp</code></a>.
+      </p>
+    ) : (
+      <p>
+        <code>viewer</code> es el servidor local, con las <a href={pathOf(lang, "reference/tools/")}>herramientas
+        del plugin</a>; corre con <code>node</code> en tu máquina (Node.js 20 o posterior). <code>connector</code> es el{" "}
+        <a href="https://docs.mapvx.app/mcp/">conector MCP de MapVX</a>, remoto, en producción, que se{" "}
+        <a href={pathOf(lang, "get-started/connector/")}>autoriza en <code>/mcp</code></a>.
+      </p>
+    )
+  }
+  {servers.map(([name, server]) => <Code code={JSON.stringify(server, null, 2)} lang="json" title={name} />)}
+</StarlightPage>

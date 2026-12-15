@@ -1,0 +1,111 @@
+---
+title: Find and show places on your map
+description: "Open a map, search for places by name or category and highlight them in the viewer or in the chat, without looking up ids or going through the portal."
+---
+
+import { Aside, CardGrid, LinkCard, Tabs, TabItem } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+import Shot from "../../../../components/Shot.astro"
+import map3d from "../../../../assets/capturas/viewer-etm-3d.jpg"
+import inlineMap from "../../../../assets/capturas/widget-mapa-en-chat.jpg"
+
+For a demo, a client meeting or a quick question (“where are the stages?”), ask Claude in your own
+words. It opens the map in the viewer, finds the places by name, code or category and highlights
+them. In the desktop app, it can also leave the map inside the chat, ready to show. You don't need
+to know ids or go through the portal.
+
+This is a real session on **ETM Day!**, the map of an event published in MapVX.
+
+## Open the map
+
+Just name the map. Claude looks for it among the maps of the client you chose in the viewer, opens
+it and tells you what it has: its floors and how many visible places there are.
+
+<Chat>
+  <User>Show me the ETM Day map</User>
+  <Action run="ventas-abrir-mapa" />
+  <Claude>
+    I opened **ETM Day!** in the viewer: a single level, *Nivel General*, with 1010 places.
+  </Claude>
+</Chat>
+
+<Shot src={map3d} alt="The viewer shows ETM Day! in 3D: the park with its trees, the stages and the event booths" caption="ETM Day! in the viewer, with the map's 3D models." />
+
+If the name matches more than one map, Claude asks you which one before opening it. It never makes
+up an id: if it can't find a map among your account's maps, it doesn't open it.
+
+## Find and highlight places
+
+Ask for places the way you would name them in a conversation. Claude searches the open map, tells
+you how many it found and on which floors, and highlights them in the viewer. If they are on
+different floors, it frames the ones on the floor in view and tells you about the rest.
+
+<Chat>
+  <User>Where are the stages? Highlight them on the map</User>
+  <Action run="ventas-buscar-escenarios" />
+  <Action run="ventas-destacar-escenarios" />
+  <Claude>
+    There are 6 stages, all on *Nivel General*: Escenario, Escenario Conecta, Escenario Impacta,
+    Escenario Impulsa, Escenario Talleres and Escenarios Paneles y Entrevistas. I highlighted them
+    in the viewer.
+  </Claude>
+</Chat>
+
+## The map in the chat
+
+In the desktop app, Claude can draw a floor inside the conversation, with what the viewer shows at
+that moment: the floor, its surroundings, the icons, the names and whatever is highlighted. It stays
+in the chat with zoom and a click on each place, so you can share your screen in a meeting without
+switching windows.
+
+<Chat>
+  <User>Put that map here in the chat for the demo</User>
+  <Action run="ventas-mapa-en-chat" />
+  <Claude>
+    Done: ETM Day! is in the chat, with *Nivel General* and its 262 places with a shape. You can
+    zoom in and click each booth.
+  </Claude>
+</Chat>
+
+<Shot src={inlineMap} alt="The ETM Day! map drawn inside the chat: the park with its booths and stages, and the streets around it" caption="ETM Day! in the desktop app's chat." />
+
+## Other things you can ask
+
+<Tabs>
+  <TabItem label="A place">
+    “Show me the MapVX booth”, “which floor is the pharmacy on?” or “select store B-112”. Claude
+    looks it up by name or code, changes floors if needed, frames it and marks it.
+  </TabItem>
+  <TabItem label="A category">
+    “Highlight all the restrooms”, “which restaurants are on floor 2?”. Claude searches by category
+    and colors the results, floor by floor.
+  </TabItem>
+  <TabItem label="A floor">
+    “Go to floor 3”, “show me the basement”. Claude changes floors by name, as the viewer shows it.
+  </TabItem>
+  <TabItem label="Clear">
+    “Clear the map”. Claude removes the selection, the highlights, the pins and the routes, and
+    leaves the map as it was.
+  </TabItem>
+</Tabs>
+
+<Aside type="caution" title="Keep the viewer in view">
+  In the desktop app, keep the Browser pane open with the viewer tab in front; in the terminal, the
+  browser tab. If it is hidden, requests wait and time out. See
+  [Troubleshooting](/en/guides/troubleshooting/).
+</Aside>
+
+The viewer shows **published** content, so a change you just published may take a few minutes to
+appear. And it shows only the maps of the clients your account has access to: the
+[usage rules](/en/guides/security/) ask you not to carry one client's data into another client's
+work.
+
+## Next
+
+<CardGrid>
+  <LinkCard title="Show accessible routes" description="From one place to another, without stairs if you ask." href="/en/use-cases/accessible-routes/" />
+  <LinkCard title="How Claude does it" description="The mapvx skill, in the reference." href="/en/reference/skills/mapvx/" />
+</CardGrid>

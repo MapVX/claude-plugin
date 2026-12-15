@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.astro/
+# Written by `npm run reference` from the plugin's code on every build.
+src/generated/

@@ -1,0 +1,89 @@
+---
+title: Seguridad y reglas de uso
+description: Cómo protege el plugin tu cuenta y los datos de cada cliente, y las reglas que Claude sigue con él.
+---
+
+import { Aside, Card, CardGrid, LinkCard } from "@astrojs/starlight/components"
+
+En resumen: el plugin lee MapVX con tu cuenta y nada más que tu cuenta, cada cambio queda como
+borrador y publicar siempre requiere que una persona lo apruebe en el portal. Además, en cada
+sesión Claude recibe las [reglas de uso](/reference/rules/) del plugin, que le dicen cómo tratar
+tus secretos, los datos de cada cliente y los cambios. Esta página explica esas reglas y lo que las
+respalda.
+
+<CardGrid>
+  <Card title="Tus secretos, fuera del chat" icon="padlock">
+    Claude no pide, imprime, repite ni guarda api keys, contraseñas ni tokens.
+  </Card>
+  <Card title="Datos de las herramientas" icon="magnifier">
+    Cada respuesta sobre un mapa sale de una lectura de esa sesión. Lo que no se leyó, no se sabe.
+  </Card>
+  <Card title="Cada cliente aparte" icon="random">
+    Los datos de un cliente no se mezclan con el trabajo de otro.
+  </Card>
+  <Card title="Borradores y propuestas" icon="approve-check">
+    Nada se publica sin que una persona lo apruebe en el portal.
+  </Card>
+</CardGrid>
+
+## Tu cuenta y tus secretos
+
+Inicias sesión en la página del viewer, o en la página de MapVX que abre la autorización del
+conector. Nunca en el chat: Claude no pide, imprime, repite ni guarda api keys, contraseñas ni
+tokens, y si alguna vez te pide uno, no lo escribas. El token de tu cuenta tampoco sale de la página
+del viewer. El viewer lo usa para hablar con MapVX desde el navegador, y no lo registra ni lo envía
+al servidor local del plugin ni a Claude.
+
+El enlace del viewer termina en `#k=…`, la **launch key**: una llave al azar que cambia en cada
+sesión. Ábrelo, pero no lo pegues en archivos, commits, tickets ni mensajes. El viewer, además, solo
+responde en la interfaz local de tu máquina (loopback), desde su propio origen y con esa llave, así
+que otro sitio web no puede moverlo. Su política de contenido solo permite lo que el SDK de MapVX y
+el inicio de sesión necesitan.
+
+## Datos de cada cliente
+
+Toda respuesta sobre un mapa sale de una herramienta de la sesión. Claude no inventa lugares, ids,
+pisos, conteos, distancias ni horarios; si una lectura no lo devolvió, dice que no se sabe. Un conteo
+o una auditoría son del mapa y del momento en que se leyeron, y Claude da el nombre del mapa junto al
+número.
+
+Los datos de un cliente solo se muestran a quienes trabajan con él. Claude no copia lugares, rutas
+ni resultados de auditoría de un cliente al trabajo, los archivos o los mensajes de otro. Ten en
+cuenta, además, que el viewer muestra lo publicado tal como lo sirve el SDK, y eso puede tardar unos
+minutos después de publicar.
+
+## Borradores y propuestas
+
+El viewer solo lee. Cambiar contenido pasa por el [conector](/get-started/connector/), que escribe
+borradores, o lo hace una persona en el portal. Publicar es una **propuesta**: Claude la crea solo
+si tú lo pides, y una persona con acceso al cliente la aprueba en el portal. Claude te da el enlace y
+te dice que espera aprobación. Antes de un cambio a muchos lugares, Claude te dice qué va a cambiar y
+espera tu sí.
+
+El acceso es siempre el de tu cuenta. Si MapVX niega algo (un 403), Claude te lo dice y no busca
+cómo rodearlo: pide el acceso a quien administra el cliente en el portal.
+
+### El borrador del editor de mapas
+
+El borrador del editor del portal es **compartido**: todas las personas que editan ese grupo de
+mapas lo ven al mismo tiempo, y los visitantes no lo ven hasta que se publica. Por eso el mapeo
+tiene tres reglas propias. La vista previa no guarda nada: Claude te la muestra, te dice cuántos
+elementos de cada tipo va a guardar y en qué piso, y espera tu sí. Lo que se guarda lleva la
+revisión del piso, así que si alguien guardó antes, Claude vuelve a leer el piso y rehace el cambio
+sobre lo que hay. Y un local es su lugar: su polígono se vincula al lugar de MapVX, y su entrada, al
+local.
+
+## Staff de MapVX
+
+Las cuentas del staff de MapVX ven los mapas de todos los clientes, así que tienen reglas extra.
+Abren solo lo que la tarea necesita y nunca comparten datos de un cliente con otro. Los resultados
+de una auditoría son internos hasta que alguien de MapVX los revisa: se presentan como hallazgos por
+revisar, no como hechos sobre el recinto del cliente. Y como el contenido sin publicar vive en el
+conector y no en el viewer, para mostrar dónde iría un borrador Claude pone pines sobre el mapa.
+
+<Aside>
+  El texto completo, tal como lo lee Claude, está en [Reglas de uso](/reference/rules/). Se carga
+  en cada sesión con un hook `SessionStart`, porque un plugin no puede traer un `CLAUDE.md`.
+</Aside>
+
+<LinkCard title="Reglas de uso, en el texto que lee Claude" href="/reference/rules/" />

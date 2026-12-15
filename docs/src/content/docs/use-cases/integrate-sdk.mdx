@@ -1,0 +1,126 @@
+---
+title: Integra tu mapa en tu app
+description: "Integrar un mapa de MapVX en una app web con el SDK (@mapvx/web-js), con ids reales de ETM Day! sacados del viewer."
+---
+
+import { Aside, CardGrid, LinkCard, Tabs, TabItem } from "@astrojs/starlight/components"
+import Chat from "../../../components/chat/Chat.astro"
+import User from "../../../components/chat/User.astro"
+import Claude from "../../../components/chat/Claude.astro"
+import Action from "../../../components/chat/Action.astro"
+
+Para integrar el SDK web de MapVX ([`@mapvx/web-js`](https://docs.mapvx.app/sdk-web/)) necesitas ids
+reales: el del mapa, los de los lugares y los de los pisos. Sacarlos del portal a mano es lento y
+fácil de equivocar. Con el plugin, Claude los lee del mapa publicado y escribe el código con ellos.
+Además conoce la API del SDK (versión 4.10) y las reglas que suelen costar horas: la política de
+contenido (CSP), esperar a que el mapa esté listo, las rutas con origen y destino, y los mapas con
+sesión en vez de api key.
+
+Esta es una sesión real sobre **ETM Day!**, para una app de React.
+
+## Los ids del mapa
+
+<Chat>
+  <User>Voy a integrar el mapa de ETM Day en nuestra app de React. ¿Qué lugares tiene y con qué ids?</User>
+  <Action run="desarrollo-lugares" />
+  <User>Necesito el id del stand de MapVX y del Acceso Sector Oriente para la ruta de ejemplo</User>
+  <Action run="desarrollo-buscar" />
+  <Claude>
+    El mapa es `-O8b2HffXkbfjbZEObLh` (ETM Day!), con un nivel, *Nivel General*, y 1010 lugares
+    visibles. El stand de MapVX es `-OCGcg5g0PliAvNV14KP`, y el Acceso Sector Oriente,
+    `-OBE0qS97PxtddTPqMTP` (de la búsqueda anterior). Con eso, el componente:
+  </Claude>
+</Chat>
+
+```tsx
+// MapaEtm.tsx: el mapa de ETM Day! con una ruta accesible de ejemplo.
+import { useEffect, useRef } from "react"
+import { initializeSDK, loadStyles } from "@mapvx/web-js"
+
+const MAP_ID = "-O8b2HffXkbfjbZEObLh" // ETM Day!
+const ACCESO_ORIENTE = "-OBE0qS97PxtddTPqMTP"
+const STAND_MAPVX = "-OCGcg5g0PliAvNV14KP"
+
+loadStyles()
+
+export function MapaEtm({ apiKey }: { apiKey: string }) {
+  const container = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const sdk = initializeSDK(apiKey, { lang: "es" })
+    let map: ReturnType<typeof sdk.createMap> | undefined
+    let cancelled = false
+
+    sdk.getPlaceDetail(MAP_ID).then((place) => {
+      if (cancelled || !container.current) return
+      map = sdk.createMap(container.current, {
+        parentPlaceId: MAP_ID,
+        center: place.position,
+        zoom: 18,
+        // Rutas, marcadores y colores, solo desde aquí.
+        onMapReady: async () => {
+          const route = await map!.addRoute({
+            initialLocation: { id: ACCESO_ORIENTE },
+            finalLocation: { id: STAND_MAPVX },
+            preferAccessibleRoute: true,
+            language: "es",
+          })
+          console.log(`${route.length} m, ${route.duration} s`)
+        },
+        onMapError: (error) => console.error("El mapa no cargó", error),
+      })
+    })
+
+    return () => {
+      cancelled = true
+      map?.destroyMap()
+    }
+  }, [apiKey])
+
+  // El contenedor necesita tamaño y estar visible: oculto, el mapa no se dibuja.
+  return <div ref={container} style={{ width: "100%", height: 480 }} />
+}
+```
+
+<Aside type="caution" title="La api key no va en el código">
+  Lee la api key de la configuración de tu app, nunca de un archivo del repositorio ni de la URL.
+  Claude no te la pide: el viewer no usa api keys.
+</Aside>
+
+## Lo que Claude revisa
+
+Cuando le pides «revisa por qué no carga el mapa en Angular», Claude contrasta tu código con la API
+publicada del SDK y con los errores que más se repiten. Estos son los que encuentra más seguido:
+
+<Tabs>
+  <TabItem label="CSP">
+    El worker de MapLibre corre desde una URL `blob:`. Si la política de contenido de tu sitio no
+    tiene `worker-src blob:`, el mapa queda vacío y lo único que aparece es un error de CSP en la
+    consola.
+  </TabItem>
+  <TabItem label="Empaquetado">
+    El build UMD del SDK ya trae MapLibre. No agregues otro script ni el paquete `maplibre-gl` al
+    lado: dos copias de MapLibre en la misma página fallan de formas difíciles de diagnosticar.
+  </TabItem>
+  <TabItem label="Mapas con sesión">
+    Para apps con sesión, sin api key: `initializeSDK("", { authToken })`, y `createMap` con
+    `authToken` **e** `institutionId`. Sin `institutionId`, el estilo responde 404 y el mapa no
+    carga. Renueva el token con `sdk.setAuthToken()`.
+  </TabItem>
+  <TabItem label="Contenedor">
+    El contenedor del mapa necesita alto y ancho, y estar visible al crearlo. Un mapa que se crea
+    dentro de una pestaña oculta o de un modal cerrado no se dibuja.
+  </TabItem>
+</Tabs>
+
+<Aside type="tip" title="Para comparar">
+  Si el viewer muestra el mismo mapa con el mismo tipo de credencial, los datos están bien y el
+  problema está en la integración. Es la primera pregunta que conviene hacerse.
+</Aside>
+
+## Sigue con
+
+<CardGrid>
+  <LinkCard title="Documentación del SDK web" description="Guía de instalación y referencia de @mapvx/web-js." href="https://docs.mapvx.app/sdk-web/" />
+  <LinkCard title="Cómo ayuda Claude con el SDK" description="La skill sdk-integration, en la referencia." href="/reference/skills/sdk-integration/" />
+</CardGrid>

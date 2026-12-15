@@ -1,0 +1,60 @@
+---
+title: Muestra dónde irá un local antes de publicarlo
+description: "Un local que todavía es borrador, como un pin en el viewer y en el chat, para revisarlo antes de publicar."
+---
+
+import { Aside, CardGrid, LinkCard } from "@astrojs/starlight/components"
+import Chat from "../../../components/chat/Chat.astro"
+import User from "../../../components/chat/User.astro"
+import Claude from "../../../components/chat/Claude.astro"
+import Action from "../../../components/chat/Action.astro"
+import Shot from "../../../components/Shot.astro"
+import pin from "../../../assets/capturas/borrador-pin.jpg"
+import chat from "../../../assets/capturas/borrador-chat.jpg"
+
+El viewer muestra lo mismo que ven los visitantes: el contenido publicado. Un local recién cargado
+todavía no lo está, así que no aparece. Para revisarlo antes de publicar, Claude lee el borrador con
+el conector y pone un pin en su posición, con una etiqueta que dice que es un borrador.
+
+Sirve para que el equipo de contenido o el staff de MapVX confirme que un local nuevo quedó en el
+lugar correcto antes de pedir la publicación. El ejemplo usa la Heladería Polar, un local inventado
+de «QA Prod 26-11», un mapa de prueba de MapVX.
+
+<Chat>
+  <User>¿Dónde va a quedar la Heladería Polar que cargamos ayer en QA Prod 26-11?</User>
+  <Action run="completar-ficha" />
+  <Action run="borrador-plano" />
+  <Action run="borrador-pin" />
+  <Action run="borrador-chat" />
+  <Claude>
+    **Heladería Polar** es un borrador sin publicar, en el piso *Second QA*. Puse un pin en su
+    posición, sobre el borrador del editor de ese piso: queda dentro de la forma de su local, en la esquina suroeste del piso, al sur del ascensor.
+    Te dejé el mismo mapa aquí en el chat.
+
+    Como es un borrador, no aparece en la lista de lugares del viewer ni la ven los visitantes.
+  </Claude>
+</Chat>
+
+<Shot src={pin} alt="Un pin azul con la etiqueta Heladería Polar (borrador), dentro del local Heladería Polar, en el borrador del segundo piso con sus cuatro locales, el ascensor, la escalera y la red de rutas" caption="El pin en el viewer, sobre el borrador del piso: los locales, el ascensor, la escalera y la red de rutas." />
+
+<Shot src={chat} alt="El mismo mapa dentro del chat, con el borrador del segundo piso y el pin Heladería Polar (borrador)" caption="El mismo mapa en el chat de la app de escritorio." />
+
+<Aside type="note" title="Por qué un pin y no el local">
+  El viewer dibuja el mapa con el SDK, que solo entrega lo publicado. Por eso un borrador se muestra
+  como un pin aparte. Cuando el local se publica, aparece en el mapa con su ícono y su forma, y el
+  pin ya no hace falta. En este ejemplo, «QA Prod 26-11» no está publicado: el viewer abre otro mapa
+  de MapVX en el mismo edificio y dibuja encima el borrador y el pin.
+</Aside>
+
+## Si el pin está mal ubicado
+
+Di dónde debería ir («está frente a la escalera, no al lado del ascensor»). La posición de un local
+se cambia en el portal, en su ficha. Si el local tiene una forma en el editor de mapas, Claude puede
+proponer moverla con una vista previa, como en el caso de [mapear un piso](/use-cases/map-a-floor/).
+
+## Sigue con
+
+<CardGrid>
+  <LinkCard title="Carga los locales nuevos" description="Una planilla revisada y guardada como borradores." href="/use-cases/load-stores/" />
+  <LinkCard title="Encuentra y muestra lugares" description="Los lugares publicados, por nombre o categoría." href="/use-cases/find-places/" />
+</CardGrid>

@@ -1,0 +1,125 @@
+---
+title: Prepare a client's quarterly report
+description:
+  "The quarter's usage, searches and routes in a single report, with findings and recommendations,
+  ready to send."
+---
+
+import { Aside, CardGrid, LinkCard, Tabs, TabItem } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+import Shot from "../../../../components/Shot.astro"
+import metrics from "../../../../assets/capturas/widget-metricas.jpg"
+import searches from "../../../../assets/capturas/widget-busquedas.jpg"
+import routes from "../../../../assets/capturas/widget-recorridos.jpg"
+
+Every quarter, someone in customer success puts together the client's report: how much the map was
+used, what people searched for, where they walked and what should change. With the plugin you ask
+for it in a conversation. Claude reads MapVX's three analytics reports, cross-checks them and gives
+you a text with the numbers, the findings and three recommendations, which you can paste into an
+email.
+
+<Aside type="note" title="Sample data">
+  A client's metrics belong to them, so this example uses the **made-up data** from “Mapa de
+  ejemplo”, the same as in the examples on [usage](/en/use-cases/usage-data/),
+  [searches](/en/use-cases/searches/) and [paths](/en/use-cases/routes-taken/).
+</Aside>
+
+## 1. Claude reads the three reports
+
+<Chat>
+  <User>
+    Prepare the September to November report for Mapa de ejemplo: usage, searches and routes, with
+    findings and three recommendations
+  </User>
+  <Action run="marketing-metricas" />
+  <Action run="uso-busquedas" />
+  <Action run="uso-recorridos" />
+</Chat>
+
+In the desktop app, each report is drawn in the chat as a panel. They help you check the numbers
+before reading the text.
+
+<Tabs>
+  <TabItem label="Usage">
+    <Shot
+      src={metrics}
+      alt="Indicators for sessions, interactions, routes and users, with a chart by day and a table by source"
+      caption="The quarter's usage (sample data)."
+    />
+  </TabItem>
+  <TabItem label="Searches">
+    <Shot
+      src={searches}
+      alt="The most frequent searches, the searches with no results and the search funnel"
+      caption="What people searched for (sample data)."
+    />
+  </TabItem>
+  <TabItem label="Routes">
+    <Shot
+      src={routes}
+      alt="The most requested routes by origin and destination, with the total of accessible routes"
+      caption="The routes requested (sample data)."
+    />
+  </TabItem>
+</Tabs>
+
+## 2. The report
+
+<Chat>
+  <Claude>
+    **Mapa de ejemplo · September 1 to November 30, 2026**
+
+    **Usage.** The map had 6377 sessions, 29% more than the previous quarter, and 17,409
+    interactions (+35%). Kiosks are still the main channel, with half of the sessions (3285). The
+    web grew 41% (1902 sessions) and the web SDK doubled (from 226 to 471). The QR barely changed:
+    719 sessions, compared with 668.
+
+    **Searches.** There were 2314 searches. The most searched were “restrooms” (412),
+    “parking” (288) and “food court” (241). One in four searches ended in a route
+    (611). There were 82 searches with no results; the most repeated were “cinema” (38) and
+    “gym” (21).
+
+    **Routes.** 1018 routes were requested, 164 m long on average; 143 were accessible (14%). The
+    most requested was from Tótem Acceso Norte to the restrooms (96).
+
+    **Recommendations.**
+
+    1. Answer the searches with no results: if the venue has no movie theater or gym, add those
+       words to a place that helps (the information desk) or a notice; if it has them, review their
+       names.
+    2. Review the restroom signage near Acceso Norte: it's the most requested route from that
+       kiosk.
+    3. Promote the QR: it's the only channel that didn't grow.
+
+  </Claude>
+</Chat>
+
+<Aside type="caution" title="Review before sending">
+  The numbers come straight from MapVX analytics. The recommendations are Claude's: read them with
+  what you know about the client before sending them. Analytics are updated once a day, on Chile
+  time.
+</Aside>
+
+## Adjust the report
+
+Ask for the format your team uses: “shorter, for an email”, “in Spanish”, “with a table per
+channel”, “compare with the same quarter last year”. Claude reads the analytics again if the dates
+change; otherwise, it rewrites with the same data.
+
+## Next
+
+<CardGrid>
+  <LinkCard
+    title="Get the usage data"
+    description="Sessions, routes and users by channel, with charts."
+    href="/en/use-cases/usage-data/"
+  />
+  <LinkCard
+    title="Find out what they search for"
+    description="The most searched and what people search for without finding it."
+    href="/en/use-cases/searches/"
+  />
+</CardGrid>

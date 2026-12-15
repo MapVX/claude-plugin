@@ -1,0 +1,30 @@
+{
+  "id": "campanas-video",
+  "tool": "campaign_add_media",
+  "prompt": "Crea una campaña «Temporada de verano» para los kioscos, del 15 de diciembre al 31 de enero, con este video vertical: https://cdn.example.com/verano-vertical.mp4",
+  "arguments": {
+    "campaign": "6f1d2c3a-9b8e-4a7d-b2c1-0e5f4a3b2c1d",
+    "url": "https://cdn.example.com/verano-vertical.mp4",
+    "type": "video",
+    "orientation": "vertical"
+  },
+  "isError": false,
+  "text": "{\"message\":\"Video added to the draft campaign. Draft campaigns only: no totem plays a draft, so nothing is published until a person links it to maps groups or totems and activates it in the MapVX portal (the link in the answer).\",\"link\":\"https://api-portal.mapvx.app/admin/channels/campaigns\",\"id\":\"a2b4c6d8-1e3f-4a5b-9c7d-8e9f0a1b2c3d\",\"data\":{\"id\":\"a2b4c6d8-1e3f-4a5b-9c7d-8e9f0a1b2c3d\",\"campaign\":\"6f1d2c3a-9b8e-4a7d-b2c1-0e5f4a3b2c1d\",\"type\":\"video\",\"orientation\":\"vertical\",\"durationSeconds\":null}}",
+  "structuredContent": {
+    "message": "Video added to the draft campaign. Draft campaigns only: no totem plays a draft, so nothing is published until a person links it to maps groups or totems and activates it in the MapVX portal (the link in the answer).",
+    "link": "https://api-portal.mapvx.app/admin/channels/campaigns",
+    "id": "a2b4c6d8-1e3f-4a5b-9c7d-8e9f0a1b2c3d",
+    "data": {
+      "id": "a2b4c6d8-1e3f-4a5b-9c7d-8e9f0a1b2c3d",
+      "campaign": "6f1d2c3a-9b8e-4a7d-b2c1-0e5f4a3b2c1d",
+      "type": "video",
+      "orientation": "vertical",
+      "durationSeconds": null
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-04T19:00:00.000Z",
+  "ms": 0,
+  "example": true
+}

@@ -1,0 +1,59 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro"
+import { Aside } from "@astrojs/starlight/components"
+import { getCollection, render } from "astro:content"
+import { AGENTS } from "../../../data/catalog"
+import { reference } from "../../../lib/reference"
+import type { Lang } from "../../../lib/i18n"
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const en = lang === "en"
+const agent = reference.agents.find((item) => item.name === "map-expert")!
+const entry = (await getCollection("pluginAgents")).find((item) => item.id === "agents/map-expert")!
+const { Content } = await render(entry)
+const summary = en ? AGENTS["map-expert"].en.summary : AGENTS["map-expert"].summary
+---
+
+<StarlightPage frontmatter={{ title: en ? "The mapvx:map-expert agent" : "Agente mapvx:map-expert", description: summary }}>
+  <p>{summary}</p>
+  {
+    en ? (
+      <>
+        <h2 id="how-to-use-it">How to use it</h2>
+        <p>
+          Ask Claude for it in your words (“use the map expert to audit ETM Day”) or name it with
+          <code>@agent-mapvx:map-expert</code>. Give it the map, by name or id, and the question. It works on its own
+          and hands back the result, so the main conversation does not fill up with lists of places. Claude also
+          hands it long pieces of map work by itself.
+        </p>
+        <p>
+          It uses <code>{agent.meta.tools}</code> and does not edit files. When it runs as a subagent it has the
+          skills <code>{agent.meta.skills}</code> preloaded (not when you start it with <code>claude --agent</code>).
+        </p>
+        <h2 id="what-claude-reads">What Claude reads</h2>
+        <Aside>The text of <code>plugin/agents/map-expert.md</code> in version {reference.version}.</Aside>
+      </>
+    ) : (
+      <>
+        <h2 id="como-usarlo">Cómo usarlo</h2>
+        <p>
+          Pídeselo a Claude en tus palabras («usa el experto en mapas para auditar ETM Day») o nómbralo con
+          <code>@agent-mapvx:map-expert</code>. Dale el mapa, por nombre o id, y la pregunta. Trabaja aparte y te
+          devuelve el resultado, así la conversación principal no se llena de listas de lugares. Claude también le
+          pasa por su cuenta los trabajos largos de mapas.
+        </p>
+        <p>
+          Usa <code>{agent.meta.tools}</code> y no edita archivos. Cuando corre como subagente tiene precargadas las
+          skills <code>{agent.meta.skills}</code> (no al iniciarlo con <code>claude --agent</code>).
+        </p>
+        <h2 id="lo-que-lee-claude">Lo que lee Claude</h2>
+        <Aside>El texto de <code>plugin/agents/map-expert.md</code> de la versión {reference.version}, en inglés.</Aside>
+      </>
+    )
+  }
+  <blockquote>{agent.meta.description}</blockquote>
+  <div style="border-left: 3px solid var(--sl-color-gray-5); padding-left: 1rem"><Content /></div>
+</StarlightPage>

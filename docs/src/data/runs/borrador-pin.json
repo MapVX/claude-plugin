@@ -1,0 +1,29 @@
+{
+  "id": "borrador-pin",
+  "tool": "viewer_add_markers",
+  "arguments": {
+    "markers": [
+      {
+        "lat": -33.4252794,
+        "lng": -70.6175525,
+        "label": "Heladería Polar (borrador)"
+      }
+    ],
+    "fit": false
+  },
+  "isError": false,
+  "text": "{\"added\":[{\"id\":\"DB6D9140C2\",\"floor\":\"every floor\"}],\"total\":1}",
+  "structuredContent": {
+    "added": [
+      {
+        "id": "DB6D9140C2",
+        "floor": "every floor"
+      }
+    ],
+    "total": 1
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-13T19:50:56.235Z",
+  "ms": 3
+}

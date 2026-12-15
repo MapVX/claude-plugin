@@ -1,0 +1,48 @@
+{
+  "id": "mapeo-guardado",
+  "tool": "viewer_show_layout",
+  "arguments": {
+    "group": "fa163f32-55f8-5241-abe9-f447f0d21b3f"
+  },
+  "isError": false,
+  "text": "{\"group\":{\"id\":\"fa163f32-55f8-5241-abe9-f447f0d21b3f\",\"name\":\"oficina\"},\"environment\":\"production\",\"map\":{\"id\":\"-Oisf_2DGZmIr0SU4-Bs\",\"title\":\"oficina\"},\"layoutFloor\":\"Piso 8\",\"floors\":[{\"floorId\":\"0bc0b1dd-b225-4ab1-a7d5-0322adf50603\",\"name\":\"Piso 8\",\"level\":1,\"viewerFloor\":\"Piso 8\",\"revision\":2,\"features\":26,\"byType\":{\"door\":9,\"routePoint\":8,\"space\":9},\"arcs\":16,\"plane\":{\"imageWidth\":1600,\"imageHeight\":720,\"widthMeters\":40.4,\"rotationDeg\":313.5}}],\"reminder\":\"This is the saved editor draft, not what visitors see. Pass each floor's revision to the connector's layout writes.\"}",
+  "structuredContent": {
+    "group": {
+      "id": "fa163f32-55f8-5241-abe9-f447f0d21b3f",
+      "name": "oficina"
+    },
+    "environment": "production",
+    "map": {
+      "id": "-Oisf_2DGZmIr0SU4-Bs",
+      "title": "oficina"
+    },
+    "layoutFloor": "Piso 8",
+    "floors": [
+      {
+        "floorId": "0bc0b1dd-b225-4ab1-a7d5-0322adf50603",
+        "name": "Piso 8",
+        "level": 1,
+        "viewerFloor": "Piso 8",
+        "revision": 2,
+        "features": 26,
+        "byType": {
+          "door": 9,
+          "routePoint": 8,
+          "space": 9
+        },
+        "arcs": 16,
+        "plane": {
+          "imageWidth": 1600,
+          "imageHeight": 720,
+          "widthMeters": 40.4,
+          "rotationDeg": 313.5
+        }
+      }
+    ],
+    "reminder": "This is the saved editor draft, not what visitors see. Pass each floor's revision to the connector's layout writes."
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-09T19:09:42.800Z",
+  "ms": 422
+}

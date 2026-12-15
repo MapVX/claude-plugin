@@ -1,0 +1,72 @@
+---
+title: Descubre qué buscan tus usuarios
+description: "Los términos más buscados en tu mapa, las búsquedas sin resultado y cuántas terminan en una ruta, para decidir qué contenido falta."
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
+import Chat from "../../../components/chat/Chat.astro"
+import User from "../../../components/chat/User.astro"
+import Claude from "../../../components/chat/Claude.astro"
+import Action from "../../../components/chat/Action.astro"
+import Shot from "../../../components/Shot.astro"
+import searches from "../../../assets/capturas/widget-busquedas.jpg"
+
+Lo que la gente escribe en el buscador del kiosco, de la web o del QR dice a qué viene. Las
+búsquedas sin resultado dicen algo más útil todavía: qué le falta a tu mapa, o con qué palabras la
+gente llama a algo que tu mapa nombra de otra manera. Pregúntale a Claude y te trae las dos listas,
+junto con cuántas búsquedas terminaron en un lugar abierto o en una ruta.
+
+<Aside type="note" title="Datos de ejemplo">
+  Esta página usa **datos inventados** para un «Mapa de ejemplo», con la forma de una respuesta
+  real.
+</Aside>
+
+<Chat>
+  <User>¿Qué buscan los visitantes en el mapa? ¿Y qué buscan sin encontrar?</User>
+  <Action run="uso-busquedas" />
+  <Claude>
+    Entre septiembre y noviembre hubo 2314 búsquedas. Lo más buscado: **baños** (412),
+    **estacionamiento** (288) y **patio de comidas** (241). En 1622 de ellas la persona abrió un
+    lugar, y 611 terminaron en una ruta.
+
+    Sin resultado: **cine** (38), **gimnasio** (21), **correos** (14) y **lavandería** (9). Si
+    alguno existe en el recinto, conviene agregarlo al mapa o sumar esa palabra a las palabras clave
+    de un lugar.
+  </Claude>
+</Chat>
+
+<Shot src={searches} alt="El informe de búsquedas con datos de ejemplo: indicadores de búsquedas, lugares abiertos y sin resultado, y dos tablas con barras: las búsquedas más frecuentes y las búsquedas sin resultado" caption="El informe de búsquedas en la app de escritorio (datos de ejemplo)." />
+
+## Cómo leerlo
+
+El informe tiene tres partes. Las **búsquedas más frecuentes** muestran qué viene a buscar la gente,
+y conviene que esos lugares sean fáciles de encontrar en el directorio del kiosco. Las **búsquedas
+sin resultado** son palabras que el mapa no reconoce. Y el **embudo** (búsquedas, lugares abiertos,
+rutas) dice cuántas búsquedas terminaron sirviendo: si muchas abren un lugar pero pocas piden la
+ruta, quizá la ficha ya responde la pregunta, o quizá la ruta es difícil de encontrar.
+
+## De una búsqueda sin resultado a un mapa mejor
+
+<Steps>
+
+1. **Revisa si existe.** Una búsqueda sin resultado puede ser algo que el recinto no tiene, o algo
+   que tiene con otro nombre («correos» cuando el lugar se llama «Chilexpress»). Pregúntale a Claude:
+   «¿hay algo parecido a correos en el mapa?».
+
+2. **Agrega la palabra.** Si existe, pídele a Claude que sume esa palabra a las palabras clave del
+   lugar. Con el [conector](/get-started/connector/) autorizado, lo prepara como borrador.
+
+3. **Publica.** Pide publicarlo: una persona aprueba la propuesta en el portal, y desde ahí la
+   búsqueda encuentra el lugar.
+
+</Steps>
+
+Para ver un término en el mapa, pide «muéstrame dónde están los baños»: Claude los destaca en el
+viewer, como en [encontrar lugares](/use-cases/find-places/).
+
+## Sigue con
+
+<CardGrid>
+  <LinkCard title="Revisa qué caminos recorren" description="Qué rutas piden después de buscar." href="/use-cases/routes-taken/" />
+  <LinkCard title="Obtén los datos de uso" description="Sesiones, rutas y usuarios por producto." href="/use-cases/usage-data/" />
+</CardGrid>

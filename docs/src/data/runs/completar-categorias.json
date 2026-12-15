@@ -1,0 +1,14 @@
+{
+  "id": "completar-categorias",
+  "tool": "category_list",
+  "arguments": {
+    "search": "news"
+  },
+  "isError": false,
+  "text": "{\"message\":\"1 categor(ies)\",\"link\":\"https://mapvx.app/maps\",\"data\":{\"items\":[{\"id\":\"c1c2dd4f-3a9c-4377-8b6c-261e45d69dc3\",\"code\":\"4f04ad622fb6e1c99f3db0b9\",\"names\":[{\"en\":\"Newsstand\",\"es\":\"Puesto de periódicos\",\"pt\":\"Banca de Jornais / Revistas\",\"fr\":\"Kiosque à journaux\",\"default\":\"Newsstand\"}],\"icon\":null}],\"total\":1,\"limit\":25,\"offset\":0,\"hasMore\":false,\"nextOffset\":null}}",
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-11T20:36:00.729Z",
+  "ms": 0,
+  "excerpt": true
+}

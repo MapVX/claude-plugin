@@ -1,0 +1,66 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro"
+import { SKILLS } from "../../../data/catalog"
+import { reference } from "../../../lib/reference"
+import { pathOf, type Lang } from "../../../lib/i18n"
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const en = lang === "en"
+const text = (name: string) => {
+  const info = SKILLS[name]
+  return info && (en ? info.en : info)
+}
+const quote = (example: string) => (en ? `“${example}”` : `«${example}»`)
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "Skills",
+    description: en
+      ? "The plugin's skills: instructions Claude loads when the task calls for them."
+      : "Las skills del plugin: instrucciones que Claude carga cuando la tarea las pide.",
+  }}
+>
+  {
+    en ? (
+      <p>
+        A skill is a set of instructions Claude loads only when the task calls for it: you do not need to name it.
+        The plugin's skills are named <code>mapvx:&lt;name&gt;</code>. Each one's text is read from
+        <code>plugin/skills/&lt;name&gt;/SKILL.md</code> at build time: it is what Claude reads.
+      </p>
+    ) : (
+      <p>
+        Una skill es un conjunto de instrucciones que Claude carga solo cuando la tarea lo pide: no hace falta
+        nombrarla. Las del plugin se llaman <code>mapvx:&lt;nombre&gt;</code>. El texto de cada una se lee de
+        <code>plugin/skills/&lt;nombre&gt;/SKILL.md</code> en el build: es lo mismo que lee Claude.
+      </p>
+    )
+  }
+  <table>
+    <thead>
+      <tr>
+        <th>Skill</th>
+        <th>{en ? "What for" : "Para qué"}</th>
+        <th>{en ? "Triggered by, for example" : "Se activa con, por ejemplo"}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        reference.skills.map((skill) => (
+          <tr>
+            <td>
+              <a href={pathOf(lang, `reference/skills/${skill.name}/`)}>
+                <code>mapvx:{skill.name}</code>
+              </a>
+            </td>
+            <td>{text(skill.name)?.summary}</td>
+            <td>{text(skill.name)?.examples.map((example) => <div>{quote(example)}</div>)}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</StarlightPage>

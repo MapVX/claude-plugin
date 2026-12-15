@@ -1,0 +1,67 @@
+---
+title: Revisa qué caminos recorren en tu mapa
+description: "Las rutas más pedidas, desde qué kiosco o producto salen, cuántas son accesibles y la distancia media, y cómo verlas dibujadas en el mapa."
+---
+
+import { Aside, Card, CardGrid, LinkCard } from "@astrojs/starlight/components"
+import Chat from "../../../components/chat/Chat.astro"
+import User from "../../../components/chat/User.astro"
+import Claude from "../../../components/chat/Claude.astro"
+import Action from "../../../components/chat/Action.astro"
+import Shot from "../../../components/Shot.astro"
+import routes from "../../../assets/capturas/widget-recorridos.jpg"
+
+Las rutas que pide la gente muestran cómo se mueve por el recinto: desde qué kiosco sale, hacia
+dónde va y cuántas veces pide un camino sin escaleras. Pregúntale a Claude y te resume las rutas
+del periodo, las más pedidas con su origen y destino, la distancia media y cuántas fueron
+accesibles. Después, puede dibujar cualquiera de ellas en el viewer.
+
+<Aside type="note" title="Datos de ejemplo">
+  Esta página usa **datos inventados** para un «Mapa de ejemplo», con la forma de una respuesta
+  real.
+</Aside>
+
+<Chat>
+  <User>¿Qué caminos recorren los visitantes? ¿Desde dónde y hacia dónde?</User>
+  <Action run="uso-recorridos" />
+  <Claude>
+    Entre septiembre y noviembre se pidieron 1018 rutas, de 164 m en promedio. El 14 % (143) fueron
+    accesibles. Seis de cada diez salen de un kiosco.
+
+    Las más pedidas: del **Tótem Acceso Norte** a los **Baños** (96) y al **Patio de comidas**
+    (81), y desde la web al **Estacionamiento** (64). El Tótem Acceso Sur lleva sobre todo a la
+    Farmacia y a los Baños.
+  </Claude>
+</Chat>
+
+<Shot src={routes} alt="El informe de rutas con datos de ejemplo: indicadores de rutas, accesibles, distancia media y rutas por producto, y la tabla de rutas más pedidas con su origen" caption="El informe de rutas en la app de escritorio (datos de ejemplo)." />
+
+## Verlas en el mapa
+
+Pide «dibuja la ruta del Tótem Acceso Norte a los baños» y Claude la muestra en el viewer, con su
+distancia, su tiempo y sus pasos. Así ves por dónde camina de verdad la gente que pide esa ruta, y
+si el camino tiene sentido. Ver [rutas accesibles](/use-cases/accessible-routes/).
+
+## Para decidir
+
+<CardGrid>
+  <Card title="Señalética" icon="information">
+    Un destino muy pedido desde un mismo kiosco dice que la gente no lo encuentra sola: puede pedir
+    un letrero, o un lugar más visible en el [directorio del kiosco](/use-cases/personalize/).
+  </Card>
+  <Card title="Accesibilidad" icon="approve-check">
+    Si pocas rutas son accesibles, o la accesible de un tramo pasa por una escalera, revisa que el
+    mapa tenga ascensores y rampas conectados a la red de rutas.
+  </Card>
+  <Card title="Ubicación de kioscos" icon="random">
+    Un kiosco del que salen pocas rutas puede estar en un lugar de poco paso. Compáralo con las
+    sesiones del [resumen de uso](/use-cases/usage-data/).
+  </Card>
+</CardGrid>
+
+## Sigue con
+
+<CardGrid>
+  <LinkCard title="Muestra rutas accesibles" description="Una ruta dibujada, con distancia, tiempo y pasos." href="/use-cases/accessible-routes/" />
+  <LinkCard title="Descubre qué buscan" description="Lo más buscado y lo que no se encuentra." href="/use-cases/searches/" />
+</CardGrid>

@@ -1,0 +1,85 @@
+---
+title: Translate your map's records
+description:
+  "Your stores' descriptions in your map's other languages, proposed in a table, corrected in the
+  conversation and saved as drafts."
+---
+
+import { Aside, CardGrid, LinkCard } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+
+An airport, a hotel or an event center gets visitors who don't read the map's main language. Every
+MapVX map has a main language and other enabled ones. Claude reads the records, proposes the
+translations in a table, adjusts what you correct and saves them as drafts in the languages the map
+has enabled.
+
+This example uses four made-up food stores from “QA Prod 26-11”, a MapVX test map that has English
+as its main language and Spanish enabled.
+
+## 1. Claude proposes
+
+Claude checks the map's languages before translating: it only saves in a language the map has
+enabled. Then it reads each record and shows you the original next to its proposal.
+
+<Chat>
+  <User>Translate into Spanish the descriptions of the food stores of QA Prod 26-11</User>
+  <Action run="traducir-mapa" />
+  <Action run="traducir-ficha" />
+  <Claude>
+    **QA Prod 26-11** has English as its main language and Spanish (es-CHL) enabled. These are the
+    four food stores, with my proposal:
+
+    | Store | Original | Proposal |
+    | --- | --- | --- |
+    | Café Altura | Specialty coffee, pastries and sandwiches to take away. | Café de especialidad, pastelería y sándwiches para llevar. |
+    | Heladería Polar | Artisan ice cream, sorbets and milkshakes. | Helados artesanales, sorbetes y batidos. |
+    | Terraza Andina | Chilean cuisine with a view of the Andes. Lunch and dinner. | Cocina chilena con vista a la cordillera de los Andes. Almuerzo y cena. |
+    | Sushi Mirador | Sushi, poke bowls and Japanese hot dishes. | Sushi, poke bowls y platos calientes japoneses. |
+
+    I didn't touch the names: they are brands. Should I adjust anything before saving?
+
+  </Claude>
+</Chat>
+
+## 2. You correct and it saves
+
+Correct it the way you would tell a person. Claude redoes the proposal and, with your yes, saves
+each translation to its store's draft. The English text doesn't change.
+
+<Chat>
+  <User>For Sushi Mirador use «cocina caliente japonesa». The rest is fine, save them</User>
+  <Action run="traducir-guardar" />
+  <Claude>
+    I saved the four Spanish descriptions as drafts, with «Sushi, poke bowls y cocina caliente
+    japonesa» for **Sushi Mirador**. Visitors will see them when the stores are published.
+  </Claude>
+</Chat>
+
+<Aside type="caution" title="Review the translations">
+  Claude translates well, but it doesn't know how your audience talks or the names your venue uses.
+  Read the table before approving, especially for safety, accessibility or health texts.
+</Aside>
+
+## Other languages
+
+Claude only saves texts in the languages the map has enabled. For another language, it first has to
+be enabled on the map, from the portal. The title and the short description are translated the same
+way as the description: ask for them in the same conversation.
+
+## Next
+
+<CardGrid>
+  <LinkCard
+    title="Load the new stores"
+    description="A spreadsheet checked and saved as drafts."
+    href="/en/use-cases/load-stores/"
+  />
+  <LinkCard
+    title="Complete half-finished records"
+    description="The missing category and hours."
+    href="/en/use-cases/complete-records/"
+  />
+</CardGrid>

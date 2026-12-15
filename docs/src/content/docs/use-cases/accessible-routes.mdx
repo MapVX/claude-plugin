@@ -1,0 +1,59 @@
+---
+title: Muestra rutas accesibles entre dos lugares
+description: "Una ruta a pie entre dos lugares de tu mapa, sin escaleras si lo pides, con distancia, tiempo y pasos, dibujada en el viewer."
+---
+
+import { Aside, CardGrid, LinkCard } from "@astrojs/starlight/components"
+import Chat from "../../../components/chat/Chat.astro"
+import User from "../../../components/chat/User.astro"
+import Claude from "../../../components/chat/Claude.astro"
+import Action from "../../../components/chat/Action.astro"
+import Shot from "../../../components/Shot.astro"
+import route from "../../../assets/capturas/viewer-ruta-accesible.jpg"
+
+Pide una ruta entre dos lugares, por su nombre. Claude la calcula con el mismo motor de rutas que
+usan tus kioscos y tu app, y la dibuja en el viewer. Si dices «sin escaleras», «accesible» o «en
+silla de ruedas», pide la ruta accesible, la pensada para personas con movilidad reducida. La
+respuesta trae la distancia, el tiempo a pie, los pisos que cruza y los pasos.
+
+Sirve para preparar indicaciones antes de un evento, para revisar que una ruta accesible exista de
+verdad, o para responder en una reunión «¿cómo llega alguien del estacionamiento al auditorio?».
+
+Esta es una sesión real sobre **ETM Day!**.
+
+<Chat>
+  <User>¿Cómo llego del Acceso Sector Oriente al stand de MapVX sin escaleras?</User>
+  <Action run="ventas-ruta-accesible" />
+  <Claude>
+    La ruta accesible desde **Acceso Sector Oriente** hasta el stand de **MapVX** mide 273 m, unos
+    3 minutos a pie, sin cambiar de nivel. Son 12 tramos; está dibujada en el viewer.
+  </Claude>
+</Chat>
+
+<Shot src={route} alt="El viewer dibuja la ruta en azul sobre ETM Day! desde un punto verde en Acceso Sector Oriente hasta el pin con el logo de MapVX" caption="La ruta en el viewer: el punto verde es el inicio y el pin con el logo, el destino." />
+
+## Rutas entre pisos
+
+En un mapa con varios pisos, la respuesta dice en qué paso se cambia de piso y cómo: por escalera,
+escalera mecánica o ascensor. Con «sin escaleras», Claude pide la ruta sin escalones, que pasa por
+ascensores y rampas cuando el mapa los tiene. Lee los pasos de la respuesta: ahí se ve por dónde se
+cambia de piso.
+
+<Aside type="tip" title="Una escalera en la ruta accesible es un hallazgo">
+  Si la ruta accesible entre dos lugares pasa por una escalera, o no aparece, revisa en el editor de
+  mapas que los ascensores y las rampas de ese tramo estén conectados a la red de rutas. Es un
+  arreglo del mapa, no del plugin.
+</Aside>
+
+## Cómo nombrar los lugares
+
+Nombra los lugares como están en MapVX («Acceso Sector Oriente», «Baños Piso 2») o por su código. Si
+un nombre coincide con varios lugares, Claude te pregunta cuál antes de calcular. Las distancias y
+los tiempos son los que devuelve MapVX: Claude no los estima ni los redondea por su cuenta.
+
+## Sigue con
+
+<CardGrid>
+  <LinkCard title="Revisa qué caminos recorren" description="Las rutas que más piden tus visitantes, desde dónde y hacia dónde." href="/use-cases/routes-taken/" />
+  <LinkCard title="Integra rutas en tu app" description="La misma ruta con el SDK web, con ids reales." href="/use-cases/integrate-sdk/" />
+</CardGrid>

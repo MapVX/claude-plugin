@@ -1,0 +1,92 @@
+{
+  "id": "soporte-borrador",
+  "tool": "viewer_show_layout",
+  "prompt": "Un visitante en silla de ruedas reclamó que la ruta accesible desde el Lobby al segundo piso lo mandó por la escalera, en QA Prod 26-11. ¿Por qué?",
+  "arguments": {
+    "group": "eb6f4642-75b3-4e0b-afec-36f842fd4cd0",
+    "floor": "b65795d7-65a6-4144-aa68-7c2001a33aef"
+  },
+  "isError": false,
+  "text": "{\"group\":{\"id\":\"eb6f4642-75b3-4e0b-afec-36f842fd4cd0\",\"name\":\"QA Prod 26-11 editado\"},\"environment\":\"production\",\"map\":{\"id\":\"-Oisf_2DGZmIr0SU4-Bs\",\"title\":\"oficina\"},\"layoutFloor\":\"Lobby QA\",\"floors\":[{\"floorId\":\"b65795d7-65a6-4144-aa68-7c2001a33aef\",\"name\":\"Lobby QA\",\"level\":1,\"viewerFloor\":null,\"revision\":7,\"features\":12,\"byType\":{\"routePoint:elevator\":2,\"routePoint:stairs\":3,\"routePoint\":3,\"poi\":1,\"space\":2,\"wallThick\":1},\"arcs\":3,\"plane\":{\"imageWidth\":1838,\"imageHeight\":4096,\"widthMeters\":14.1126029,\"rotationDeg\":47.20219202201014}},{\"floorId\":\"1c0aea97-ee9e-4916-ac03-c3e00a665ac9\",\"name\":\"Second QA\",\"level\":2,\"viewerFloor\":null,\"revision\":7,\"features\":7,\"byType\":{\"routePoint:elevator\":2,\"routePoint:stairs\":2,\"routePoint\":3},\"arcs\":4,\"plane\":{\"imageWidth\":1200,\"imageHeight\":800,\"widthMeters\":60,\"rotationDeg\":0}},{\"floorId\":\"1979fcb0-3dd5-44c6-8e98-39249dd53148\",\"name\":\"Rooftop QA\",\"level\":3,\"viewerFloor\":null,\"revision\":3,\"features\":1,\"byType\":{\"routePoint:stairs\":1},\"arcs\":0,\"plane\":{\"imageWidth\":1000,\"imageHeight\":700,\"widthMeters\":60,\"rotationDeg\":0}}],\"note\":\"Lobby QA is not a floor of oficina: it is drawn at its own position over the floor on screen. Choose layout floors with `floor`.\",\"reminder\":\"This is the saved editor draft, not what visitors see. Pass each floor's revision to the connector's layout writes.\"}",
+  "structuredContent": {
+    "group": {
+      "id": "eb6f4642-75b3-4e0b-afec-36f842fd4cd0",
+      "name": "QA Prod 26-11 editado"
+    },
+    "environment": "production",
+    "map": {
+      "id": "-Oisf_2DGZmIr0SU4-Bs",
+      "title": "oficina"
+    },
+    "layoutFloor": "Lobby QA",
+    "floors": [
+      {
+        "floorId": "b65795d7-65a6-4144-aa68-7c2001a33aef",
+        "name": "Lobby QA",
+        "level": 1,
+        "viewerFloor": null,
+        "revision": 7,
+        "features": 12,
+        "byType": {
+          "routePoint:elevator": 2,
+          "routePoint:stairs": 3,
+          "routePoint": 3,
+          "poi": 1,
+          "space": 2,
+          "wallThick": 1
+        },
+        "arcs": 3,
+        "plane": {
+          "imageWidth": 1838,
+          "imageHeight": 4096,
+          "widthMeters": 14.1126029,
+          "rotationDeg": 47.20219202201014
+        }
+      },
+      {
+        "floorId": "1c0aea97-ee9e-4916-ac03-c3e00a665ac9",
+        "name": "Second QA",
+        "level": 2,
+        "viewerFloor": null,
+        "revision": 7,
+        "features": 7,
+        "byType": {
+          "routePoint:elevator": 2,
+          "routePoint:stairs": 2,
+          "routePoint": 3
+        },
+        "arcs": 4,
+        "plane": {
+          "imageWidth": 1200,
+          "imageHeight": 800,
+          "widthMeters": 60,
+          "rotationDeg": 0
+        }
+      },
+      {
+        "floorId": "1979fcb0-3dd5-44c6-8e98-39249dd53148",
+        "name": "Rooftop QA",
+        "level": 3,
+        "viewerFloor": null,
+        "revision": 3,
+        "features": 1,
+        "byType": {
+          "routePoint:stairs": 1
+        },
+        "arcs": 0,
+        "plane": {
+          "imageWidth": 1000,
+          "imageHeight": 700,
+          "widthMeters": 60,
+          "rotationDeg": 0
+        }
+      }
+    ],
+    "note": "Lobby QA is not a floor of oficina: it is drawn at its own position over the floor on screen. Choose layout floors with `floor`.",
+    "reminder": "This is the saved editor draft, not what visitors see. Pass each floor's revision to the connector's layout writes."
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-11T21:16:57.683Z",
+  "ms": 554
+}

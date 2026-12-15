@@ -1,0 +1,138 @@
+{
+  "id": "operaciones-formas",
+  "tool": "viewer_check_shapes",
+  "prompt": "¿Qué lugares no se dibujan en el mapa?",
+  "arguments": {},
+  "isError": false,
+  "text": "{\"map\":{\"id\":\"-OejemploMapa00001\",\"title\":\"Mapa de ejemplo\"},\"floors\":[{\"floor\":{\"key\":\"-OejemploPiso00001\",\"name\":\"Piso 1\"},\"places\":128,\"withShape\":110,\"withoutShape\":[{\"id\":\"-OejemploLugar00001\",\"code\":\"L-114\",\"title\":\"Café Aurora\",\"category\":\"Restaurante\",\"floors\":[\"Piso 1\"],\"position\":{\"lat\":-33.45012,\"lng\":-70.65031}},{\"id\":\"-OejemploLugar00002\",\"code\":\"L-115\",\"title\":\"Café Aurora\",\"category\":\"Restaurante\",\"floors\":[\"Piso 1\"],\"position\":{\"lat\":-33.45012,\"lng\":-70.65031}},{\"id\":\"-OejemploLugar00003\",\"code\":\"L-121\",\"title\":\"Librería Faro\",\"category\":\"Tienda\",\"floors\":[\"Piso 1\"],\"position\":{\"lat\":-33.45027,\"lng\":-70.65044}},{\"id\":\"-OejemploLugar00004\",\"code\":\"L-130\",\"title\":\"Zapatería Andes\",\"category\":\"Tienda\",\"floors\":[\"Piso 1\"],\"position\":{\"lat\":-33.45034,\"lng\":-70.65052}}],\"withoutPosition\":[],\"checked\":true},{\"floor\":{\"key\":\"-OejemploPiso00002\",\"name\":\"Piso 2\"},\"places\":98,\"withShape\":84,\"withoutShape\":[{\"id\":\"-OejemploLugar00005\",\"code\":\"L-207\",\"title\":\"Óptica Central\",\"category\":\"Tienda\",\"floors\":[\"Piso 2\"],\"position\":{\"lat\":-33.45018,\"lng\":-70.65037}},{\"id\":\"-OejemploLugar00006\",\"code\":\"L-212\",\"title\":\"Juguetería Luna\",\"category\":\"Tienda\",\"floors\":[\"Piso 2\"],\"position\":{\"lat\":-33.45022,\"lng\":-70.65048}},{\"id\":\"-OejemploLugar00007\",\"code\":\"L-219\",\"title\":\"Heladería Polar\",\"category\":\"Restaurante\",\"floors\":[\"Piso 2\"],\"position\":{\"lat\":-33.45031,\"lng\":-70.6504}}],\"withoutPosition\":[],\"checked\":true}],\"note\":\"A place counts as shaped when the map draws an area for it once its floor is loaded. `checked: false` means the map never finished drawing that floor (hidden viewer?): its result is not reliable.\"}",
+  "structuredContent": {
+    "map": {
+      "id": "-OejemploMapa00001",
+      "title": "Mapa de ejemplo"
+    },
+    "floors": [
+      {
+        "floor": {
+          "key": "-OejemploPiso00001",
+          "name": "Piso 1"
+        },
+        "places": 128,
+        "withShape": 110,
+        "withoutShape": [
+          {
+            "id": "-OejemploLugar00001",
+            "code": "L-114",
+            "title": "Café Aurora",
+            "category": "Restaurante",
+            "floors": [
+              "Piso 1"
+            ],
+            "position": {
+              "lat": -33.45012,
+              "lng": -70.65031
+            }
+          },
+          {
+            "id": "-OejemploLugar00002",
+            "code": "L-115",
+            "title": "Café Aurora",
+            "category": "Restaurante",
+            "floors": [
+              "Piso 1"
+            ],
+            "position": {
+              "lat": -33.45012,
+              "lng": -70.65031
+            }
+          },
+          {
+            "id": "-OejemploLugar00003",
+            "code": "L-121",
+            "title": "Librería Faro",
+            "category": "Tienda",
+            "floors": [
+              "Piso 1"
+            ],
+            "position": {
+              "lat": -33.45027,
+              "lng": -70.65044
+            }
+          },
+          {
+            "id": "-OejemploLugar00004",
+            "code": "L-130",
+            "title": "Zapatería Andes",
+            "category": "Tienda",
+            "floors": [
+              "Piso 1"
+            ],
+            "position": {
+              "lat": -33.45034,
+              "lng": -70.65052
+            }
+          }
+        ],
+        "withoutPosition": [],
+        "checked": true
+      },
+      {
+        "floor": {
+          "key": "-OejemploPiso00002",
+          "name": "Piso 2"
+        },
+        "places": 98,
+        "withShape": 84,
+        "withoutShape": [
+          {
+            "id": "-OejemploLugar00005",
+            "code": "L-207",
+            "title": "Óptica Central",
+            "category": "Tienda",
+            "floors": [
+              "Piso 2"
+            ],
+            "position": {
+              "lat": -33.45018,
+              "lng": -70.65037
+            }
+          },
+          {
+            "id": "-OejemploLugar00006",
+            "code": "L-212",
+            "title": "Juguetería Luna",
+            "category": "Tienda",
+            "floors": [
+              "Piso 2"
+            ],
+            "position": {
+              "lat": -33.45022,
+              "lng": -70.65048
+            }
+          },
+          {
+            "id": "-OejemploLugar00007",
+            "code": "L-219",
+            "title": "Heladería Polar",
+            "category": "Restaurante",
+            "floors": [
+              "Piso 2"
+            ],
+            "position": {
+              "lat": -33.45031,
+              "lng": -70.6504
+            }
+          }
+        ],
+        "withoutPosition": [],
+        "checked": true
+      }
+    ],
+    "note": "A place counts as shaped when the map draws an area for it once its floor is loaded. `checked: false` means the map never finished drawing that floor (hidden viewer?): its result is not reliable."
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-04T18:40:33.798Z",
+  "ms": 997,
+  "excerpt": true,
+  "example": true
+}

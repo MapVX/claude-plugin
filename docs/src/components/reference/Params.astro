@@ -1,0 +1,75 @@
+---
+// A tool's parameters (or output fields) from its JSON Schema, as a table.
+import { paramsOf } from "../../lib/reference"
+import type { Lang } from "../../lib/i18n"
+
+interface Props {
+  schema: Record<string, unknown> | undefined
+  lang: Lang
+  empty?: string
+}
+const T = {
+  es: { none: "No recibe parámetros.", name: "Nombre", type: "Tipo", description: "Descripción (en inglés, como la lee Claude)", required: "obligatorio", default: "por defecto" },
+  en: { none: "Takes no parameters.", name: "Name", type: "Type", description: "Description (as Claude reads it)", required: "required", default: "default" },
+}
+const { schema, lang, empty } = Astro.props
+const t = T[lang]
+const params = paramsOf(schema as never, lang)
+---
+
+{
+  params.length === 0 ? (
+    <p>{empty ?? t.none}</p>
+  ) : (
+    <table class="params">
+      <thead>
+        <tr>
+          <th>{t.name}</th>
+          <th>{t.type}</th>
+          <th>{t.description}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {params.map((param) => (
+          <tr>
+            <td>
+              <code>{param.name}</code>
+              {param.required && <span class="req">{t.required}</span>}
+            </td>
+            <td>
+              <code class="type">{param.type}</code>
+              {param.default && (
+                <div class="meta">
+                  {t.default} <code>{param.default}</code>
+                </div>
+              )}
+              {param.limits.map((limit) => (
+                <div class="meta">{limit}</div>
+              ))}
+            </td>
+            <td>{param.description ?? "—"}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+<style>
+  .params {
+    font-size: var(--sl-text-sm);
+  }
+  .req {
+    display: inline-block;
+    margin-left: 0.4rem;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-text-accent);
+  }
+  .type {
+    overflow-wrap: anywhere;
+  }
+  .meta {
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+  }
+</style>

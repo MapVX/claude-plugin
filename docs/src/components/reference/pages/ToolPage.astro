@@ -1,0 +1,133 @@
+---
+// One tool: what it is for (catalog), and its name, description and schemas exactly as the
+// server lists them (generated).
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro"
+import { Aside, Badge, Code } from "@astrojs/starlight/components"
+import Params from "../Params.astro"
+import { TOOL_GROUPS, TOOLS } from "../../../data/catalog"
+import { behaviourOf, type Tool } from "../../../lib/reference"
+import { allRuns } from "../../../lib/runs"
+import { pathOf, type Lang } from "../../../lib/i18n"
+
+interface Props {
+  tool: Tool
+  lang: Lang
+}
+const { tool, lang } = Astro.props
+const en = lang === "en"
+const info = TOOLS[tool.name]
+const text = info && (en ? info.en : info)
+const group = info ? TOOL_GROUPS[info.group] : undefined
+// Usage numbers are a client's data: they appear only on the pages MapVX reviewed, never here.
+const runs = allRuns().filter(
+  (run) => run.tool === tool.name && !run.isError && !run.example && run.tool !== "viewer_metrics"
+)
+const example = runs[0]
+const t = en
+  ? {
+      what: "What it is for",
+      input: "Input",
+      output: "Output",
+      claude: "How Claude sees it",
+      example: "A real example",
+      who: "Who can use it",
+      chat: "drawn in the chat",
+      appOnly: "Desktop app only",
+      appText:
+        "The Claude desktop app draws its result inside the conversation (it is an MCP App). In the terminal it arrives as text.",
+      appLink: "Differences between the app and the terminal",
+      name: "Name in Claude Code:",
+      title: "Title:",
+      schema: "Input JSON schema",
+      exampleText: "A real call from the documentation's examples, with the result exactly as Claude received it:",
+      exampleIn: "Input",
+      exampleOut: "Result (first lines)",
+    }
+  : {
+      what: "Para qué sirve",
+      input: "Entrada",
+      output: "Salida",
+      claude: "Cómo la ve Claude",
+      example: "Ejemplo real",
+      who: "Quién puede usarla",
+      chat: "se dibuja en el chat",
+      appOnly: "Solo en la app de escritorio",
+      appText:
+        "La app de escritorio de Claude dibuja su resultado dentro de la conversación (es una MCP App). En la terminal llega como texto.",
+      appLink: "Diferencias entre la app y la consola",
+      name: "Nombre en Claude Code:",
+      title: "Título:",
+      schema: "Esquema JSON de entrada",
+      exampleText: "Una llamada real de los ejemplos de esta documentación, con el resultado tal como lo recibió Claude:",
+      exampleIn: "Entrada",
+      exampleOut: "Resultado (primeras líneas)",
+    }
+const slugs = en
+  ? { what: "what-it-is-for", input: "input", output: "output", claude: "how-claude-sees-it", example: "example" }
+  : { what: "para-que", input: "entrada", output: "salida", claude: "como-la-ve-claude", example: "ejemplo" }
+const headings = [
+  { depth: 2, slug: slugs.what, text: t.what },
+  { depth: 2, slug: slugs.input, text: t.input },
+  ...(tool.outputSchema ? [{ depth: 2, slug: slugs.output, text: t.output }] : []),
+  { depth: 2, slug: slugs.claude, text: t.claude },
+  ...(example ? [{ depth: 2, slug: slugs.example, text: t.example }] : []),
+]
+---
+
+<StarlightPage frontmatter={{ title: tool.name, description: text?.summary ?? tool.description }} headings={headings}>
+  <p>
+    {group && <Badge text={en ? group.en.label : group.label} />}
+    {tool.ui && <Badge text={t.chat} variant="note" />}
+    {behaviourOf(tool.annotations, lang).map((label) => <Badge text={label} variant="default" />)}
+  </p>
+  <h2 id={slugs.what}>{t.what}</h2>
+  <p>{text?.summary}</p>
+  {text?.access && <Aside type="caution" title={t.who}>{text.access}</Aside>}
+  {
+    tool.ui && (
+      <Aside type="note" title={t.appOnly}>
+        {t.appText} <a href={pathOf(lang, "get-started/app-and-terminal/")}>{t.appLink}</a>.
+      </Aside>
+    )
+  }
+
+  <h2 id={slugs.input}>{t.input}</h2>
+  <Params schema={tool.inputSchema} lang={lang} />
+
+  {
+    tool.outputSchema && (
+      <>
+        <h2 id={slugs.output}>{t.output}</h2>
+        <Params schema={tool.outputSchema} lang={lang} empty="—" />
+      </>
+    )
+  }
+
+  <h2 id={slugs.claude}>{t.claude}</h2>
+  <p>
+    {t.name} <code>mcp__plugin_mapvx_viewer__{tool.name}</code>. {t.title} <em>{tool.title}</em>.
+  </p>
+  <blockquote>{tool.description}</blockquote>
+  <details>
+    <summary>{t.schema}</summary>
+    <Code code={JSON.stringify(tool.inputSchema, null, 2)} lang="json" />
+  </details>
+
+  {
+    example && (
+      <>
+        <h2 id={slugs.example}>{t.example}</h2>
+        <p>{t.exampleText}</p>
+        <Code code={JSON.stringify(example.arguments, null, 2)} lang="json" title={t.exampleIn} />
+        <Code
+          code={(example.structuredContent ? JSON.stringify(example.structuredContent, null, 2) : example.text)
+            .split("\n")
+            .slice(0, 50)
+            .join("\n")}
+          lang={example.structuredContent ? "json" : "text"}
+          title={t.exampleOut}
+        />
+      </>
+    )
+  }
+</StarlightPage>

@@ -1,0 +1,54 @@
+---
+// A real terminal session, captured with docs/capture/terminal.mjs: each command as typed and its
+// output as printed. `only` keeps some steps (by index).
+import { getTerminalLog } from "../lib/runs"
+
+interface Props {
+  log: string
+  only?: number[]
+  title?: string
+}
+const { log: id, only, title } = Astro.props
+const log = getTerminalLog(id)
+const steps = only ? only.map((index) => log.steps[index]) : log.steps
+---
+
+<figure class="term not-content">
+  <figcaption>{title ?? "Terminal"}</figcaption>
+  <pre>{steps.map((step) => (<><span class="cmd"><span class="ps">$ </span>{step.command}</span>{"\n"}{step.output}{step.output.endsWith("\n") ? "" : "\n"}</>))}</pre>
+</figure>
+
+<style>
+  .term {
+    margin: 1.5rem 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #2d2d2d;
+    background: #0c0c0c;
+  }
+  figcaption {
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+    color: #a5a5a5;
+    padding: 0.45rem 0.9rem;
+    border-bottom: 1px solid #2d2d2d;
+  }
+  pre {
+    margin: 0;
+    padding: 0.8rem 0.9rem;
+    color: #ececec;
+    background: transparent;
+    font-size: var(--sl-text-xs);
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    max-height: 32rem;
+  }
+  .cmd {
+    color: #ffffff;
+    font-weight: 700;
+  }
+  .ps {
+    color: #848484;
+  }
+</style>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MapVX viewer</title>
+    <link
+      rel="preload"
+      href="/vendor/fonts/open-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/vendor/mapvx/styles.css" />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <!-- data-view: starting → sign-in | notice | map. app.css shows each view's parts only. -->
+  <body data-view="starting">
+    <svg width="0" height="0" class="sprite" aria-hidden="true">
+      <!-- MapVX design system v2: the MapVX mark and the icons the viewer uses. -->
+      <symbol id="mapvx-mark" viewBox="0 0 43.069 55.006">
+        <path
+          transform="translate(10.948 0.003)"
+          d="M 10.95 22.604 C 16.997 22.604 21.899 17.544 21.899 11.302 C 21.899 5.06 16.997 0 10.95 0 C 4.902 0 0 5.06 0 11.302 C 0 17.544 4.902 22.604 10.95 22.604 Z"
+          fill="currentColor"
+        />
+        <path
+          transform="translate(0 22.607)"
+          d="M 0 30.446 L 0 1.208 C 0 0.072 1.407 -0.436 2.098 0.453 L 20.05 23.202 C 20.812 24.171 22.257 24.171 23.026 23.202 L 40.97 0.477 C 41.67 -0.412 43.069 0.104 43.069 1.24 L 42.952 30.453 C 42.952 31.526 42.089 32.399 41.04 32.399 L 1.912 32.399 C 0.855 32.399 0 31.518 0 30.446 Z"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 16 16">
+        <path
+          d="M 13 6.5 C 13 7.934 12.534 9.259 11.75 10.334 L 15.706 14.294 C 16.097 14.684 16.097 15.319 15.706 15.709 C 15.316 16.1 14.681 16.1 14.291 15.709 L 10.334 11.75 C 9.259 12.538 7.934 13 6.5 13 C 2.909 13 0 10.091 0 6.5 C 0 2.909 2.909 0 6.5 0 C 10.091 0 13 2.909 13 6.5 Z M 6.5 11 C 8.985 11 11 8.985 11 6.5 C 11 4.015 8.985 2 6.5 2 C 4.015 2 2 4.015 2 6.5 C 2 8.985 4.015 11 6.5 11 Z"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 14 14">
+        <path
+          d="M 12.296 0.293 C 12.687 -0.098 13.321 -0.098 13.712 0.293 C 14.102 0.684 14.102 1.318 13.712 1.709 L 8.418 6.999 L 13.709 12.293 C 14.099 12.684 14.099 13.318 13.709 13.709 C 13.318 14.099 12.684 14.099 12.293 13.709 L 7.002 8.415 L 1.709 13.705 C 1.318 14.096 0.684 14.096 0.293 13.705 C -0.098 13.315 -0.098 12.68 0.293 12.29 L 5.587 6.999 L 0.296 1.705 C -0.095 1.315 -0.095 0.684 0.296 0.293 C 0.687 -0.098 1.321 -0.098 1.712 0.293 L 7.002 5.584 L 12.296 0.293 Z"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="icon-chevron" viewBox="0 0 12 8">
+        <path
+          d="M1.5 1.75 6 6.25l4.5-4.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="icon-place" viewBox="0 0 32 32">
+        <path
+          d="M 0 16 C 0 7.163 7.163 0 16 0 C 24.837 0 32 7.163 32 16 C 32 24.837 24.837 32 16 32 C 7.163 32 0 24.837 0 16 Z M 16 6.5 C 15.619 6.5 15.269 6.719 15.106 7.056 L 12.844 11.644 L 7.781 12.381 C 7.406 12.438 7.094 12.7 6.975 13.063 C 6.856 13.425 6.956 13.825 7.225 14.087 L 10.887 17.663 L 10.025 22.706 C 9.962 23.081 10.113 23.462 10.425 23.681 C 10.738 23.9 11.144 23.938 11.475 23.756 L 16 21.381 L 20.531 23.763 C 20.869 23.938 21.275 23.913 21.587 23.688 C 21.9 23.462 22.05 23.087 21.987 22.712 L 21.125 17.669 L 24.788 14.094 C 25.063 13.825 25.156 13.431 25.038 13.069 C 24.919 12.706 24.606 12.444 24.231 12.387 L 19.163 11.65 L 16.9 7.063 C 16.731 6.719 16.381 6.506 16.006 6.506 Z"
+          fill="currentColor"
+        />
+      </symbol>
+    </svg>
+
+    <header class="bar">
+      <span class="logo" role="img" aria-label="MapVX">
+        <svg class="logo-mark" aria-hidden="true"><use href="#mapvx-mark" /></svg>
+        <span class="logo-word" aria-hidden="true">MapVX</span>
+      </span>
+      <label class="field map-only">
+        <span class="field-label">Map</span>
+        <select id="map-select" disabled></select>
+      </label>
+      <label class="field map-only">
+        <span class="field-label">Floor</span>
+        <select id="floor-select" disabled></select>
+      </label>
+      <div id="account" class="account" hidden></div>
+    </header>
+
+    <div id="alert" class="alert map-only" role="alert" hidden>
+      <span id="alert-text" class="alert-text"></span>
+      <button
+        id="alert-close"
+        class="alert-close"
+        type="button"
+        aria-label="Dismiss"
+        title="Dismiss"
+      >
+        <svg aria-hidden="true"><use href="#icon-close" /></svg>
+      </button>
+    </div>
+
+    <main>
+      <div class="stage">
+        <div id="map" class="map"></div>
+        <div id="status-pill" class="status" hidden>
+          <span id="status" class="status-text" role="status" aria-live="polite"></span>
+          <button
+            id="status-clear"
+            class="status-clear"
+            type="button"
+            hidden
+            aria-label="Clear the map"
+            title="Clear the map"
+          >
+            <svg aria-hidden="true"><use href="#icon-close" /></svg>
+          </button>
+        </div>
+        <aside id="places" class="places" aria-label="Places" hidden>
+          <div class="places-head">
+            <div class="places-search-row">
+              <label class="search">
+                <svg class="search-icon" aria-hidden="true"><use href="#icon-search" /></svg>
+                <input
+                  id="place-search"
+                  class="search-input"
+                  type="search"
+                  placeholder="Search places"
+                  aria-label="Search places"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </label>
+              <button
+                id="places-toggle"
+                class="icon-button places-toggle"
+                type="button"
+                aria-controls="places-body"
+                aria-expanded="true"
+                aria-label="Hide the list of places"
+                title="Hide the list of places"
+              >
+                <svg aria-hidden="true"><use href="#icon-chevron" /></svg>
+              </button>
+            </div>
+          </div>
+          <div id="places-body" class="places-body">
+            <p id="place-count" class="count"></p>
+            <ul id="place-list" class="place-list"></ul>
+          </div>
+        </aside>
+      </div>
+      <section id="notice" class="notice" hidden>
+        <svg class="notice-mark" aria-hidden="true"><use href="#mapvx-mark" /></svg>
+        <!-- Replaced by the notice shown; never empty for a screen reader. -->
+        <h1 id="notice-title">MapVX viewer</h1>
+        <p id="notice-text"></p>
+      </section>
+    </main>
+
+    <section id="starting" class="starting" aria-label="Starting the MapVX viewer">
+      <svg class="starting-mark" aria-hidden="true"><use href="#mapvx-mark" /></svg>
+    </section>
+
+    <section id="sign-in" class="sign-in" aria-labelledby="sign-in-title" hidden>
+      <div class="sign-in-card">
+        <span class="logo logo-large" role="img" aria-label="MapVX">
+          <svg class="logo-mark" aria-hidden="true"><use href="#mapvx-mark" /></svg>
+          <span class="logo-word" aria-hidden="true">MapVX</span>
+        </span>
+        <div class="sign-in-intro">
+          <h1 id="sign-in-title">Sign in to MapVX</h1>
+          <p class="sign-in-hint">Use your MapVX portal account to see your clients' maps.</p>
+        </div>
+        <button id="sign-in-google" class="button button-outline" type="button">
+          Continue with Google
+        </button>
+        <p class="sign-in-or"><span>or</span></p>
+        <form id="sign-in-form" class="sign-in-form">
+          <label class="sign-in-field">
+            <span>Email</span>
+            <input
+              id="sign-in-email"
+              type="email"
+              autocomplete="username"
+              spellcheck="false"
+              required
+            />
+          </label>
+          <label class="sign-in-field">
+            <span>Password</span>
+            <input id="sign-in-password" type="password" autocomplete="current-password" required />
+          </label>
+          <button class="button button-primary" type="submit">Sign in</button>
+        </form>
+        <p id="sign-in-error" class="sign-in-error" role="alert" hidden></p>
+        <p id="sign-in-environment" class="sign-in-environment" hidden></p>
+      </div>
+    </section>
+
+    <script src="/vendor/mapvx/index.js"></script>
+    <script src="/vendor/firebase/auth.js"></script>
+    <script src="/auth.js"></script>
+    <script src="/vendor/layout-geometry.js"></script>
+    <script src="/vendor/inline-geometry.js"></script>
+    <script src="/layout.js"></script>
+    <script src="/appearance.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

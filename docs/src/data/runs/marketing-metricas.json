@@ -1,0 +1,454 @@
+{
+  "id": "marketing-metricas",
+  "tool": "viewer_metrics",
+  "prompt": "¿Cómo le fue al mapa este trimestre? Muéstramelo en gráficos",
+  "arguments": {},
+  "isError": false,
+  "text": "{\"report\":\"overview\",\"client\":\"Mapa de ejemplo\",\"from\":\"2026-09-01\",\"to\":\"2026-11-30\",\"parts\":{\"kpis\":{\"range\":{\"from\":\"2026-09-01\",\"to\":\"2026-11-30\"},\"dataUntil\":\"2026-11-30\",\"totals\":{\"sessions\":6377,\"interactions\":17409,\"routes\":1018,\"users\":1712,\"newUsers\":866},\"byOrigin\":[{\"origin\":\"QR\",\"sessions\":719,\"interactions\":2067,\"routes\":53,\"users\":375,\"newUsers\":187,\"activeDays\":71},{\"origin\":\"Web\",\"sessions\":1902,\"interactions\":9132,\"routes\":293,\"users\":1069,\"newUsers\":558,\"activeDays\":91},{\"origin\":\"Totem\",\"sessions\":3285,\"interactions\":4599,\"routes\":600,\"users\":null,\"newUsers\":null,\"activeDays\":91},{\"origin\":\"SDK web\",\"sessions\":471,\"interactions\":1611,\"routes\":72,\"users\":268,\"newUsers\":121,\"activeDays\":91},{\"origin\":\"Lazarillo\",\"sessions\":0,\"interactions\":0,\"routes\":0,\"users\":0,\"newUsers\":0,\"activeDays\":0},{\"origin\":\"Lazarillo app\",\"sessions\":0,\"interactions\":0,\"routes\":0,\"users\":0,\"newUsers\":0,\"activeDays\":0}],\"availableOrigins\":[\"QR\",\"Web\",\"Totem\",\"SDK web\"],\"previous\":{\"range\":{\"from\":\"2026-06-02\",\"to\":\"2026-08-31\"},\"dataUntil\":\"2026-08-31\",\"totals\":{\"sessions\":4937,\"interactions\":12910,\"routes\":947,\"users\":1488,\"newUsers\":852},\"byOrigin\":[{\"origin\":\"QR\",\"sessions\":668,\"interactions\":2170,\"routes\":52,\"users\":431,\"newUsers\":245,\"activeDays\":71},{\"origin\":\"Web\",\"sessions\":1350,\"interactions\":6071,\"routes\":213,\"users\":927,\"newUsers\":517,\"activeDays\":91},{\"origin\":\"Totem\",\"sessions\":2693,\"interactions\":3764,\"routes\":641,\"users\":null,\"newUsers\":null,\"activeDays\":91},{\"origin\":\"SDK web\",\"sessions\":226,\"interactions\":905,\"routes\":41,\"users\":130,\"newUsers\":90,\"activeDays\":91},{\"origin\":\"Lazarillo\",\"sessions\":0,\"interactions\":0,\"routes\":0,\"users\":0,\"newUsers\":0,\"activeDays\":0},{\"origin\":\"Lazarillo app\",\"sessions\":0,\"interactions\":0,\"routes\":0,\"users\":0,\"newUsers\":0,\"activeDays\":0}]},\"deltas\":{\"sessions\":0.29167510633988253,\"interactions\":0.3484895429899303,\"routes\":0.07497360084477296,\"users\":0.15053763440860216,\"newUsers\":0.01643192488262911}},\"timeseries\":{\"range\":{\"from\":\"2026-09-01\",\"to\":\"2026-11-30\"},\"series\":[{\"origin\":\"QR\",\"points\":[{\"day\":\"2026-09-01\",\"sessions\":8},{\"day\":\"2026-09-02\",\"sessions\":10},{\"day\":\"2026-09-03\",\"sessions\":8},{\"day\":\"2026-09-04\",\"sessions\":8},{\"day\":\"2026-09-05\",\"sessions\":3},{\"day\":\"2026-09-06\",\"sessions\":4},{\"day\":\"2026-09-07\",\"sessions\":11},{\"day\":\"2026-09-08\",\"sessions\":9},{\"day\":\"2026-09-09\",\"sessions\":11},{\"day\":\"2026-09-10\",\"sessions\":9}]},{\"origin\":\"Web\",\"points\":[{\"day\":\"2026-09-01\",\"sessions\":18},{\"day\":\"2026-09-02\",\"sessions\":26},{\"day\":\"2026-09-03\",\"sessions\":12},{\"day\":\"2026-09-04\",\"sessions\":20},{\"day\":\"2026-09-05\",\"sessions\":15},{\"day\":\"2026-09-06\",\"sessions\":8},{\"day\":\"2026-09-07\",\"sessions\":30},{\"day\":\"2026-09-08\",\"sessions\":25},{\"day\":\"2026-09-09\",\"sessions\":21},{\"day\":\"2026-09-10\",\"sessions\":23}]},{\"origin\":\"Totem\",\"points\":[{\"day\":\"2026-09-01\",\"sessions\":37},{\"day\":\"2026-09-02\",\"sessions\":52},{\"day\":\"2026-09-03\",\"sessions\":47},{\"day\":\"2026-09-04\",\"sessions\":35},{\"day\":\"2026-09-05\",\"sessions\":35},{\"day\":\"2026-09-06\",\"sessions\":14},{\"day\":\"2026-09-07\",\"sessions\":46},{\"day\":\"2026-09-08\",\"sessions\":35},{\"day\":\"2026-09-09\",\"sessions\":39},{\"day\":\"2026-09-10\",\"sessions\":44}]},{\"origin\":\"SDK web\",\"points\":[{\"day\":\"2026-09-01\",\"sessions\":5},{\"day\":\"2026-09-02\",\"sessions\":7},{\"day\":\"2026-09-03\",\"sessions\":5},{\"day\":\"2026-09-04\",\"sessions\":4},{\"day\":\"2026-09-05\",\"sessions\":2},{\"day\":\"2026-09-06\",\"sessions\":2},{\"day\":\"2026-09-07\",\"sessions\":5},{\"day\":\"2026-09-08\",\"sessions\":4},{\"day\":\"2026-09-09\",\"sessions\":6},{\"day\":\"2026-09-10\",\"sessions\":2}]},{\"origin\":\"Lazarillo\",\"points\":[{\"day\":\"2026-09-01\",\"sessions\":0},{\"day\":\"2026-09-02\",\"sessions\":0},{\"day\":\"2026-09-03\",\"sessions\":0},{\"day\":\"2026-09-04\",\"sessions\":0},{\"day\":\"2026-09-05\",\"sessions\":0},{\"day\":\"2026-09-06\",\"sessions\":0},{\"day\":\"2026-09-07\",\"sessions\":0},{\"day\":\"2026-09-08\",\"sessions\":0},{\"day\":\"2026-09-09\",\"sessions\":0},{\"day\":\"2026-09-10\",\"sessions\":0}]},{\"origin\":\"Lazarillo app\",\"points\":[{\"day\":\"2026-09-01\",\"sessions\":0},{\"day\":\"2026-09-02\",\"sessions\":0},{\"day\":\"2026-09-03\",\"sessions\":0},{\"day\":\"2026-09-04\",\"sessions\":0},{\"day\":\"2026-09-05\",\"sessions\":0},{\"day\":\"2026-09-06\",\"sessions\":0},{\"day\":\"2026-09-07\",\"sessions\":0},{\"day\":\"2026-09-08\",\"sessions\":0},{\"day\":\"2026-09-09\",\"sessions\":0},{\"day\":\"2026-09-10\",\"sessions\":0}]}]}},\"errors\":{}}",
+  "structuredContent": {
+    "report": "overview",
+    "client": "Mapa de ejemplo",
+    "from": "2026-09-01",
+    "to": "2026-11-30",
+    "parts": {
+      "kpis": {
+        "range": {
+          "from": "2026-09-01",
+          "to": "2026-11-30"
+        },
+        "dataUntil": "2026-11-30",
+        "totals": {
+          "sessions": 6377,
+          "interactions": 17409,
+          "routes": 1018,
+          "users": 1712,
+          "newUsers": 866
+        },
+        "byOrigin": [
+          {
+            "origin": "QR",
+            "sessions": 719,
+            "interactions": 2067,
+            "routes": 53,
+            "users": 375,
+            "newUsers": 187,
+            "activeDays": 71
+          },
+          {
+            "origin": "Web",
+            "sessions": 1902,
+            "interactions": 9132,
+            "routes": 293,
+            "users": 1069,
+            "newUsers": 558,
+            "activeDays": 91
+          },
+          {
+            "origin": "Totem",
+            "sessions": 3285,
+            "interactions": 4599,
+            "routes": 600,
+            "users": null,
+            "newUsers": null,
+            "activeDays": 91
+          },
+          {
+            "origin": "SDK web",
+            "sessions": 471,
+            "interactions": 1611,
+            "routes": 72,
+            "users": 268,
+            "newUsers": 121,
+            "activeDays": 91
+          },
+          {
+            "origin": "Lazarillo",
+            "sessions": 0,
+            "interactions": 0,
+            "routes": 0,
+            "users": 0,
+            "newUsers": 0,
+            "activeDays": 0
+          },
+          {
+            "origin": "Lazarillo app",
+            "sessions": 0,
+            "interactions": 0,
+            "routes": 0,
+            "users": 0,
+            "newUsers": 0,
+            "activeDays": 0
+          }
+        ],
+        "availableOrigins": [
+          "QR",
+          "Web",
+          "Totem",
+          "SDK web"
+        ],
+        "previous": {
+          "range": {
+            "from": "2026-06-02",
+            "to": "2026-08-31"
+          },
+          "dataUntil": "2026-08-31",
+          "totals": {
+            "sessions": 4937,
+            "interactions": 12910,
+            "routes": 947,
+            "users": 1488,
+            "newUsers": 852
+          },
+          "byOrigin": [
+            {
+              "origin": "QR",
+              "sessions": 668,
+              "interactions": 2170,
+              "routes": 52,
+              "users": 431,
+              "newUsers": 245,
+              "activeDays": 71
+            },
+            {
+              "origin": "Web",
+              "sessions": 1350,
+              "interactions": 6071,
+              "routes": 213,
+              "users": 927,
+              "newUsers": 517,
+              "activeDays": 91
+            },
+            {
+              "origin": "Totem",
+              "sessions": 2693,
+              "interactions": 3764,
+              "routes": 641,
+              "users": null,
+              "newUsers": null,
+              "activeDays": 91
+            },
+            {
+              "origin": "SDK web",
+              "sessions": 226,
+              "interactions": 905,
+              "routes": 41,
+              "users": 130,
+              "newUsers": 90,
+              "activeDays": 91
+            },
+            {
+              "origin": "Lazarillo",
+              "sessions": 0,
+              "interactions": 0,
+              "routes": 0,
+              "users": 0,
+              "newUsers": 0,
+              "activeDays": 0
+            },
+            {
+              "origin": "Lazarillo app",
+              "sessions": 0,
+              "interactions": 0,
+              "routes": 0,
+              "users": 0,
+              "newUsers": 0,
+              "activeDays": 0
+            }
+          ]
+        },
+        "deltas": {
+          "sessions": 0.29167510633988253,
+          "interactions": 0.3484895429899303,
+          "routes": 0.07497360084477296,
+          "users": 0.15053763440860216,
+          "newUsers": 0.01643192488262911
+        }
+      },
+      "timeseries": {
+        "range": {
+          "from": "2026-09-01",
+          "to": "2026-11-30"
+        },
+        "series": [
+          {
+            "origin": "QR",
+            "points": [
+              {
+                "day": "2026-09-01",
+                "sessions": 8
+              },
+              {
+                "day": "2026-09-02",
+                "sessions": 10
+              },
+              {
+                "day": "2026-09-03",
+                "sessions": 8
+              },
+              {
+                "day": "2026-09-04",
+                "sessions": 8
+              },
+              {
+                "day": "2026-09-05",
+                "sessions": 3
+              },
+              {
+                "day": "2026-09-06",
+                "sessions": 4
+              },
+              {
+                "day": "2026-09-07",
+                "sessions": 11
+              },
+              {
+                "day": "2026-09-08",
+                "sessions": 9
+              },
+              {
+                "day": "2026-09-09",
+                "sessions": 11
+              },
+              {
+                "day": "2026-09-10",
+                "sessions": 9
+              }
+            ]
+          },
+          {
+            "origin": "Web",
+            "points": [
+              {
+                "day": "2026-09-01",
+                "sessions": 18
+              },
+              {
+                "day": "2026-09-02",
+                "sessions": 26
+              },
+              {
+                "day": "2026-09-03",
+                "sessions": 12
+              },
+              {
+                "day": "2026-09-04",
+                "sessions": 20
+              },
+              {
+                "day": "2026-09-05",
+                "sessions": 15
+              },
+              {
+                "day": "2026-09-06",
+                "sessions": 8
+              },
+              {
+                "day": "2026-09-07",
+                "sessions": 30
+              },
+              {
+                "day": "2026-09-08",
+                "sessions": 25
+              },
+              {
+                "day": "2026-09-09",
+                "sessions": 21
+              },
+              {
+                "day": "2026-09-10",
+                "sessions": 23
+              }
+            ]
+          },
+          {
+            "origin": "Totem",
+            "points": [
+              {
+                "day": "2026-09-01",
+                "sessions": 37
+              },
+              {
+                "day": "2026-09-02",
+                "sessions": 52
+              },
+              {
+                "day": "2026-09-03",
+                "sessions": 47
+              },
+              {
+                "day": "2026-09-04",
+                "sessions": 35
+              },
+              {
+                "day": "2026-09-05",
+                "sessions": 35
+              },
+              {
+                "day": "2026-09-06",
+                "sessions": 14
+              },
+              {
+                "day": "2026-09-07",
+                "sessions": 46
+              },
+              {
+                "day": "2026-09-08",
+                "sessions": 35
+              },
+              {
+                "day": "2026-09-09",
+                "sessions": 39
+              },
+              {
+                "day": "2026-09-10",
+                "sessions": 44
+              }
+            ]
+          },
+          {
+            "origin": "SDK web",
+            "points": [
+              {
+                "day": "2026-09-01",
+                "sessions": 5
+              },
+              {
+                "day": "2026-09-02",
+                "sessions": 7
+              },
+              {
+                "day": "2026-09-03",
+                "sessions": 5
+              },
+              {
+                "day": "2026-09-04",
+                "sessions": 4
+              },
+              {
+                "day": "2026-09-05",
+                "sessions": 2
+              },
+              {
+                "day": "2026-09-06",
+                "sessions": 2
+              },
+              {
+                "day": "2026-09-07",
+                "sessions": 5
+              },
+              {
+                "day": "2026-09-08",
+                "sessions": 4
+              },
+              {
+                "day": "2026-09-09",
+                "sessions": 6
+              },
+              {
+                "day": "2026-09-10",
+                "sessions": 2
+              }
+            ]
+          },
+          {
+            "origin": "Lazarillo",
+            "points": [
+              {
+                "day": "2026-09-01",
+                "sessions": 0
+              },
+              {
+                "day": "2026-09-02",
+                "sessions": 0
+              },
+              {
+                "day": "2026-09-03",
+                "sessions": 0
+              },
+              {
+                "day": "2026-09-04",
+                "sessions": 0
+              },
+              {
+                "day": "2026-09-05",
+                "sessions": 0
+              },
+              {
+                "day": "2026-09-06",
+                "sessions": 0
+              },
+              {
+                "day": "2026-09-07",
+                "sessions": 0
+              },
+              {
+                "day": "2026-09-08",
+                "sessions": 0
+              },
+              {
+                "day": "2026-09-09",
+                "sessions": 0
+              },
+              {
+                "day": "2026-09-10",
+                "sessions": 0
+              }
+            ]
+          },
+          {
+            "origin": "Lazarillo app",
+            "points": [
+              {
+                "day": "2026-09-01",
+                "sessions": 0
+              },
+              {
+                "day": "2026-09-02",
+                "sessions": 0
+              },
+              {
+                "day": "2026-09-03",
+                "sessions": 0
+              },
+              {
+                "day": "2026-09-04",
+                "sessions": 0
+              },
+              {
+                "day": "2026-09-05",
+                "sessions": 0
+              },
+              {
+                "day": "2026-09-06",
+                "sessions": 0
+              },
+              {
+                "day": "2026-09-07",
+                "sessions": 0
+              },
+              {
+                "day": "2026-09-08",
+                "sessions": 0
+              },
+              {
+                "day": "2026-09-09",
+                "sessions": 0
+              },
+              {
+                "day": "2026-09-10",
+                "sessions": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "errors": {}
+  },
+  "images": 0,
+  "widget": true,
+  "calledAt": "2026-12-04T18:54:17.459Z",
+  "ms": 0,
+  "example": true,
+  "excerpt": true
+}

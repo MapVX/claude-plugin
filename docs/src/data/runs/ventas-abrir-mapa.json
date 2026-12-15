@@ -1,0 +1,33 @@
+{
+  "id": "ventas-abrir-mapa",
+  "tool": "viewer_show_map",
+  "prompt": "Muéstrame el mapa de ETM Day",
+  "arguments": {
+    "map": "-O8b2HffXkbfjbZEObLh"
+  },
+  "isError": false,
+  "text": "{\"map\":{\"id\":\"-O8b2HffXkbfjbZEObLh\",\"title\":\"ETM Day!\"},\"floor\":{\"key\":\"-O8b2uTKLMfFD4JNgzMN\",\"name\":\"Nivel General\"},\"floors\":[{\"key\":\"-O8b2uTKLMfFD4JNgzMN\",\"name\":\"Nivel General\"}],\"selected\":null,\"places\":1010,\"markers\":0}",
+  "structuredContent": {
+    "map": {
+      "id": "-O8b2HffXkbfjbZEObLh",
+      "title": "ETM Day!"
+    },
+    "floor": {
+      "key": "-O8b2uTKLMfFD4JNgzMN",
+      "name": "Nivel General"
+    },
+    "floors": [
+      {
+        "key": "-O8b2uTKLMfFD4JNgzMN",
+        "name": "Nivel General"
+      }
+    ],
+    "selected": null,
+    "places": 1010,
+    "markers": 0
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-04T18:31:03.111Z",
+  "ms": 14
+}

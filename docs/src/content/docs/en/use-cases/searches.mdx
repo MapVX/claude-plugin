@@ -1,0 +1,71 @@
+---
+title: Find out what your users search for
+description: "The most searched terms on your map, the searches with no result and how many end in a route, so you can decide what content is missing."
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+import Shot from "../../../../components/Shot.astro"
+import searches from "../../../../assets/capturas/widget-busquedas.jpg"
+
+What people type in the search box of the kiosk, the web or the QR tells you why they came. Searches
+with no result tell you something even more useful: what your map is missing, or what words people
+use for something your map names differently. Ask Claude and it brings you both lists, along with
+how many searches ended in an opened place or a route.
+
+<Aside type="note" title="Sample data">
+  This page uses **made-up data** for a “Mapa de ejemplo”, shaped like a real answer.
+</Aside>
+
+<Chat>
+  <User>What do visitors search for on the map? And what do they search for without finding it?</User>
+  <Action run="uso-busquedas" />
+  <Claude>
+    Between September and November there were 2314 searches. The most searched: **restrooms** (412),
+    **parking** (288) and **food court** (241). In 1622 of them the person opened a place, and 611
+    ended in a route.
+
+    With no result: **cinema** (38), **gym** (21), **post office** (14) and **laundry** (9). If any
+    of them exists in the venue, it's worth adding it to the map or adding that word to a place's
+    keywords.
+  </Claude>
+</Chat>
+
+<Shot src={searches} alt="The searches report with sample data: indicators for searches, opened places and no result, and two tables with bars: the most frequent searches and the searches with no result" caption="The searches report in the desktop app (sample data)." />
+
+## How to read it
+
+The report has three parts. The **most frequent searches** show what people come looking for, and
+those places should be easy to find in the kiosk directory. The **searches with no result** are
+words the map doesn't recognize. And the **funnel** (searches, opened places, routes) tells you how
+many searches ended up being useful: if many open a place but few ask for the route, maybe the
+listing already answers the question, or maybe the route is hard to find.
+
+## From a search with no result to a better map
+
+<Steps>
+
+1. **Check whether it exists.** A search with no result can be something the venue doesn't have, or
+   something it has under another name (“post office” when the place is called “Chilexpress”). Ask
+   Claude: “is there anything like a post office on the map?”.
+
+2. **Add the word.** If it exists, ask Claude to add that word to the place's keywords. With the
+   [connector](/en/get-started/connector/) authorized, it prepares it as a draft.
+
+3. **Publish.** Ask to publish it: a person approves the proposal in the portal, and from then on the
+   search finds the place.
+
+</Steps>
+
+To see a term on the map, ask “show me where the restrooms are”: Claude highlights them in the
+viewer, as in [finding places](/en/use-cases/find-places/).
+
+## Next
+
+<CardGrid>
+  <LinkCard title="Check which paths they take" description="Which routes they ask for after searching." href="/en/use-cases/routes-taken/" />
+  <LinkCard title="Get the usage data" description="Sessions, routes and users by product." href="/en/use-cases/usage-data/" />
+</CardGrid>

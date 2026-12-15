@@ -1,0 +1,73 @@
+---
+title: Authorize the connector
+description: The plugin includes the MapVX MCP connector, which reads drafts and writes changes as drafts. You authorize it once in /mcp, with your portal account.
+---
+
+import { Aside, Card, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
+
+The plugin includes two pieces that work together. The **viewer** runs on your machine, reads what is published and
+shows it to you. The **MapVX connector** runs in MapVX: it also reads what is not published yet and
+saves the changes you ask for as drafts. The viewer works as soon as you sign in to it; the
+connector, on the other hand, is authorized once in `/mcp`.
+
+<CardGrid>
+  <Card title="Viewer" icon="laptop">
+    Runs on your machine, with your portal session. It opens maps, searches for places, draws routes and shows
+    the editor's draft. It only reads: it changes nothing in MapVX.
+  </Card>
+  <Card title="Connector" icon="pencil">
+    Runs at `https://api-portal.mapvx.app/mcp`. It reads the content, drafts included, and
+    writes drafts: places, mapped floors, campaigns, personalization. It always talks to
+    **production**.
+  </Card>
+</CardGrid>
+
+Every change goes through the connector: creating or editing a place, saving a mapped floor, building a
+campaign or saving a kiosk's personalization. That is why, the first time you ask Claude
+for something that writes, it will ask you to authorize it.
+
+## Authorize it
+
+<Steps>
+
+1. In a Claude Code session, type `/mcp`.
+
+2. Choose the plugin's server. It appears in the list as `plugin:mapvx:connector`, with a mark
+   that shows it comes from a plugin.
+
+3. Choose to sign in. A MapVX page opens in your browser: sign in with your portal account
+   and accept.
+
+4. Go back to Claude Code. The connector's capabilities are now available in the session.
+
+</Steps>
+
+Until you authorize it, Claude cannot save anything. It will tell you so, instead of looking for another
+way. If you update the plugin, check `/mcp` again: sometimes you have to authorize it again.
+
+<Aside type="note" title="Your access, nothing more">
+  The connector acts with the access of whoever authorized it. What your account cannot do in the
+  portal, the connector cannot do either. A 403 is an answer, not something to get around.
+</Aside>
+
+## Drafts and proposals
+
+A change goes through two stages. First, the connector **writes it as a draft**: it is saved
+in MapVX, people who edit that client in the portal see it, but visitors, kiosks and
+apps do not. Then, if you ask to publish it, Claude creates a **proposal**: a request that a
+person with access to the client reviews and approves in the portal. The change reaches visitors only
+when it is approved.
+
+Claude gives you the portal link for each draft and each proposal, and tells you that the proposal
+is waiting for approval. The same goes for deleting a place, activating a campaign or changing a
+configuration: Claude asks for it and a person decides.
+
+<Aside type="caution" title="Large changes">
+  Before touching many places at once, Claude tells you what will change and waits for your yes. If something does not
+  look right, fix it in the conversation before you answer.
+</Aside>
+
+## Learn more
+
+<LinkCard title="MapVX MCP connector documentation" description="All its tools, permissions and examples, on its own site." href="https://docs.mapvx.app/mcp/" />
+<LinkCard title="Security and usage rules" description="How the plugin treats your account, secrets and each client's data." href="/en/guides/security/" />

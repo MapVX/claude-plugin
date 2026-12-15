@@ -1,0 +1,77 @@
+---
+title: Obtén los datos de uso de tus productos
+description: "Sesiones, interacciones, rutas y usuarios de tus kioscos, tu web, tu QR y tu SDK, con un gráfico por día, preguntando en el chat."
+---
+
+import { Aside, CardGrid, LinkCard, Tabs, TabItem } from "@astrojs/starlight/components"
+import Chat from "../../../components/chat/Chat.astro"
+import User from "../../../components/chat/User.astro"
+import Claude from "../../../components/chat/Claude.astro"
+import Action from "../../../components/chat/Action.astro"
+import Shot from "../../../components/Shot.astro"
+import metrics from "../../../assets/capturas/widget-metricas.jpg"
+
+¿Cuánto se usa tu mapa, y desde dónde? Pregúntalo en la conversación, como se lo preguntarías a
+una persona de tu equipo. Claude lee la analítica de MapVX para el periodo que pides, compara con el
+periodo anterior y te responde con los números que importan. En la app de escritorio, la respuesta
+se dibuja en el chat como un panel: indicadores, un gráfico por día y una tabla por producto, listo
+para copiar a un informe o mostrar en una reunión.
+
+<Aside type="note" title="Datos de ejemplo">
+  Las métricas de un cliente son suyas, así que esta página usa **datos inventados** para un «Mapa
+  de ejemplo». Tienen la misma forma que una respuesta real, y el panel es el mismo que dibuja la
+  app de escritorio.
+</Aside>
+
+<Chat>
+  <User>¿Cómo le fue al mapa este trimestre? Muéstramelo en gráficos</User>
+  <Action run="marketing-metricas" />
+  <Claude>
+    Del 1 de septiembre al 30 de noviembre, el mapa tuvo 6377 sesiones (+29,2 % frente a los tres
+    meses anteriores), 17&nbsp;409 interacciones y 1018 rutas. Los kioscos concentran la mitad de
+    las sesiones (3285), seguidos de la web (1902), el QR (719) y el SDK web (471). El pico del 14
+    al 16 de octubre coincide con el evento. Te dejo el resumen con el gráfico por día.
+  </Claude>
+</Chat>
+
+<Shot src={metrics} alt="Un resumen de uso con datos de ejemplo: indicadores de sesiones, interacciones, rutas y usuarios, un gráfico de sesiones por día con un pico a mediados de octubre y una tabla por origen" caption="El resumen de uso, como lo dibuja la app de escritorio (datos de ejemplo)." />
+
+## Cómo leer el resumen
+
+Una **sesión** es una visita al mapa en un producto: alguien que usa un kiosco, abre la web o
+escanea el QR. Las **interacciones** son lo que hace en esa visita (buscar, abrir un lugar, cambiar
+de piso), y las **rutas**, las indicaciones que pidió. Cada porcentaje compara con el periodo
+anterior del mismo largo: un trimestre contra el trimestre anterior, un mes contra el mes anterior.
+Los kioscos no cuentan usuarios, porque los comparte mucha gente, así que en la tabla aparecen con
+«—». La analítica se actualiza una vez al día, y los días se cuentan en la hora de Chile: lo de hoy
+aparece mañana.
+
+## Preguntas que funcionan
+
+<Tabs>
+  <TabItem label="Un periodo">
+    «¿Cuántas sesiones tuvieron los kioscos en noviembre?» o «¿cómo nos fue la semana del evento?».
+    Claude toma las fechas que dices; si no das ninguna, usa los últimos 30 días y te lo dice.
+  </TabItem>
+  <TabItem label="Comparar">
+    «Compara la web y el QR desde que empezó el evento» o «¿subió el uso del kiosco después de
+    moverlo?». Claude te responde con los dos números y la diferencia.
+  </TabItem>
+  <TabItem label="Encontrar el pico">
+    «¿Qué día tuvo más uso el mapa este mes?». Claude lee las sesiones por día y te dice cuál fue.
+  </TabItem>
+</Tabs>
+
+## Quién puede verlo
+
+Las métricas las ve el staff de MapVX, para cualquier cliente, y las cuentas de un cliente que tenga
+la analítica activa, para su propio cliente. Si tu cliente no la tiene, la respuesta es un error en
+vez de números: pídela a tu contacto en MapVX. En la terminal, la respuesta llega como texto, sin el
+panel, y Claude la resume en una tabla.
+
+## Sigue con
+
+<CardGrid>
+  <LinkCard title="Descubre qué buscan tus usuarios" description="Lo más buscado y lo que no se encuentra." href="/use-cases/searches/" />
+  <LinkCard title="Revisa qué caminos recorren" description="Las rutas más pedidas, desde dónde y hacia dónde." href="/use-cases/routes-taken/" />
+</CardGrid>

@@ -1,0 +1,135 @@
+---
+title: Map a floor with AI
+description: "Draw the spaces, doors and routes of a floor from its floor plan, in the map editor's draft, with a preview and without saving until you say yes."
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+import Shot from "../../../../components/Shot.astro"
+import plan from "../../../../assets/capturas/mapeo-plano.jpg"
+import preview from "../../../../assets/capturas/mapeo-vista-previa.jpg"
+import chat from "../../../../assets/capturas/mapeo-chat.jpg"
+import saved from "../../../../assets/capturas/mapeo-guardado.jpg"
+
+Drawing a floor in the map editor, room by room, door by door, is the slowest part of publishing a
+map. With the plugin, Claude does it from the floor plan: it reads it, proposes the spaces, the
+doors and the route network, and shows them to you in orange on the map. You fix whatever is needed
+in the conversation. Only when you say yes does it save them to the portal editor's **draft**, where
+your team reviews them before publishing.
+
+<Aside type="note" title="Before you start">
+  You need the [connector](/en/get-started/connector/) authorized and the floor plan uploaded and
+  positioned in the portal editor: Claude needs the latitude and longitude of each corner, and it
+  takes them from the floor plan's position.
+</Aside>
+
+<Aside type="note" title="A made-up floor plan">
+  This example was made on an internal MapVX map, with a made-up floor plan that was loaded only in
+  the viewer for the screenshots. The draft was discarded at the end.
+</Aside>
+
+## 1. Open the draft and read the floor plan
+
+Claude opens the floor's draft in the viewer and reads the floor plan with a pixel grid, to place
+each corner. Before proposing anything, it tells you what it sees.
+
+<Chat>
+  <User>Map Piso 8 of the office from the floor plan</User>
+  <Action run="mapeo-borrador" />
+  <Action run="mapeo-plano" />
+  <Claude>
+    The draft for *Piso 8* is empty and its floor plan is positioned. On the floor plan I read eight
+    spaces and a hallway with the entrance at one end: Sala Andes, Sala Pacífico, Cocina, Baño,
+    Bodega, Recepción, Oficina abierta and Sala Atacama.
+  </Claude>
+</Chat>
+
+<Shot src={plan} alt="An office floor plan with a numbered red pixel grid: five rooms at the top, a hallway in the middle and three spaces at the bottom" caption="The floor plan as Claude sees it, with the pixel grid." />
+
+## 2. Review the preview
+
+Claude draws its proposal in orange and checks it with the same rules as the editor: it warns you
+if two spaces overlap or if a store's entrance is missing its place. It tells you how many elements
+of each type it would save, and on which floor. It doesn't save anything yet.
+
+<Chat>
+  <Action run="mapeo-vista-previa" />
+  <Action run="mapeo-chat" />
+  <Claude>
+    This is what I would save on *Piso 8*, with no errors or warnings: **9 spaces** (the eight rooms
+    and the hallway), **9 doors** (the entrance and one per room) and **8 route points with 16
+    arcs**, along the hallway and up to each door. The *Baño* space is linked to the **baño** place,
+    which already exists on the map, and its door points to that same place.
+
+    It's in orange in the viewer and in the chat. **I haven't saved anything yet.** Should I save it
+    to the draft?
+  </Claude>
+</Chat>
+
+<Shot src={preview} alt="The office floor plan over the map, with the proposed spaces, doors and routes in orange" caption="The preview in the viewer: in orange, what isn't saved yet." />
+
+<Shot src={chat} alt="The same preview in orange, inside the chat, with the text 26 previewed, not saved" caption="The same preview in the desktop app's chat." />
+
+This is the time to make corrections. Say it the way you would say it to a person: “Bodega goes all
+the way to the wall”, “add a door between Cocina and Oficina abierta”, “Baño is the women's
+restroom”. Claude redoes the preview and shows it to you again, as many times as needed.
+
+## 3. Save the draft
+
+With your yes, Claude saves the elements and then the route arcs, and draws the saved draft again.
+
+<Chat>
+  <User>Yes, save it</User>
+  <Action run="mapeo-guardar" />
+  <Action run="mapeo-guardado" />
+  <Claude>
+    Done: the 26 elements and the 16 arcs are in the draft for *Piso 8*. Anyone editing this map in
+    the portal can see them; visitors can't, until it is published.
+  </Claude>
+</Chat>
+
+<Shot src={saved} alt="The saved draft: spaces in blue, doors in gray and routes in green, over the floor plan" caption="The saved draft: spaces in blue, doors in gray and routes in green." />
+
+If someone changed the floor in the portal while you were talking, MapVX rejects the save: the
+draft carries the floor's revision. Claude reads the floor again and redoes the change on what is
+there now.
+
+## After: publish or undo
+
+<Steps>
+
+1. **Review it in the portal.** Open the map editor: the saved floor is in the draft, as if a person
+   had drawn it. Adjust there whatever you prefer to fix by hand.
+
+2. **Ask to publish it.** When it's ready, ask Claude. It creates a proposal that a person with
+   access to the client approves in the portal; only after that approval do visitors see it.
+
+3. **Or undo it.** If you're not happy with it, ask Claude to delete what it saved: it removes it
+   from the draft, also with your yes first.
+
+</Steps>
+
+<Aside type="caution" title="The draft is shared">
+  Everyone who edits that maps group sees the draft at the same time. Let your team know before
+  mapping a floor that someone else is working on. And since the connector writes to production,
+  mapping is done with the viewer on production.
+</Aside>
+
+## What it can draw
+
+Besides rooms and hallways, Claude can draw stores linked to their MapVX place (and create the place
+as a draft if the map doesn't have it), walls, stairs, escalators and elevators, doors and
+entrances, points of interest, and the route network the kiosks use to guide people. It also fills
+in names, categories, tags and keywords. A store is always linked to its place, and its entrance to
+the store's space: the [usage rules](/en/guides/security/) ask you not to save store entrances that
+aren't linked.
+
+## Next
+
+<CardGrid>
+  <LinkCard title="Audit the map" description="Find the places that still have no shape." href="/en/use-cases/audit-map/" />
+  <LinkCard title="How Claude maps" description="The layout-mapping skill, in the reference." href="/en/reference/skills/layout-mapping/" />
+</CardGrid>

@@ -1,0 +1,32 @@
+{
+  "id": "campanas-crear",
+  "tool": "campaign_create_draft",
+  "prompt": "Crea una campaña «Temporada de verano» para los kioscos, del 15 de diciembre al 31 de enero, con este video vertical: https://cdn.example.com/verano-vertical.mp4",
+  "arguments": {
+    "name": "Temporada de verano",
+    "startDate": "2026-12-15",
+    "endDate": "2027-01-31"
+  },
+  "isError": false,
+  "text": "{\"message\":\"Draft campaign Temporada de verano created. Draft campaigns only: no totem plays a draft, so nothing is published until a person links it to maps groups or totems and activates it in the MapVX portal (the link in the answer).\",\"link\":\"https://api-portal.mapvx.app/admin/channels/campaigns\",\"id\":\"6f1d2c3a-9b8e-4a7d-b2c1-0e5f4a3b2c1d\",\"data\":{\"id\":\"6f1d2c3a-9b8e-4a7d-b2c1-0e5f4a3b2c1d\",\"name\":\"Temporada de verano\",\"status\":\"draft\",\"startDate\":\"2026-12-15\",\"endDate\":\"2027-01-31\",\"startTime\":null,\"endTime\":null,\"schedules\":[]}}",
+  "structuredContent": {
+    "message": "Draft campaign Temporada de verano created. Draft campaigns only: no totem plays a draft, so nothing is published until a person links it to maps groups or totems and activates it in the MapVX portal (the link in the answer).",
+    "link": "https://api-portal.mapvx.app/admin/channels/campaigns",
+    "id": "6f1d2c3a-9b8e-4a7d-b2c1-0e5f4a3b2c1d",
+    "data": {
+      "id": "6f1d2c3a-9b8e-4a7d-b2c1-0e5f4a3b2c1d",
+      "name": "Temporada de verano",
+      "status": "draft",
+      "startDate": "2026-12-15",
+      "endDate": "2027-01-31",
+      "startTime": null,
+      "endTime": null,
+      "schedules": []
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-04T19:00:00.000Z",
+  "ms": 0,
+  "example": true
+}

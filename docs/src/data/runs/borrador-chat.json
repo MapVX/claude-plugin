@@ -1,0 +1,41 @@
+{
+  "id": "borrador-chat",
+  "tool": "viewer_inline_map",
+  "arguments": {},
+  "isError": false,
+  "text": "Inline map of oficina, Piso 8: 0 of 1 places drawn, with the layout draft of QA Prod 26-11 editado Second QA.",
+  "structuredContent": {
+    "map": {
+      "id": "-Oisf_2DGZmIr0SU4-Bs",
+      "title": "oficina"
+    },
+    "floor": {
+      "key": "-OisgaatJiZhbYZSMImi",
+      "name": "Piso 8"
+    },
+    "places": 1,
+    "shapedPlaces": 0,
+    "highlighted": 0,
+    "markers": 1,
+    "route": null,
+    "layout": {
+      "group": {
+        "id": "eb6f4642-75b3-4e0b-afec-36f842fd4cd0",
+        "name": "QA Prod 26-11 editado"
+      },
+      "floor": {
+        "floorId": "1c0aea97-ee9e-4916-ac03-c3e00a665ac9",
+        "name": "Second QA",
+        "revision": 9
+      },
+      "features": 16,
+      "previewed": 0,
+      "plan": true
+    },
+    "complete": true
+  },
+  "images": 0,
+  "widget": true,
+  "calledAt": "2026-12-13T19:51:07.207Z",
+  "ms": 10750
+}

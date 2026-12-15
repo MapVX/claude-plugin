@@ -1,0 +1,95 @@
+---
+title: Prepara el informe del trimestre para un cliente
+description: "El uso, las búsquedas y las rutas del trimestre en un solo informe, con hallazgos y recomendaciones, listo para enviar."
+---
+
+import { Aside, CardGrid, LinkCard, Tabs, TabItem } from "@astrojs/starlight/components"
+import Chat from "../../../components/chat/Chat.astro"
+import User from "../../../components/chat/User.astro"
+import Claude from "../../../components/chat/Claude.astro"
+import Action from "../../../components/chat/Action.astro"
+import Shot from "../../../components/Shot.astro"
+import metrics from "../../../assets/capturas/widget-metricas.jpg"
+import searches from "../../../assets/capturas/widget-busquedas.jpg"
+import routes from "../../../assets/capturas/widget-recorridos.jpg"
+
+Cada trimestre, alguien en customer success arma el informe para el cliente: cuánto se usó el mapa,
+qué se buscó, por dónde caminó la gente y qué conviene cambiar. Con el plugin lo pides en una
+conversación. Claude lee los tres informes de analítica de MapVX, los cruza y te entrega un texto
+con los números, los hallazgos y tres recomendaciones, que puedes pegar en un correo.
+
+<Aside type="note" title="Datos de ejemplo">
+  Las métricas de un cliente son suyas, así que este caso usa los **datos inventados** del «Mapa de
+  ejemplo», los mismos de los casos de [uso](/use-cases/usage-data/),
+  [búsquedas](/use-cases/searches/) y [recorridos](/use-cases/routes-taken/).
+</Aside>
+
+## 1. Claude lee los tres informes
+
+<Chat>
+  <User>Prepara el informe de septiembre a noviembre para el Mapa de ejemplo: uso, búsquedas y rutas, con hallazgos y tres recomendaciones</User>
+  <Action run="marketing-metricas" />
+  <Action run="uso-busquedas" />
+  <Action run="uso-recorridos" />
+</Chat>
+
+En la app de escritorio, cada informe se dibuja en el chat como un panel. Sirven para revisar los
+números antes de leer el texto.
+
+<Tabs>
+  <TabItem label="Uso">
+    <Shot src={metrics} alt="Indicadores de sesiones, interacciones, rutas y usuarios, con un gráfico por día y una tabla por origen" caption="El uso del trimestre (datos de ejemplo)." />
+  </TabItem>
+  <TabItem label="Búsquedas">
+    <Shot src={searches} alt="Las búsquedas más frecuentes, las búsquedas sin resultado y el embudo de búsqueda" caption="Lo que se buscó (datos de ejemplo)." />
+  </TabItem>
+  <TabItem label="Rutas">
+    <Shot src={routes} alt="Las rutas más pedidas por origen y destino, con el total de rutas accesibles" caption="Las rutas pedidas (datos de ejemplo)." />
+  </TabItem>
+</Tabs>
+
+## 2. El informe
+
+<Chat>
+  <Claude>
+    **Mapa de ejemplo · 1 de septiembre al 30 de noviembre de 2026**
+
+    **Uso.** El mapa tuvo 6377 sesiones, un 29 % más que el trimestre anterior, y 17&nbsp;409
+    interacciones (+35 %). Los kioscos siguen siendo el canal principal, con la mitad de las
+    sesiones (3285). La web creció un 41 % (1902 sesiones) y el SDK web se duplicó (de 226 a 471).
+    El QR casi no cambió: 719 sesiones, frente a 668.
+
+    **Búsquedas.** Se hicieron 2314 búsquedas. Lo más buscado fue «baños» (412),
+    «estacionamiento» (288) y «patio de comidas» (241). Una de cada cuatro búsquedas terminó en una
+    ruta (611). Hubo 82 búsquedas sin resultado; las más repetidas, «cine» (38) y «gimnasio» (21).
+
+    **Rutas.** Se pidieron 1018 rutas, de 164 m en promedio; 143 fueron accesibles (14 %). La más
+    pedida fue del Tótem Acceso Norte a los baños (96).
+
+    **Recomendaciones.**
+
+    1. Responder las búsquedas sin resultado: si el recinto no tiene cine ni gimnasio, agregar esas
+       palabras a un lugar que ayude (informaciones) o un aviso; si los tiene, revisar sus nombres.
+    2. Revisar la señalética de baños cerca del Acceso Norte: es la ruta más pedida desde ese tótem.
+    3. Dar a conocer el QR: es el único canal que no creció.
+  </Claude>
+</Chat>
+
+<Aside type="caution" title="Revisa antes de enviar">
+  Los números salen tal cual de la analítica de MapVX. Las recomendaciones son de Claude: léelas con
+  lo que sabes del cliente antes de mandarlas. La analítica se actualiza una vez al día, en hora de
+  Chile.
+</Aside>
+
+## Ajusta el informe
+
+Pide el formato que usa tu equipo: «más corto, para un correo», «en inglés», «con una tabla por
+canal», «compara con el mismo trimestre del año pasado». Claude vuelve a leer la analítica si
+cambian las fechas; si no, reescribe con los mismos datos.
+
+## Sigue con
+
+<CardGrid>
+  <LinkCard title="Obtén los datos de uso" description="Sesiones, rutas y usuarios por canal, con gráficos." href="/use-cases/usage-data/" />
+  <LinkCard title="Descubre qué buscan" description="Lo más buscado y lo que se busca sin encontrar." href="/use-cases/searches/" />
+</CardGrid>

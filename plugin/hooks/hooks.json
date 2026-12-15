@@ -1,0 +1,15 @@
+{
+  "description": "Loads the MapVX plugin's rules of use into every session where the plugin is enabled.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/rules/usage.md\""
+          }
+        ]
+      }
+    ]
+  }
+}

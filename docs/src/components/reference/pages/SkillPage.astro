@@ -1,0 +1,92 @@
+---
+// One skill: the site's summary, then the SKILL.md and its other files exactly as the plugin ships
+// them (read from plugin/skills at build time; in English, as Claude reads them).
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro"
+import { Aside, LinkCard } from "@astrojs/starlight/components"
+import { getCollection, render } from "astro:content"
+import { SKILLS } from "../../../data/catalog"
+import { reference, type Skill } from "../../../lib/reference"
+import { pathOf, type Lang } from "../../../lib/i18n"
+
+interface Props {
+  skill: Skill
+  lang: Lang
+}
+const { skill, lang } = Astro.props
+const en = lang === "en"
+const info = SKILLS[skill.name]
+const text = info && (en ? info.en : info)
+const entries = (await getCollection("pluginSkills")).filter((entry) =>
+  entry.id.startsWith(`skills/${skill.name}/`)
+)
+const main = entries.find((entry) => entry.id.endsWith("/skill"))
+const others = entries.filter((entry) => entry !== main)
+const { Content } = main ? await render(main) : { Content: undefined }
+const rendered = await Promise.all(
+  others.map(async (entry) => ({ id: entry.id, Content: (await render(entry)).Content }))
+)
+const quote = (example: string) => (en ? `“${example}”` : `«${example}»`)
+const heading = en ? { id: "what-claude-reads", text: "What Claude reads" } : { id: "lo-que-lee-claude", text: "Lo que lee Claude" }
+---
+
+<StarlightPage frontmatter={{ title: `mapvx:${skill.name}`, description: text?.summary ?? skill.description }}>
+  <p>{text?.summary}</p>
+  {
+    text?.examples && (
+      <p>
+        {en ? "Claude uses it on its own when you ask for things like:" : "Claude la usa sola cuando le pides cosas como:"}{" "}
+        {text.examples.map((example, index) => (
+          <>
+            {index > 0 && ", "}
+            {quote(example)}
+          </>
+        ))}
+        .
+      </p>
+    )
+  }
+  {
+    info?.useCase && (
+      <LinkCard title={en ? "See it in a use case" : "Verla en un caso real"} href={pathOf(lang, info.useCase)} />
+    )
+  }
+
+  <h2 id={heading.id}>{heading.text}</h2>
+  {
+    en ? (
+      <Aside>
+        This is the text of <code>plugin/skills/{skill.name}/SKILL.md</code> in version {reference.version}, as Claude
+        loads it. The description at the top is what Claude always sees; it reads the rest when it decides to use the
+        skill.
+      </Aside>
+    ) : (
+      <Aside>
+        Este es el texto de <code>plugin/skills/{skill.name}/SKILL.md</code> de la versión {reference.version}, en
+        inglés, tal como lo carga Claude. La descripción del encabezado es lo que Claude ve siempre; el resto lo lee
+        cuando decide usar la skill.
+      </Aside>
+    )
+  }
+  <blockquote>{skill.description}</blockquote>
+  <div class="skill-source">{Content && <Content />}</div>
+  {
+    rendered.map(({ id, Content: Other }) => (
+      <details id={`file-${id.split("/").pop()}`}>
+        <summary>
+          <code>{id.replace(/^skills\//, "")}.md</code>
+          {en ? ": a file the skill reads when it needs it" : ": un archivo que la skill lee cuando lo necesita"}
+        </summary>
+        <div class="skill-source">
+          <Other />
+        </div>
+      </details>
+    ))
+  }
+</StarlightPage>
+
+<style>
+  .skill-source {
+    border-left: 3px solid var(--sl-color-gray-5);
+    padding-left: 1rem;
+  }
+</style>

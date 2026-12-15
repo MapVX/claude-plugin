@@ -1,0 +1,108 @@
+---
+title: Resuelve un reclamo por una ruta con escalera
+description: "Un visitante reclama que la ruta accesible lo mandó por la escalera. Claude revisa la red de rutas del borrador, encuentra el ascensor sin conectar y propone el arreglo."
+---
+
+import { Aside, CardGrid, LinkCard, Steps, Tabs, TabItem } from "@astrojs/starlight/components"
+import Chat from "../../../components/chat/Chat.astro"
+import User from "../../../components/chat/User.astro"
+import Claude from "../../../components/chat/Claude.astro"
+import Action from "../../../components/chat/Action.astro"
+import Shot from "../../../components/Shot.astro"
+import before from "../../../assets/capturas/soporte-borrador.jpg"
+import after from "../../../assets/capturas/soporte-vista-previa.jpg"
+import second from "../../../assets/capturas/soporte-segundo-piso.jpg"
+
+Llega un reclamo a soporte: la ruta accesible llevó a una persona en silla de ruedas por la
+escalera. Una causa común está en el mapa, no en el motor de rutas: un ascensor o una rampa que no
+está conectado a la red de rutas. Claude abre el borrador del editor de mapas, lee la red de
+ese piso, encuentra el tramo que falta y te muestra el arreglo en naranja antes de guardarlo.
+
+<Aside type="note" title="Un reclamo preparado">
+  Este ejemplo se hizo en «QA Prod 26-11», un mapa de prueba de MapVX, con una red de rutas armada
+  para el caso: en el Lobby, el ascensor quedó sin su arco. Es el mismo error que aparece en los
+  mapas reales.
+</Aside>
+
+## 1. Claude busca el tramo que falta
+
+La red de rutas son puntos unidos por arcos. Una escalera o un ascensor es un punto que además une
+pisos. Si el ascensor no tiene ningún arco en un piso, ninguna ruta puede llegar a él, y la ruta
+accesible no tiene cómo subir sin escalones.
+
+<Chat>
+  <User>Un visitante en silla de ruedas reclamó que la ruta accesible desde el Lobby al segundo piso lo mandó por la escalera, en QA Prod 26-11. ¿Por qué?</User>
+  <Action run="soporte-borrador" />
+  <Action run="soporte-red" />
+  <Claude>
+    Encontré la causa en el borrador del **Lobby QA**. El ascensor **A1** une el Lobby con el
+    segundo piso, pero en el Lobby no tiene ningún arco: ninguna ruta puede llegar a él. La escalera
+    **E1** sí está conectada, por el punto G3. Por eso la única forma de subir desde el Lobby es la
+    escalera.
+
+    En el segundo piso el ascensor está bien conectado, al punto S2. Falta un solo arco, entre A1 y
+    G2 en el Lobby.
+  </Claude>
+</Chat>
+
+En el viewer, cada piso del borrador se dibuja con sus espacios: los locales en azul, el pasillo en
+gris, y el ascensor y la escalera en verde. La escalera lleva líneas moradas punteadas y los puntos
+morados son los accesos entre pisos.
+
+<Tabs>
+  <TabItem label="Lobby QA">
+    <Shot src={before} alt="El Lobby: un pasillo gris con los puntos verdes G1, G2 y G3 unidos por líneas punteadas. A la derecha, la escalera E1 está conectada a G3. A la izquierda, el ascensor A1 queda suelto, sin ninguna línea" caption="Lobby QA: el ascensor A1, a la izquierda, no tiene ningún arco. La escalera E1 sí." />
+  </TabItem>
+  <TabItem label="Second QA">
+    <Shot src={second} alt="El segundo piso: el mismo pasillo, con los locales Librería Páginas, Tienda Lana Sur, Heladería Polar y Barbería Norte. El ascensor A1 está unido al punto S2 y la escalera E1 al punto S3" caption="Second QA: el ascensor sí está conectado, al punto S2." />
+  </TabItem>
+</Tabs>
+
+## 2. Revisa el arreglo y guárdalo
+
+Claude dibuja en naranja el arco que falta, marcado como accesible. La vista previa no guarda nada.
+Con tu sí, lo guarda en el borrador del editor.
+
+<Chat>
+  <User>Muéstrame el arreglo</User>
+  <Action run="soporte-vista-previa" />
+  <Claude>
+    En naranja está el arco que propongo: de **A1** a **G2**, accesible y en los dos sentidos. Es el
+    único cambio, en el Lobby QA. **Todavía no guardé nada.** ¿Lo guardo en el borrador?
+  </Claude>
+  <User>Sí</User>
+  <Action run="soporte-guardar" />
+  <Claude>
+    Guardado en el borrador del Lobby QA. El ascensor ya está conectado a la red en los dos pisos.
+    Los visitantes verán la ruta nueva cuando se publique el mapa: ¿pido la publicación?
+  </Claude>
+</Chat>
+
+<Shot src={after} alt="El Lobby otra vez, con una línea naranja punteada que une el ascensor A1 con el punto G2" caption="La vista previa en Lobby QA: en naranja, el arco que todavía no se guarda." />
+
+## Cuándo llega el arreglo a los visitantes
+
+<Steps>
+
+1. El arco queda en el **borrador** del editor. Tu equipo lo ve en el portal; los visitantes, no.
+
+2. Publicar es una **propuesta**: Claude la crea solo si se lo pides, y una persona con el permiso
+   del editor la aprueba en el portal.
+
+3. Después de publicar, pide otra vez la ruta accesible entre los dos lugares para confirmar que ya
+   no pasa por la escalera.
+
+</Steps>
+
+<Aside type="tip" title="En un mapa publicado">
+  Empieza por pedir la [ruta accesible](/use-cases/accessible-routes/) entre los dos lugares del reclamo. Los pasos
+  de la respuesta dicen dónde se cambia de piso y cómo. Si dice «escalera», sigue con la red de ese
+  piso, como en este caso.
+</Aside>
+
+## Sigue con
+
+<CardGrid>
+  <LinkCard title="Muestra rutas accesibles" description="Distancia, tiempo y pasos, dibujados en el viewer." href="/use-cases/accessible-routes/" />
+  <LinkCard title="Mapea un piso con IA" description="Espacios, puertas y rutas desde el plano." href="/use-cases/map-a-floor/" />
+</CardGrid>

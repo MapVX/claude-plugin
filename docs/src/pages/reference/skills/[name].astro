@@ -1,0 +1,11 @@
+---
+import Page from "../../../components/reference/pages/SkillPage.astro"
+import { reference, type Skill } from "../../../lib/reference"
+
+export const getStaticPaths = () =>
+  reference.skills.map((skill) => ({ params: { name: skill.name }, props: { skill } }))
+
+const { skill } = Astro.props as { skill: Skill }
+---
+
+<Page skill={skill} lang="es" />

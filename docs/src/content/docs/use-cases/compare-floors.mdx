@@ -1,0 +1,55 @@
+---
+title: Compara los pisos de tu mapa
+description: "Qué tipo de locales tiene cada piso, en una tabla, para planificar dónde falta oferta."
+---
+
+import { Aside, CardGrid, LinkCard } from "@astrojs/starlight/components"
+import Chat from "../../../components/chat/Chat.astro"
+import User from "../../../components/chat/User.astro"
+import Claude from "../../../components/chat/Claude.astro"
+import Action from "../../../components/chat/Action.astro"
+
+Para planificar una temporada, un equipo comercial quiere saber qué ofrece cada piso: dónde están
+los servicios, dónde se come, qué piso tiene poca variedad. Claude lee los lugares del mapa con su
+piso y su categoría, y te responde con una tabla, sin llenar la conversación de listas.
+
+El ejemplo usa los diez locales inventados de «QA Prod 26-11», un mapa de prueba de MapVX con tres
+pisos. Todavía son borradores, así que Claude los lee con el conector.
+
+<Chat>
+  <User>¿Qué tipo de locales tiene cada piso de QA Prod 26-11? ¿Dónde falta comida?</User>
+  <Action run="comparar-lugares" />
+  <Claude>
+    **QA Prod 26-11** tiene 10 locales, todos borradores sin publicar:
+
+    | Piso | Locales | Categorías |
+    | --- | --- | --- |
+    | Lobby QA | 4 | Cafetería, Farmacia, Óptica, Puesto de periódicos |
+    | Second QA | 4 | Librería, Tienda de ropa, Heladería, Peluquería |
+    | Rooftop QA | 2 | Restaurantes, Cafeterías y Heladerías (los dos) |
+
+    Hay comida en los tres pisos, pero distinta: en el Lobby solo un café, en el segundo piso solo la
+    heladería, y los dos restaurantes están en el Rooftop. Los servicios (farmacia y óptica) están
+    todos en el Lobby.
+  </Claude>
+</Chat>
+
+<Aside type="tip" title="En un mapa publicado grande">
+  Con cientos de lugares, Claude le pasa la comparación al agente experto en mapas, que lee todos
+  los lugares publicados en su propio contexto y devuelve solo la tabla. Así la conversación no se
+  llena de datos. Ver el [agente](/reference/agent/).
+</Aside>
+
+## Otras preguntas que sirven
+
+Compara dos mapas del mismo cliente («¿qué categorías tiene el mall norte que no tiene el sur?»), o
+un piso antes y después de una temporada. Pide que destaque en el viewer los lugares de una
+categoría en un piso, para verlos sobre el mapa. Los conteos son del momento en que Claude lee el
+mapa: si alguien publica cambios, pide la comparación otra vez.
+
+## Sigue con
+
+<CardGrid>
+  <LinkCard title="Encuentra y muestra lugares" description="Destaca en el viewer los lugares de una categoría." href="/use-cases/find-places/" />
+  <LinkCard title="Audita tu mapa" description="Lugares sin forma, sin categoría o duplicados." href="/use-cases/audit-map/" />
+</CardGrid>

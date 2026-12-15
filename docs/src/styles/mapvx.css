@@ -1,0 +1,89 @@
+/*
+ * The MapVX design system's tokens on Starlight, as on docs.mapvx.app's home page (docs-home):
+ * the neutral ramp `--color-primary-*` is the brand's backbone, Nunito Sans the interface font,
+ * radii and spacing from the DS. The DS defines no dark theme: the dark one is docs-home's
+ * (black and white, the ramp inverted); the light one uses the ramp as the portal does. The DS's
+ * blue accent (`--color-secondary-*`) marks links and the current page in light mode only.
+ */
+@import "@fontsource-variable/nunito-sans/wght.css";
+
+:root {
+  --sl-font: "Nunito Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sl-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --mvx-radius-sm: 4px;
+  --mvx-radius-md: 8px;
+  --mvx-radius-lg: 12px;
+}
+
+/* Dark: docs-home's palette. */
+:root,
+::backdrop {
+  --sl-color-accent-low: #2d2d2d; /* primary-800 */
+  --sl-color-accent: #ffffff;
+  --sl-color-accent-high: #ffffff;
+  --sl-color-white: #ffffff; /* bw-50 */
+  --sl-color-gray-1: #ececec; /* primary-100 */
+  --sl-color-gray-2: #cbcbcb; /* primary-300 */
+  --sl-color-gray-3: #a5a5a5; /* primary-400 */
+  --sl-color-gray-4: #5d5d5d; /* primary-600 */
+  --sl-color-gray-5: #4b4b4b; /* primary-700 */
+  --sl-color-gray-6: #161616; /* docs-home's card */
+  --sl-color-black: #0c0c0c; /* primary-900, brand black */
+  --sl-color-text-accent: #ffffff;
+}
+
+/* Light: the portal's ramp, with the DS's blue for links. */
+:root[data-theme="light"],
+[data-theme="light"] ::backdrop {
+  --sl-color-accent-low: #e2f2ff; /* secondary-50 */
+  --sl-color-accent: #276ef1; /* secondary-700 */
+  --sl-color-accent-high: #2f38be; /* secondary-900 */
+  --sl-color-white: #0c0c0c;
+  --sl-color-gray-1: #2d2d2d; /* primary-800 */
+  --sl-color-gray-2: #4b4b4b; /* primary-700 */
+  --sl-color-gray-3: #5d5d5d; /* primary-600 */
+  --sl-color-gray-4: #848484; /* primary-500 */
+  --sl-color-gray-5: #cbcbcb; /* primary-300 */
+  --sl-color-gray-6: #ececec; /* primary-100 */
+  --sl-color-gray-7: #f6f6f6; /* between primary-100 and white */
+  --sl-color-black: #ffffff;
+  --sl-color-text-accent: #2b5bde; /* secondary-800, 5.5:1 on white */
+}
+
+.sl-markdown-content a:not(:where(.not-content *)) {
+  text-underline-offset: 3px;
+}
+.sl-markdown-content code:not(:where(.not-content *, pre *)) {
+  border-radius: var(--mvx-radius-sm);
+}
+.card,
+.sl-link-card {
+  border-radius: var(--mvx-radius-lg) !important;
+}
+
+/* Screenshots: framed like a window, never wider than the column. */
+.shot {
+  margin: 1.25rem 0;
+}
+.shot img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: var(--mvx-radius-lg);
+}
+.shot figcaption {
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+  margin-top: 0.4rem;
+}
+
+/* Starlight cycles card accents through several colors; the DS keeps them neutral. */
+.card,
+.sl-link-card {
+  --sl-card-border: var(--sl-color-gray-5);
+  --sl-card-bg: var(--sl-color-gray-6);
+}
+.card .icon {
+  color: var(--sl-color-white);
+}

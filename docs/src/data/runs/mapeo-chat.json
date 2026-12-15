@@ -1,0 +1,41 @@
+{
+  "id": "mapeo-chat",
+  "tool": "viewer_inline_map",
+  "arguments": {},
+  "isError": false,
+  "text": "Inline map of oficina, Piso 8: 0 of 1 places drawn, with the layout draft of oficina Piso 8 and 26 previewed (not saved) features.",
+  "structuredContent": {
+    "map": {
+      "id": "-Oisf_2DGZmIr0SU4-Bs",
+      "title": "oficina"
+    },
+    "floor": {
+      "key": "-OisgaatJiZhbYZSMImi",
+      "name": "Piso 8"
+    },
+    "places": 1,
+    "shapedPlaces": 0,
+    "highlighted": 0,
+    "markers": 0,
+    "route": null,
+    "layout": {
+      "group": {
+        "id": "fa163f32-55f8-5241-abe9-f447f0d21b3f",
+        "name": "oficina"
+      },
+      "floor": {
+        "floorId": "0bc0b1dd-b225-4ab1-a7d5-0322adf50603",
+        "name": "Piso 8",
+        "revision": 0
+      },
+      "features": 0,
+      "previewed": 26,
+      "plan": true
+    },
+    "complete": true
+  },
+  "images": 0,
+  "widget": true,
+  "calledAt": "2026-12-09T19:08:29.352Z",
+  "ms": 15164
+}

@@ -1,0 +1,53 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro"
+import { Aside } from "@astrojs/starlight/components"
+import { getCollection, render } from "astro:content"
+import { reference } from "../../../lib/reference"
+import { pathOf, type Lang } from "../../../lib/i18n"
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const en = lang === "en"
+const entry = (await getCollection("pluginRules")).find((item) => item.id === "rules/usage")!
+const { Content, headings } = await render(entry)
+---
+
+<StarlightPage
+  frontmatter={{
+    title: en ? "Rules of use" : "Reglas de uso",
+    description: en
+      ? "The rules the plugin loads in every session: vocabulary, data only from tools, no secrets, each client's data apart."
+      : "Las reglas que el plugin carga en cada sesión: vocabulario, datos solo de herramientas, nada de secretos, datos de cada cliente aparte.",
+  }}
+  headings={headings.filter((heading) => heading.depth === 2)}
+>
+  {
+    en ? (
+      <p>
+        Claude Code does not let a plugin bring a <code>CLAUDE.md</code>, so the rules travel as the output of a hook:
+        when each session starts with the plugin on, <code>plugin/hooks/hooks.json</code> prints
+        <code>plugin/rules/usage.md</code> and Claude reads it as context. They apply to the tools, the skills and the
+        agent. <a href={pathOf(lang, "guides/security/")}>Security and rules of use</a> explains them.
+      </p>
+    ) : (
+      <p>
+        Claude Code no deja que un plugin traiga un <code>CLAUDE.md</code>, así que las reglas viajan como salida de un
+        hook: al empezar cada sesión con el plugin activo, <code>plugin/hooks/hooks.json</code> imprime
+        <code>plugin/rules/usage.md</code> y Claude lo lee como contexto. Valen para las herramientas, las skills y el
+        agente. <a href={pathOf(lang, "guides/security/")}>Seguridad y reglas de uso</a> las explica en español.
+      </p>
+    )
+  }
+  <Aside>
+    {
+      en ? (
+        <>The text of <code>plugin/rules/usage.md</code> in version {reference.version}, as Claude reads it.</>
+      ) : (
+        <>El texto de <code>plugin/rules/usage.md</code> de la versión {reference.version}, en inglés, como lo lee Claude.</>
+      )
+    }
+  </Aside>
+  <Content />
+</StarlightPage>

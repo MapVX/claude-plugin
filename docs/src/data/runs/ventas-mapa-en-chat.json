@@ -1,0 +1,29 @@
+{
+  "id": "ventas-mapa-en-chat",
+  "tool": "viewer_inline_map",
+  "prompt": "Ponme ese mapa aquí en el chat para la demo",
+  "arguments": {},
+  "isError": false,
+  "text": "Inline map of ETM Day!, Nivel General: 262 of 1010 places drawn.",
+  "structuredContent": {
+    "map": {
+      "id": "-O8b2HffXkbfjbZEObLh",
+      "title": "ETM Day!"
+    },
+    "floor": {
+      "key": "-O8b2uTKLMfFD4JNgzMN",
+      "name": "Nivel General"
+    },
+    "places": 1010,
+    "shapedPlaces": 262,
+    "highlighted": 0,
+    "markers": 0,
+    "route": null,
+    "layout": null,
+    "complete": true
+  },
+  "images": 0,
+  "widget": true,
+  "calledAt": "2026-12-07T22:45:03.236Z",
+  "ms": 3866
+}

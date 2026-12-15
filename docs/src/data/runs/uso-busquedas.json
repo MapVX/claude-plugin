@@ -1,0 +1,110 @@
+{
+  "id": "uso-busquedas",
+  "tool": "viewer_metrics",
+  "prompt": "¿Qué buscan los visitantes en el mapa? ¿Y qué buscan sin encontrar?",
+  "arguments": {},
+  "isError": false,
+  "text": "{\"report\":\"searches\",\"client\":\"Mapa de ejemplo\",\"from\":\"2026-09-01\",\"to\":\"2026-11-30\",\"parts\":{\"topSearches\":{\"range\":{\"from\":\"2026-09-01\",\"to\":\"2026-11-30\"},\"items\":[{\"term\":\"baños\",\"count\":412},{\"term\":\"estacionamiento\",\"count\":288},{\"term\":\"patio de comidas\",\"count\":241},{\"term\":\"cajero\",\"count\":187},{\"term\":\"farmacia\",\"count\":133},{\"term\":\"salida\",\"count\":121},{\"term\":\"ascensor\",\"count\":96},{\"term\":\"informaciones\",\"count\":74},{\"term\":\"cafetería\",\"count\":69},{\"term\":\"zapatillas\",\"count\":52}],\"noise\":57},\"emptySearches\":{\"range\":{\"from\":\"2026-09-01\",\"to\":\"2026-11-30\"},\"items\":[{\"term\":\"cine\",\"count\":38},{\"term\":\"gimnasio\",\"count\":21},{\"term\":\"correos\",\"count\":14},{\"term\":\"lavandería\",\"count\":9}]},\"searchFunnel\":{\"range\":{\"from\":\"2026-09-01\",\"to\":\"2026-11-30\"},\"searches\":2314,\"opened\":1622,\"seenNoClick\":448,\"empty\":82,\"stopped\":105,\"noise\":57,\"profileViews\":1305,\"routes\":611,\"qrShare\":0.18}},\"errors\":{}}",
+  "structuredContent": {
+    "report": "searches",
+    "client": "Mapa de ejemplo",
+    "from": "2026-09-01",
+    "to": "2026-11-30",
+    "parts": {
+      "topSearches": {
+        "range": {
+          "from": "2026-09-01",
+          "to": "2026-11-30"
+        },
+        "items": [
+          {
+            "term": "baños",
+            "count": 412
+          },
+          {
+            "term": "estacionamiento",
+            "count": 288
+          },
+          {
+            "term": "patio de comidas",
+            "count": 241
+          },
+          {
+            "term": "cajero",
+            "count": 187
+          },
+          {
+            "term": "farmacia",
+            "count": 133
+          },
+          {
+            "term": "salida",
+            "count": 121
+          },
+          {
+            "term": "ascensor",
+            "count": 96
+          },
+          {
+            "term": "informaciones",
+            "count": 74
+          },
+          {
+            "term": "cafetería",
+            "count": 69
+          },
+          {
+            "term": "zapatillas",
+            "count": 52
+          }
+        ],
+        "noise": 57
+      },
+      "emptySearches": {
+        "range": {
+          "from": "2026-09-01",
+          "to": "2026-11-30"
+        },
+        "items": [
+          {
+            "term": "cine",
+            "count": 38
+          },
+          {
+            "term": "gimnasio",
+            "count": 21
+          },
+          {
+            "term": "correos",
+            "count": 14
+          },
+          {
+            "term": "lavandería",
+            "count": 9
+          }
+        ]
+      },
+      "searchFunnel": {
+        "range": {
+          "from": "2026-09-01",
+          "to": "2026-11-30"
+        },
+        "searches": 2314,
+        "opened": 1622,
+        "seenNoClick": 448,
+        "empty": 82,
+        "stopped": 105,
+        "noise": 57,
+        "profileViews": 1305,
+        "routes": 611,
+        "qrShare": 0.18
+      }
+    },
+    "errors": {}
+  },
+  "images": 0,
+  "widget": true,
+  "calledAt": "2026-12-04T18:58:50.105Z",
+  "ms": 0,
+  "example": true
+}

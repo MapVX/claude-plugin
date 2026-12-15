@@ -1,0 +1,101 @@
+---
+title: Personalize your kiosks and your QR directory
+description: "See how a map's kiosks and QR directory look today, and try brand colors with the preview in the chat, without saving anything."
+---
+
+import { Aside, Card, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+import Shot from "../../../../components/Shot.astro"
+import preview from "../../../../assets/capturas/widget-personalizacion.jpg"
+
+A map's kiosks and QR directory have their own personalization: colors, directory, layout, icons and
+typography. In the portal, it's under *Personalization → Kiosks and screens*. With the plugin,
+Claude shows you how they look today and lets you try a change in a preview of the kiosk inside the
+chat, with the same rules the portal applies, **without saving anything** until you say yes.
+
+<Aside type="note" title="MapVX staff only">
+  The portal reserves kiosk and QR configuration for MapVX staff, and the plugin follows that rule.
+  If your account belongs to a client, ask your MapVX contact for the change.
+</Aside>
+
+This is a real session on **ETM Day!**.
+
+## How it looks today
+
+<Chat>
+  <User>What does the ETM Day kiosk look like today?</User>
+  <Action run="marketing-kiosco" />
+  <Claude>
+    The ETM Day! kiosk uses primary `#0C0C0C`, secondary `#276EF1` and icons `#667085`, with a 3 × 3
+    directory and the Open Sans typeface. The welcome text is “Bienvenidos a EtMday 2026”. There
+    are no unpublished drafts.
+  </Claude>
+</Chat>
+
+## Try your colors
+
+Ask for the change in your own words. Claude applies it to the preview with the portal's rules,
+tells you if something can't be saved that way and warns you if a color is too light for the white
+text on top of it.
+
+<Chat>
+  <User>Try the kiosk with our colors: #1B1464 as primary and #E6007E as secondary. Don't save anything yet</User>
+  <Action run="marketing-kiosco-colores" />
+  <Claude>
+    This is how the kiosk would look with primary `#1B1464` and secondary `#E6007E`. The portal
+    found no problems with those colors. I didn't save anything. If you like it, I'll save it as a
+    draft for the kiosk and the QR (the change goes to both products, as in the portal), and we'll
+    publish it when you ask.
+  </Claude>
+</Chat>
+
+<Shot src={preview} alt="The preview in the chat: on the left, the Colors and graphics tab with primary #1B1464 and secondary #E6007E; on the right, the ETM Day! vertical kiosk with those colors" caption="The preview in the desktop app's chat, with tabs for editing. The kiosk's map is ETM Day!, centered where the viewer is looking." />
+
+The preview has tabs so you can keep editing by hand. If you change something there and ask to save
+it from the same preview, that request counts as your yes for what it lists.
+
+In the terminal, the same information comes as text: the current
+settings, what would change and what would be saved.
+
+## What you can change
+
+<CardGrid>
+  <Card title="Colors" icon="star">
+    Primary, secondary and icons, with a warning when a color makes the white text hard to read.
+  </Card>
+  <Card title="Directory" icon="list-format">
+    The card style, the welcome message and the categories shown.
+  </Card>
+  <Card title="Layout and icons" icon="setting">
+    The category grid, the map controls, the pin shape and the size and color of the icons.
+  </Card>
+  <Card title="Typography and files" icon="document">
+    One typeface file per weight, the pin shape, and category icons or photos from your computer.
+  </Card>
+</CardGrid>
+
+## Save and publish
+
+<Steps>
+
+1. **Save as a draft.** When you say yes, Claude saves the change as a draft with the
+   [connector](/en/get-started/connector/). If you used files from your computer, it uploads them to
+   MapVX at that moment: only the ones you reviewed in the preview.
+
+2. **Ask to publish it.** Claude creates a proposal and gives you the portal link. No kiosk changes
+   yet.
+
+3. **A person approves.** Someone with access to the client reviews the proposal in the portal. With
+   that approval, the kiosks and the QR take on the new personalization.
+
+</Steps>
+
+## Next
+
+<CardGrid>
+  <LinkCard title="Create a campaign for the kiosks" description="Video, schedule and activation with approval." href="/en/use-cases/ad-campaigns/" />
+  <LinkCard title="How Claude personalizes" description="The personalization skill, in the reference." href="/en/reference/skills/personalization/" />
+</CardGrid>

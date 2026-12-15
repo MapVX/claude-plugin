@@ -1,0 +1,105 @@
+{
+  "id": "ventas-destacar-escenarios",
+  "tool": "viewer_highlight_places",
+  "prompt": "¿Dónde están los escenarios? Destácalos en el mapa",
+  "arguments": {
+    "places": [
+      "-P4tkpTK5dZCjXuyQ9jF",
+      "-OeHT-kjS-FvOiN4Rv5I",
+      "-P4yTZ_yhYBiUI19q1Dv",
+      "-OAu5ggMuZCt2Rz1UYcM",
+      "-OBUQleDPSznDEA4MmHd",
+      "-P4tDfom8PFr_MOyiugf"
+    ]
+  },
+  "isError": false,
+  "text": "{\"highlighted\":[{\"id\":\"-P4tkpTK5dZCjXuyQ9jF\",\"code\":\"ETM_4330\",\"title\":\"Escenario\",\"category\":\"Evento\",\"floors\":[\"Nivel General\"],\"position\":{\"lat\":-33.402360862709095,\"lng\":-70.60219075742964}},{\"id\":\"-OeHT-kjS-FvOiN4Rv5I\",\"code\":\"ETM_3768\",\"title\":\"Escenario Conecta\",\"category\":\"Evento\",\"floors\":[\"Nivel General\"],\"position\":{\"lat\":-33.406438613480255,\"lng\":-70.60184367570982}},{\"id\":\"-P4yTZ_yhYBiUI19q1Dv\",\"code\":\"ETM_9458\",\"title\":\"Escenario Impacta\",\"category\":\"Evento\",\"floors\":[\"Nivel General\"],\"position\":{\"lat\":-33.39745541274448,\"lng\":-70.60213161518269}},{\"id\":\"-OAu5ggMuZCt2Rz1UYcM\",\"code\":\"ETM_3954\",\"title\":\"Escenario Impulsa\",\"category\":\"Evento\",\"floors\":[\"Nivel General\"],\"position\":{\"lat\":-33.40044446841904,\"lng\":-70.60229611706914}},{\"id\":\"-OBUQleDPSznDEA4MmHd\",\"code\":\"ETM_5284\",\"title\":\"Escenario Talleres\",\"category\":\"Evento\",\"floors\":[\"Nivel General\"],\"position\":{\"lat\":-33.3980535202892,\"lng\":-70.60252392895872}},{\"id\":\"-P4tDfom8PFr_MOyiugf\",\"code\":\"ETM_5666\",\"title\":\"Escenarios Paneles y Entrevistas\",\"category\":\"Evento\",\"floors\":[\"Nivel General\"],\"position\":{\"lat\":-33.40547704642945,\"lng\":-70.60204929207795}}],\"onOtherFloors\":[],\"notFound\":[]}",
+  "structuredContent": {
+    "highlighted": [
+      {
+        "id": "-P4tkpTK5dZCjXuyQ9jF",
+        "code": "ETM_4330",
+        "title": "Escenario",
+        "category": "Evento",
+        "floors": [
+          "Nivel General"
+        ],
+        "position": {
+          "lat": -33.402360862709095,
+          "lng": -70.60219075742964
+        }
+      },
+      {
+        "id": "-OeHT-kjS-FvOiN4Rv5I",
+        "code": "ETM_3768",
+        "title": "Escenario Conecta",
+        "category": "Evento",
+        "floors": [
+          "Nivel General"
+        ],
+        "position": {
+          "lat": -33.406438613480255,
+          "lng": -70.60184367570982
+        }
+      },
+      {
+        "id": "-P4yTZ_yhYBiUI19q1Dv",
+        "code": "ETM_9458",
+        "title": "Escenario Impacta",
+        "category": "Evento",
+        "floors": [
+          "Nivel General"
+        ],
+        "position": {
+          "lat": -33.39745541274448,
+          "lng": -70.60213161518269
+        }
+      },
+      {
+        "id": "-OAu5ggMuZCt2Rz1UYcM",
+        "code": "ETM_3954",
+        "title": "Escenario Impulsa",
+        "category": "Evento",
+        "floors": [
+          "Nivel General"
+        ],
+        "position": {
+          "lat": -33.40044446841904,
+          "lng": -70.60229611706914
+        }
+      },
+      {
+        "id": "-OBUQleDPSznDEA4MmHd",
+        "code": "ETM_5284",
+        "title": "Escenario Talleres",
+        "category": "Evento",
+        "floors": [
+          "Nivel General"
+        ],
+        "position": {
+          "lat": -33.3980535202892,
+          "lng": -70.60252392895872
+        }
+      },
+      {
+        "id": "-P4tDfom8PFr_MOyiugf",
+        "code": "ETM_5666",
+        "title": "Escenarios Paneles y Entrevistas",
+        "category": "Evento",
+        "floors": [
+          "Nivel General"
+        ],
+        "position": {
+          "lat": -33.40547704642945,
+          "lng": -70.60204929207795
+        }
+      }
+    ],
+    "onOtherFloors": [],
+    "notFound": []
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-04T18:31:18.765Z",
+  "ms": 20
+}

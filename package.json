@@ -1,0 +1,79 @@
+{
+  "name": "mapvx-claude-plugin",
+  "version": "0.14.1",
+  "private": true,
+  "description": "Claude Code plugin that shows MapVX maps and places in a local viewer",
+  "homepage": "https://docs.mapvx.app/claude-plugin/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MapVX/claude-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MapVX/claude-plugin/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "dev:viewer": "node scripts/dev-viewer.mjs",
+    "validate": "claude plugin validate . && claude plugin validate plugin",
+    "test:coverage": "node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-coverage-exclude=\"test/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"test/**/*.test.ts\"",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky",
+    "release": "semantic-release",
+    "release:dry-run": "semantic-release --dry-run --no-ci",
+    "docs:reference": "node scripts/docsReference.ts"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@deck.gl/core": "9.4.2",
+    "@deck.gl/geo-layers": "9.4.2",
+    "@deck.gl/layers": "9.4.2",
+    "@deck.gl/mapbox": "9.4.2",
+    "@eslint/js": "^9.39.5",
+    "@fontsource-variable/cabin": "^5.3.0",
+    "@fontsource-variable/open-sans": "^5.3.0",
+    "@fortawesome/free-regular-svg-icons": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@mapvx/web-js": "4.10.0",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/exec": "^7.1.0",
+    "@semantic-release/git": "^10.0.1",
+    "@types/node": "^22.10.0",
+    "conventional-changelog-conventionalcommits": "^9.3.1",
+    "conventional-commits-filter": "^5.0.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^9.1.2",
+    "firebase": "12.16.0",
+    "globals": "^17.14.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "maplibre-gl": "6.19.0",
+    "prettier": "^3.10.1",
+    "semantic-release": "^25.0.9",
+    "three": "0.184.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.74.0",
+    "zod": "^4.2.0"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "lint-staged": {
+    "*.{js,mjs,cjs,ts}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css,html,yml,yaml}": "prettier --write"
+  }
+}

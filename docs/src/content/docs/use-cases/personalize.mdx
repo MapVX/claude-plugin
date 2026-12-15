@@ -1,0 +1,102 @@
+---
+title: Personaliza tus kioscos y tu directorio QR
+description: "Ver cómo se ven hoy los kioscos y el directorio QR de un mapa, y probar colores de marca con la vista previa en el chat, sin guardar nada."
+---
+
+import { Aside, Card, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
+import Chat from "../../../components/chat/Chat.astro"
+import User from "../../../components/chat/User.astro"
+import Claude from "../../../components/chat/Claude.astro"
+import Action from "../../../components/chat/Action.astro"
+import Shot from "../../../components/Shot.astro"
+import preview from "../../../assets/capturas/widget-personalizacion.jpg"
+
+Los kioscos y el directorio QR de un mapa tienen su propia personalización: colores, directorio,
+diseño, íconos y tipografía. Es lo que en el portal está en *Personalización → Kioscos y pantallas*.
+Con el plugin, Claude te muestra cómo están hoy y te deja probar un cambio en una vista previa del
+kiosco dentro del chat, con las mismas reglas que aplica el portal, **sin guardar nada** hasta que
+digas que sí.
+
+<Aside type="note" title="Solo para el staff de MapVX">
+  El portal reserva la configuración de kioscos y QR al staff de MapVX, y el plugin respeta esa
+  regla. Si tu cuenta es de un cliente, pide el cambio a tu contacto en MapVX.
+</Aside>
+
+Esta es una sesión real sobre **ETM Day!**.
+
+## Cómo está hoy
+
+<Chat>
+  <User>¿Cómo se ve hoy el kiosco de ETM Day?</User>
+  <Action run="marketing-kiosco" />
+  <Claude>
+    El kiosco de ETM Day! usa primario `#0C0C0C`, secundario `#276EF1` e íconos `#667085`, con un
+    directorio de 3 × 3 y la tipografía Open Sans. El texto de bienvenida es «Bienvenidos a EtMday
+    2026». No hay borradores sin publicar.
+  </Claude>
+</Chat>
+
+## Probar tus colores
+
+Pide el cambio en tus palabras. Claude lo aplica en la vista previa con las reglas del portal, te
+dice si algo no se puede guardar así y te avisa si un color es demasiado claro para el texto blanco
+que va encima.
+
+<Chat>
+  <User>Prueba el kiosco con nuestros colores: #1B1464 de primario y #E6007E de secundario. No guardes nada todavía</User>
+  <Action run="marketing-kiosco-colores" />
+  <Claude>
+    Así se vería el kiosco con primario `#1B1464` y secundario `#E6007E`. El portal no encontró
+    problemas con esos colores. No guardé nada. Si te gusta, lo guardo como borrador del kiosco y
+    del QR (el cambio va a los dos productos, como en el portal), y lo publicamos cuando me lo pidas.
+  </Claude>
+</Chat>
+
+<Shot src={preview} alt="La vista previa en el chat: a la izquierda, la pestaña Colores y gráficos con el primario #1B1464 y el secundario #E6007E; a la derecha, el kiosco vertical de ETM Day! con esos colores" caption="La vista previa en el chat de la app de escritorio, con pestañas para editar. El mapa del kiosco es el de ETM Day!, centrado donde mira el viewer." />
+
+La vista previa tiene pestañas para seguir editando a mano. Si cambias algo ahí y pides guardarlo
+desde la misma vista previa, ese pedido cuenta como tu sí para lo que lista.
+
+En la terminal, la misma información llega como texto: los ajustes
+actuales, lo que cambiaría y lo que se guardaría.
+
+## Qué puedes cambiar
+
+<CardGrid>
+  <Card title="Colores" icon="star">
+    Primario, secundario e íconos, con un aviso cuando un color no deja leer el texto blanco.
+  </Card>
+  <Card title="Directorio" icon="list-format">
+    El estilo de las tarjetas, el mensaje de bienvenida y las categorías que se muestran.
+  </Card>
+  <Card title="Diseño e íconos" icon="setting">
+    La grilla de categorías, los controles del mapa, la forma de los pines y el tamaño y color de
+    los íconos.
+  </Card>
+  <Card title="Tipografía y archivos" icon="document">
+    Una tipografía por peso, la forma del pin, íconos o fotos de categorías desde tu computador.
+  </Card>
+</CardGrid>
+
+## Guardar y publicar
+
+<Steps>
+
+1. **Guarda como borrador.** Cuando dices que sí, Claude guarda el cambio como borrador con el
+   [conector](/get-started/connector/). Si usaste archivos de tu computador, los sube a MapVX en ese
+   momento: solo los que revisaste en la vista previa.
+
+2. **Pide publicarlo.** Claude crea una propuesta y te da el enlace del portal. Ningún kiosco cambia
+   todavía.
+
+3. **Una persona aprueba.** Alguien con acceso al cliente revisa la propuesta en el portal. Con esa
+   aprobación, los kioscos y el QR toman la personalización nueva.
+
+</Steps>
+
+## Sigue con
+
+<CardGrid>
+  <LinkCard title="Crea una campaña para los kioscos" description="Video, horarios y activación con aprobación." href="/use-cases/ad-campaigns/" />
+  <LinkCard title="Cómo personaliza Claude" description="La skill personalization, en la referencia." href="/reference/skills/personalization/" />
+</CardGrid>

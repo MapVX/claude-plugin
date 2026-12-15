@@ -1,0 +1,77 @@
+---
+title: Completa las fichas que quedaron a medias
+description: "Encontrar los locales sin categoría o sin horario, proponer lo que falta y guardar solo lo que apruebas, como borradores."
+---
+
+import { Aside, CardGrid, LinkCard } from "@astrojs/starlight/components"
+import Chat from "../../../components/chat/Chat.astro"
+import User from "../../../components/chat/User.astro"
+import Claude from "../../../components/chat/Claude.astro"
+import Action from "../../../components/chat/Action.astro"
+
+A una ficha sin categoría le falta el tipo de local, y a una sin horario, cuándo abre. Claude encuentra las fichas incompletas, propone la categoría con
+las del catálogo de MapVX y te pregunta lo que no puede saber, como un horario. Guarda solo lo que
+apruebas, como borradores.
+
+Este caso sigue al de [cargar locales](/use-cases/load-stores/): la planilla traía dos locales sin
+categoría y uno sin horario, en «QA Prod 26-11», un mapa de prueba de MapVX con datos inventados.
+
+## 1. Qué falta
+
+Claude lee los locales del mapa y la ficha de cada uno, y te dice qué falta en cada ficha. Para la
+categoría busca en el catálogo compartido, el mismo que usa el portal. Una categoría nueva sería un
+cambio para todos los clientes, así que no la inventa.
+
+<Chat>
+  <User>Revisa los locales nuevos de QA Prod 26-11: ¿a cuáles les falta la categoría o el horario?</User>
+  <Action run="completar-buscar" />
+  <Action run="completar-ficha" />
+  <Action run="completar-categorias" />
+  <Claude>
+    De los 10 locales de **QA Prod 26-11**, a tres les falta algo:
+
+    | Local | Piso | Falta | Propuesta |
+    | --- | --- | --- | --- |
+    | Kiosco Prensa | Lobby QA | Categoría | *Puesto de periódicos* |
+    | Barbería Norte | Second QA | Categoría | *Peluquería* |
+    | Heladería Polar | Second QA | Horario | No lo sé: ¿cuál es? |
+
+    Las dos categorías son del catálogo de MapVX. El horario de la heladería no lo tengo en ninguna
+    parte y no lo voy a adivinar.
+  </Claude>
+</Chat>
+
+## 2. Apruebas y Claude guarda
+
+Respondes con lo que falta y con tu sí. Claude guarda cada cambio en el borrador de su local y te
+dice qué quedó guardado.
+
+<Chat>
+  <User>Las categorías están bien. La heladería abre todos los días de 12:00 a 21:00</User>
+  <Action run="completar-categoria" />
+  <Action run="completar-horario" />
+  <Claude>
+    Guardé como borradores la categoría de **Kiosco Prensa** y de **Barbería Norte**, y el horario
+    de **Heladería Polar**: todos los días, de 12:00 a 21:00. Los diez locales quedan completos y sin
+    publicar. ¿Pido publicarlos?
+  </Claude>
+</Chat>
+
+<Aside type="tip" title="Una ficha a la vez, o todas">
+  Puedes aprobar parte de la tabla («la del kiosco sí, la de la barbería no»). Claude guarda solo lo
+  que aprobaste y deja el resto como estaba.
+</Aside>
+
+## En un mapa publicado
+
+Con un mapa que ya tiene visitantes, empieza por una [auditoría](/use-cases/audit-map/): Claude lee el
+contenido publicado y te entrega los hallazgos para revisar. Después pídele completar lo que
+encontró, como en este caso. Los cambios quedan como borradores hasta que una persona publica, así
+que puedes revisarlos con calma.
+
+## Sigue con
+
+<CardGrid>
+  <LinkCard title="Traduce las fichas" description="Las descripciones en los otros idiomas de tu mapa." href="/use-cases/translate-records/" />
+  <LinkCard title="Audita tu mapa" description="Los hallazgos de un mapa publicado, antes de un evento." href="/use-cases/audit-map/" />
+</CardGrid>

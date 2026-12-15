@@ -1,0 +1,67 @@
+---
+title: Check which paths people take on your map
+description: "The most requested routes, which kiosk or product they start from, how many are accessible and the average distance, and how to see them drawn on the map."
+---
+
+import { Aside, Card, CardGrid, LinkCard } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+import Shot from "../../../../components/Shot.astro"
+import routes from "../../../../assets/capturas/widget-recorridos.jpg"
+
+The routes people ask for show how they move through the venue: which kiosk they start from, where
+they go and how often they ask for a path without stairs. Ask Claude and it sums up the routes for
+the period, the most requested ones with their origin and destination, the average distance and how
+many were accessible. Then it can draw any of them in the viewer.
+
+<Aside type="note" title="Sample data">
+  This page uses **made-up data** for a “Mapa de ejemplo”, shaped like a real answer.
+</Aside>
+
+<Chat>
+  <User>Which paths do visitors take? From where and to where?</User>
+  <Action run="uso-recorridos" />
+  <Claude>
+    Between September and November, 1018 routes were requested, 164 m long on average. 14% (143)
+    were accessible. Six out of ten start from a kiosk.
+
+    The most requested: from **Tótem Acceso Norte** to the **Restrooms** (96) and to the **Food
+    Court** (81), and from the web to **Parking** (64). Tótem Acceso Sur mostly leads to the
+    Pharmacy and the Restrooms.
+  </Claude>
+</Chat>
+
+<Shot src={routes} alt="The routes report with sample data: indicators for routes, accessible routes, average distance and routes by product, and the table of most requested routes with their origin" caption="The routes report in the desktop app (sample data)." />
+
+## See them on the map
+
+Ask “draw the route from Tótem Acceso Norte to the restrooms” and Claude shows it in the viewer,
+with its distance, its time and its steps. That way you see where the people who ask for that route
+actually walk, and whether the path makes sense. See [accessible routes](/en/use-cases/accessible-routes/).
+
+## To decide
+
+<CardGrid>
+  <Card title="Signage" icon="information">
+    A destination that is often requested from the same kiosk tells you people can't find it on
+    their own: it may need a sign, or a more visible spot in the [kiosk
+    directory](/en/use-cases/personalize/).
+  </Card>
+  <Card title="Accessibility" icon="approve-check">
+    If few routes are accessible, or the accessible route for a stretch goes through stairs, check
+    that the map has elevators and ramps connected to the route network.
+  </Card>
+  <Card title="Kiosk placement" icon="random">
+    A kiosk that few routes start from may be in a low-traffic spot. Compare it with the sessions in
+    the [usage summary](/en/use-cases/usage-data/).
+  </Card>
+</CardGrid>
+
+## Next
+
+<CardGrid>
+  <LinkCard title="Show accessible routes" description="A route drawn on the map, with distance, time and steps." href="/en/use-cases/accessible-routes/" />
+  <LinkCard title="Find out what they search for" description="The most searched and what can't be found." href="/en/use-cases/searches/" />
+</CardGrid>

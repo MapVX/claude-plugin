@@ -1,0 +1,173 @@
+# Documentation site (docs/, Astro Starlight) at docs.mapvx.app/claude-plugin/.
+#
+# build   every pull request: generates the reference from the plugin's code and builds the site
+#         (astro check included). test/docsCoverage.test.ts, in CI's quality job, fails when a
+#         tool or skill is not documented.
+# deploy  when semantic-release publishes a version: CI's release job calls this workflow with the
+#         new tag (a release made with GITHUB_TOKEN triggers no `release` event, so it cannot be
+#         `on: release`). Also by hand from main (Actions → Docs → Run workflow), to republish.
+#
+# Only main publishes: the repository has no develop branch, and the deploy role
+# (architecture, docs.tf, `claude-plugin` in local.docs_repos) trusts main only. With a develop
+# branch, add it there and publish it to develop/claude-plugin/ with DOCS_BASE=/develop/claude-plugin/.
+#
+# The bucket, the distribution and the role come from the repository variables DOCS_BUCKET,
+# DOCS_DISTRIBUTION_ID and AWS_DOCS_ROLE_TO_ASSUME (output docs_deploy_role_arns["claude-plugin"]).
+name: Docs
+
+on:
+  pull_request:
+  workflow_call:
+    inputs:
+      ref:
+        description: The tag or commit to publish
+        type: string
+        required: true
+      deploy:
+        type: boolean
+        default: true
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Publish to docs.mapvx.app/claude-plugin/ (main only)
+        type: boolean
+        default: true
+
+concurrency:
+  group:
+    docs-${{ github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number)
+    || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  DOCS_SLUG: claude-plugin
+
+jobs:
+  build:
+    name: Build docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          # The reference generator imports the server's TypeScript directly (Node 22.18+).
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            docs/package-lock.json
+
+      # The plugin's dependencies: the generator registers the server's tools in process.
+      - name: Install the plugin's dependencies
+        run: npm ci --omit=optional
+
+      - name: Install the site's dependencies
+        run: npm ci
+        working-directory: docs
+
+      - name: Build
+        run: npm run build
+        working-directory: docs
+        env:
+          DOCS_BASE: /${{ env.DOCS_SLUG }}/
+
+      # Every page under the base, and no address with a launch key in it.
+      - name: Check the build
+        working-directory: docs
+        run: |
+          test -f dist/index.html || { echo "::error::dist/index.html missing"; exit 1; }
+          test -f dist/referencia/herramientas/index.html || { echo "::error::the tools reference did not render"; exit 1; }
+          if grep -rlE 'localhost:[0-9]+/[^"# ]*#k=' dist; then
+            echo "::error::a viewer address with its launch key reached the site"
+            exit 1
+          fi
+          wrong=$(grep -rhoE 'href="/[^"]*"' --include=*.html dist | grep -vE "^href=\"/(${DOCS_SLUG}/|mcp/)" | sort -u || true)
+          if [ -n "$wrong" ]; then
+            echo "$wrong"
+            echo "::error::internal links outside /${DOCS_SLUG}/"
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: docs-site
+          path: docs/dist
+          retention-days: 7
+
+  deploy:
+    name: Deploy docs
+    needs: build
+    if: inputs.deploy && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Do NOT declare `environment:` here. GitHub would issue the OIDC token's sub as
+    # `…:environment:<name>`, and the role, which trusts `ref:refs/heads/main`, would refuse it.
+    permissions:
+      contents: read
+      id-token: write # OIDC for the docs deploy role
+    concurrency:
+      group: docs-deploy
+      cancel-in-progress: false
+    env:
+      DOCS_BUCKET: ${{ vars.DOCS_BUCKET }}
+      DOCS_DISTRIBUTION_ID: ${{ vars.DOCS_DISTRIBUTION_ID }}
+    steps:
+      - name: Check the deploy configuration
+        env:
+          ROLE: ${{ vars.AWS_DOCS_ROLE_TO_ASSUME }}
+        run: |
+          missing=""
+          [ -n "$DOCS_BUCKET" ] || missing="$missing DOCS_BUCKET"
+          [ -n "$DOCS_DISTRIBUTION_ID" ] || missing="$missing DOCS_DISTRIBUTION_ID"
+          [ -n "$ROLE" ] || missing="$missing AWS_DOCS_ROLE_TO_ASSUME"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository variables:$missing. Apply docs.tf in the architecture repository, then set them in Settings → Secrets and variables → Actions → Variables."
+            exit 1
+          fi
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: docs-site
+          path: site
+
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.AWS_DOCS_ROLE_TO_ASSUME }}
+          aws-region: us-east-1
+
+      # Astro's hashed assets never change under the same name: cached for a year. Everything
+      # else (pages, search index, images under fixed names) revalidates. `--delete` removes what
+      # the new build no longer has, only under this repository's prefix (the role can write no
+      # other).
+      - name: Upload
+        run: |
+          aws s3 sync site/_astro/ "s3://${DOCS_BUCKET}/${DOCS_SLUG}/_astro/" \
+            --delete --cache-control "public, max-age=31536000, immutable"
+          aws s3 sync site/ "s3://${DOCS_BUCKET}/${DOCS_SLUG}/" \
+            --delete --exclude "_astro/*" --cache-control "no-cache"
+
+      # Only this site's paths, never `/*`: the distribution serves every project's docs.
+      - name: Invalidate CloudFront and wait
+        run: |
+          id=$(aws cloudfront create-invalidation \
+            --distribution-id "${DOCS_DISTRIBUTION_ID}" \
+            --paths "/${DOCS_SLUG}" "/${DOCS_SLUG}/*" \
+            --query 'Invalidation.Id' --output text)
+          echo "Invalidation $id created, waiting…"
+          if ! aws cloudfront wait invalidation-completed \
+            --distribution-id "${DOCS_DISTRIBUTION_ID}" --id "$id"; then
+            echo "::warning::Invalidation $id is still running after the waiter's 10 minutes. The new site is uploaded and goes out when it ends."
+          fi
+
+      - name: Summary
+        run:
+          echo "Published https://docs.mapvx.app/${DOCS_SLUG}/ from ${{ inputs.ref || github.sha }}"
+          >> "$GITHUB_STEP_SUMMARY"

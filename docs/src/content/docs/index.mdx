@@ -1,0 +1,124 @@
+---
+title: El plugin de MapVX para Claude Code
+description: El mapa junto a la conversación. Muestra, recorre, audita, mapea y personaliza los mapas de MapVX desde Claude Code, con borradores que una persona aprueba.
+template: splash
+hero:
+  tagline: El mapa junto a la conversación. Muestra, recorre, audita, mapea y personaliza los mapas de MapVX desde Claude Code, con borradores que una persona aprueba.
+  # Relative on purpose: Starlight does not add the base to hero links, and this page is the
+  # site's root, so `get-started/app/` resolves under /claude-plugin/ and under a preview alike.
+  actions:
+    - text: Instalar en la app de escritorio
+      link: get-started/app/
+      icon: right-arrow
+    - text: Instalar en la consola
+      link: get-started/terminal/
+      variant: minimal
+---
+
+import { Aside, Card, CardGrid, LinkCard, Tabs, TabItem } from "@astrojs/starlight/components"
+
+El plugin conecta [Claude Code](https://claude.com/claude-code) con tus mapas de MapVX. Le pides
+algo a Claude en tus palabras («¿dónde están los escenarios?», «audita el mapa antes del evento»,
+«mapea el piso 8 desde el plano») y Claude abre el mapa, busca lo que hace falta y te muestra el
+resultado sobre el mapa. Para leer usa tu cuenta del portal de MapVX. Cuando algo cambia, queda
+como borrador, y solo se publica cuando una persona lo aprueba en el portal.
+
+## Qué trae
+
+<CardGrid>
+  <Card title="Un viewer de mapas" icon="laptop">
+    Una página local que dibuja tus mapas con el SDK web de MapVX, con la sesión de tu cuenta del
+    portal. Claude la mueve por ti: abre mapas, cambia de piso, destaca lugares y dibuja rutas.
+  </Card>
+  <Card title="El mapa en el chat" icon="seti:image">
+    En la app de escritorio, el mapa del piso, las métricas de uso y la vista previa del kiosco se
+    dibujan dentro de la conversación, listos para una demo o una reunión.
+  </Card>
+  <Card title="Skills para cada tarea" icon="open-book">
+    Auditar un mapa, mapear un piso con IA, personalizar kioscos y QR, e integrar el SDK web. Claude
+    carga cada skill solo cuando la tarea la necesita: no hace falta nombrarla.
+  </Card>
+  <Card title="Cambios con aprobación" icon="approve-check">
+    El viewer solo lee. Los cambios pasan por el conector de MapVX como borradores, y publicar es
+    una propuesta que una persona con acceso al cliente aprueba en el portal.
+  </Card>
+</CardGrid>
+
+## Cómo se ve una conversación
+
+No necesitas conocer las herramientas del plugin ni los ids de MapVX. Escribes lo que quieres ver o
+hacer, Claude elige los pasos y te responde con el resultado, sobre el mapa o en el chat. Antes de
+guardar o publicar algo, te muestra lo que va a hacer y espera tu sí.
+
+<Tabs>
+  <TabItem label="Mostrar">
+    «Muéstrame el mapa de ETM Day y destaca los escenarios.» Claude abre el mapa en el viewer,
+    busca los escenarios por nombre y los colorea. Ver [encontrar
+    lugares](/use-cases/find-places/).
+  </TabItem>
+  <TabItem label="Preguntar">
+    «¿Qué buscan los visitantes y no encuentran?» Claude lee la analítica de MapVX y te responde con
+    las búsquedas sin resultado, en un panel dentro del chat. Ver [qué buscan tus
+    usuarios](/use-cases/searches/).
+  </TabItem>
+  <TabItem label="Cambiar">
+    «Mapea el piso 8 desde el plano.» Claude lee el plano, te muestra la propuesta en naranja y solo
+    la guarda en el borrador del editor cuando dices que sí. Ver [mapear un piso](/use-cases/map-a-floor/).
+  </TabItem>
+</Tabs>
+
+## Casos de uso
+
+Cada caso muestra una tarea completa como conversación: lo que pide la persona, lo que hace Claude
+y lo que obtiene. Los casos sobre el contenido publicado usan **ETM Day!**, un evento publicado en
+MapVX. Los que crean o cambian lugares usan locales inventados en un mapa de prueba de MapVX. Los de
+uso, búsquedas, rutas y campañas usan datos inventados, porque las métricas de un cliente son suyas.
+
+<CardGrid>
+  <LinkCard title="Obtén los datos de uso de tus productos" description="Sesiones, rutas y usuarios de kioscos, web, QR y SDK, con gráficos en el chat." href="/use-cases/usage-data/" />
+  <LinkCard title="Descubre qué buscan tus usuarios" description="Lo más buscado y lo que se busca sin encontrar." href="/use-cases/searches/" />
+  <LinkCard title="Revisa qué caminos recorren en tu mapa" description="Las rutas más pedidas, desde dónde y hacia dónde." href="/use-cases/routes-taken/" />
+  <LinkCard title="Prepara el informe del trimestre" description="Uso, búsquedas y rutas en un texto para el cliente." href="/use-cases/client-report/" />
+  <LinkCard title="Crea campañas de publicidad desde tu agente" description="Borrador, video, horarios y activación con aprobación." href="/use-cases/ad-campaigns/" />
+  <LinkCard title="Personaliza tus kioscos y tu QR" description="Prueba tus colores con la vista previa, sin guardar." href="/use-cases/personalize/" />
+  <LinkCard title="Carga locales desde una planilla" description="Revisados contra el mapa y guardados como borradores." href="/use-cases/load-stores/" />
+  <LinkCard title="Completa las fichas a medias" description="La categoría y el horario que faltan, con tu aprobación." href="/use-cases/complete-records/" />
+  <LinkCard title="Traduce las fichas de tu mapa" description="Las descripciones en los otros idiomas del mapa." href="/use-cases/translate-records/" />
+  <LinkCard title="Muestra un local antes de publicarlo" description="Un borrador como pin, en el viewer y en el chat." href="/use-cases/show-draft/" />
+  <LinkCard title="Encuentra y muestra lugares" description="Abre el mapa y destaca lugares por nombre o categoría." href="/use-cases/find-places/" />
+  <LinkCard title="Muestra rutas accesibles" description="Distancia, tiempo y pasos, dibujados en el viewer." href="/use-cases/accessible-routes/" />
+  <LinkCard title="Audita tu mapa antes de un evento" description="Lugares sin forma, sin logo o duplicados, como hallazgos." href="/use-cases/audit-map/" />
+  <LinkCard title="Mapea un piso con IA" description="Del plano al borrador del editor, con vista previa." href="/use-cases/map-a-floor/" />
+  <LinkCard title="Compara los pisos de tu mapa" description="Qué tipo de locales tiene cada piso, en una tabla." href="/use-cases/compare-floors/" />
+  <LinkCard title="Resuelve un reclamo por una ruta con escalera" description="El ascensor sin conectar, encontrado y arreglado en el borrador." href="/use-cases/route-with-stairs/" />
+  <LinkCard title="Integra tu mapa en tu app" description="@mapvx/web-js con ids reales del mapa." href="/use-cases/integrate-sdk/" />
+  <LinkCard title="Depura un mapa del SDK que no carga" description="La CSP, el contenedor y las credenciales, en orden." href="/use-cases/debug-sdk/" />
+</CardGrid>
+
+## En dos comandos
+
+Si ya usas Claude Code en la terminal, estos dos comandos agregan el marketplace de MapVX e instalan
+el plugin. Después, abre una sesión y pide «Muéstrame el mapa de ETM Day», o escribe `/mapvx`.
+
+```bash
+claude plugin marketplace add MapVX/claude-plugin
+claude plugin install mapvx@mapvx
+```
+
+<Aside type="note" title="Lo que necesitas">
+  Claude Code (en la terminal o en la pestaña Code de la app de escritorio), Node.js 20 o posterior
+  y una cuenta del portal de MapVX. Las guías de [la app de escritorio](/get-started/app/) y de [la
+  consola](/get-started/terminal/) van paso a paso.
+</Aside>
+
+## Referencia
+
+La referencia sale del código del plugin en cada versión: las herramientas con sus parámetros, las
+skills y el agente con el texto que lee Claude, y las reglas que se cargan en cada sesión.
+
+<CardGrid>
+  <LinkCard title="Herramientas" description="Las herramientas del viewer, con sus esquemas, generadas del código." href="/reference/tools/" />
+  <LinkCard title="Skills, agente y reglas" description="Lo que lee Claude, tal como viene en el plugin." href="/reference/skills/" />
+  <LinkCard title="Seguridad y reglas de uso" description="Tu cuenta, la launch key, los datos de cada cliente, borradores y propuestas." href="/guides/security/" />
+  <LinkCard title="Conector MCP de MapVX" description="Las herramientas que leen borradores y escriben cambios." href="https://docs.mapvx.app/mcp/" />
+</CardGrid>

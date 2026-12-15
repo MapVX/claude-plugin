@@ -1,0 +1,63 @@
+---
+// A conversation with Claude as it happened: the person's messages, what Claude did (<Action>, each
+// from a captured run, in words) and Claude's answer. `surface` says where it ran.
+import { langOf } from "../../lib/i18n"
+
+interface Props {
+  surface?: "app" | "terminal"
+  title?: string
+}
+const { surface = "app", title } = Astro.props
+const LABELS = {
+  app: { es: "Claude · app de escritorio, pestaña Code", en: "Claude · desktop app, Code tab" },
+  terminal: { es: "Claude Code · terminal", en: "Claude Code · terminal" },
+}
+const label = LABELS[surface][langOf(Astro)]
+---
+
+<figure class:list={["chat not-content", surface]}>
+  <figcaption>
+    <span class="dot" aria-hidden="true"></span>
+    {label}{title ? ` — ${title}` : ""}
+  </figcaption>
+  <div class="turns"><slot /></div>
+</figure>
+
+<style>
+  .chat {
+    margin: 1.5rem 0;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 12px;
+    background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+    overflow: hidden;
+  }
+  :global([data-theme="dark"]) .chat {
+    background: var(--sl-color-gray-6);
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+    color: var(--sl-color-gray-3);
+    padding: 0.5rem 0.9rem;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+  }
+  .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: #d97757;
+  }
+  .turns {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.9rem;
+  }
+  .terminal .turns {
+    font-family: var(--sl-font-mono);
+    font-size: var(--sl-text-sm);
+  }
+</style>

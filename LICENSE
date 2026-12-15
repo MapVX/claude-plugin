@@ -1,0 +1,68 @@
+MapVX Plugin for Claude Code License
+
+Copyright (c) 2026 MapVX. All rights reserved.
+
+This repository contains the MapVX plugin for Claude Code, its source code, its documentation and
+the files built from them (together, the "Software"). The Software is licensed, not sold. Making
+its source code visible to the public grants no right other than those written below.
+
+1. License to use
+
+   Subject to these terms, MapVX grants you a limited, non-exclusive, non-transferable,
+   non-sublicensable and revocable license to install and run the Software, unmodified, in Claude
+   Code or another client that loads Claude Code plugins, solely to access and use MapVX services
+   with an account MapVX has given you or your organization, and in accordance with any agreement
+   you or your organization have with MapVX.
+
+2. Restrictions
+
+   Except as section 1 allows, or as MapVX permits in writing, you may not:
+
+   a. copy the Software, other than the copies that installing, updating and running it make;
+   b. modify, translate, adapt or create derivative works of the Software;
+   c. distribute, publish, sublicense, sell, rent, lend or otherwise make the Software available
+      to anyone else, in whole or in part, in source or built form;
+   d. use the Software, or any part of it, to build, develop, improve or offer a product or
+      service that competes with MapVX;
+   e. use the Software with any service other than MapVX's, or to access MapVX services in a way
+      MapVX has not authorized;
+   f. remove, alter or hide any copyright, license or attribution notice in the Software.
+
+   These restrictions do not limit the rights GitHub's Terms of Service give its users to view
+   this repository and to fork it on GitHub. A fork carries no other right: using, changing or
+   distributing what it contains is still governed by these terms.
+
+3. Third-party components
+
+   The Software includes components that others own, each under its own license, which applies to
+   that component instead of these terms. They are listed, with their license texts, in
+   plugin/THIRD_PARTY_NOTICES.md. The MapVX web SDK (@mapvx/web-js) in plugin/viewer/vendor/mapvx
+   is redistributed here unmodified by MapVX and is governed by its own license.
+
+4. Feedback
+
+   If you send MapVX suggestions, bug reports or other feedback about the Software, MapVX may use
+   them for any purpose without obligation to you. MapVX does not accept code contributions to the
+   Software from outside MapVX unless agreed in writing.
+
+5. Termination
+
+   This license ends automatically if you breach these terms, and MapVX may end it at any time by
+   notice. When it ends, you must stop using the Software and delete every copy you have.
+
+6. No warranty
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+   THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+
+7. Limitation of liability
+
+   TO THE MAXIMUM EXTENT THE LAW ALLOWS, IN NO EVENT SHALL MAPVX BE LIABLE FOR ANY CLAIM, DAMAGES
+   OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+   CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+8. Other terms
+
+   If you or your organization have a written agreement with MapVX that covers the Software, that
+   agreement prevails where it conflicts with these terms. For any other use, write to MapVX
+   through https://mapvx.com.

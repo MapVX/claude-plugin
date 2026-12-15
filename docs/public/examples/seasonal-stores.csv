@@ -1,0 +1,11 @@
+codigo,nombre,categoria,piso,lat,lng,horario,telefono,descripcion
+L-101,Café Altura,Cafetería,Lobby QA,-33.4251058,-70.6174968,L-V 08:00-20:00; S 09:00-14:00,+56 9 0000 0101,"Specialty coffee, pastries and sandwiches to take away."
+L-102,Farmacia Central,Farmacia,Lobby QA,-33.4251458,-70.6174568,L-D 09:00-21:00,+56 9 0000 0102,"Prescription and over-the-counter medicines, personal care and first aid."
+L-103,Óptica Visión,Óptica,Lobby QA,-33.4250858,-70.6175168,L-S 10:00-19:00,+56 9 0000 0103,"Eye exams, prescription glasses and sunglasses."
+L-104,Kiosco Prensa,,Lobby QA,-33.4251658,-70.6174368,L-V 07:30-19:00,,"Newspapers, magazines, snacks and drinks."
+S-201,Librería Páginas,Librería,Second QA,-33.4251394,-70.6175525,L-S 10:00-20:00; D 11:00-18:00,+56 9 0000 0201,"New and used books, stationery and a children's corner."
+S-202,Tienda Lana Sur,Ropa,Second QA,-33.4251394,-70.6172525,L-D 10:00-21:00,+56 9 0000 0202,"Wool sweaters, scarves and knitwear made in southern Chile."
+S-203,Heladería Polar,Heladería,Second QA,-33.4252794,-70.6175525,,+56 9 0000 0203,"Artisan ice cream, sorbets and milkshakes."
+S-204,Barbería Norte,,Second QA,-33.4252794,-70.6172525,Ma-S 10:00-20:00,+56 9 0000 0204,"Haircuts and beard trims, by appointment or walk-in."
+R-301,Terraza Andina,Restaurante,Rooftop QA,-33.4251594,-70.6174825,L-D 12:00-23:00,+56 9 0000 0301,Chilean cuisine with a view of the Andes. Lunch and dinner.
+R-302,Sushi Mirador,Restaurante,Rooftop QA,-33.4252594,-70.6173225,L-S 12:30-22:30,+56 9 0000 0302,"Sushi, poke bowls and Japanese hot dishes."

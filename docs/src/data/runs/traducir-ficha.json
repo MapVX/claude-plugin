@@ -1,0 +1,13 @@
+{
+  "id": "traducir-ficha",
+  "tool": "place_get",
+  "arguments": {
+    "place": "f17eee0b-b06e-44dd-b400-a5808ed36e1b"
+  },
+  "isError": false,
+  "text": "{\"message\":\"9 field(s) wait to be published\",\"link\":\"https://mapvx.app/maps/edit-place/f17eee0b-b06e-44dd-b400-a5808ed36e1b\",\"id\":\"f17eee0b-b06e-44dd-b400-a5808ed36e1b\",\"data\":{\"id\":\"f17eee0b-b06e-44dd-b400-a5808ed36e1b\",\"firebaseId\":\"-P8aoEPSs1XZ43L5css7\",\"mapId\":\"90cef168-d037-42f3-9c5d-4f94a5496926\",\"clientId\":\"2ff9ee95-400a-4761-94c5-c868ca5d5e2b\",\"revision\":0,\"floors\":[],\"draftFloors\":[{\"id\":\"1979fcb0-3dd5-44c6-8e98-39249dd53148\",\"name\":\"Rooftop QA\",\"level\":3}],\"draft\":{\"alias\":\"R-301\",\"visibility\":\"public\",\"categoryId\":\"ca50c51c-3c09-4d81-8f32-0532e41fe9f0\",\"tags\":[],\"texts\":[{\"type\":\"title\",\"langCode\":\"default\",\"content\":\"Terraza Andina\"},{\"type\":\"description\",\"langCode\":\"default\",\"content\":\"Chilean cuisine with a view of the Andes. Lunch and dinner.\"}],\"lat\":-33.4251594,\"lng\":-70.6174825,\"link\":null,\"openingHours\":{\"fr\":[{\"open\":\"12:00\",\"close\":\"23:00\"}],\"mo\":[{\"open\":\"12:00\",\"close\":\"23:00\"}],\"sa\":[{\"open\":\"12:00\",\"close\":\"23:00\"}],\"su\":[{\"open\":\"12:00\",\"close\":\"23:00\"}],\"th\":[{\"open\":\"12:00\",\"close\":\"23:00\"}],\"tu\":[{\"open\":\"12:00\",\"close\":\"23:00\"}],\"we\":[{\"open\":\"12:00\",\"close\":\"23:00\"}]},\"properties\":[{\"key\":{\"en\":\"Phone\",\"es\":\"Teléfono\",\"default\":\"Phone\"},\"text\":{\"default\":\"+56 9 0000 0301\"},\"type\":\"phone\",\"child_properties\":[]}],\"updatedAt\":\"2026-12-11T20:35:00.401Z\"},\"published\":null,\"pendingChanges\":[\"alias\",\"visibility\",\"categoryId\",\"texts\",\"lat\",\"lng\",\"openingHours\",\"properties\",\"floors\"]}}",
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-11T20:36:48.486Z",
+  "ms": 0
+}

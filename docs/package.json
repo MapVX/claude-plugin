@@ -1,0 +1,24 @@
+{
+  "name": "mapvx-claude-plugin-docs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Documentation site of the MapVX Claude Code plugin (docs.mapvx.app/claude-plugin/)",
+  "type": "module",
+  "scripts": {
+    "reference": "node ../scripts/docsReference.ts",
+    "dev": "npm run reference && astro dev",
+    "build": "npm run reference && astro check && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/starlight": "^0.43.2",
+    "@fontsource-variable/cabin": "^5.3.0",
+    "@fontsource-variable/nunito-sans": "^5.2.0",
+    "@fontsource/raleway": "^5.2.0",
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.0"
+  }
+}

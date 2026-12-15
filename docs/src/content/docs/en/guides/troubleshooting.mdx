@@ -1,0 +1,108 @@
+---
+title: Troubleshooting
+description: The viewer does not respond, a task times out, a 403, the Node version and other common problems, with their solution.
+---
+
+import { Aside, LinkCard, Steps, Tabs, TabItem } from "@astrojs/starlight/components"
+
+Almost every plugin problem has one of three causes: the viewer is not visible, your
+account does not have access to something, or the `node` that Claude Code finds is old. Each section starts
+with the message you will see (in English, as the plugin returns it) and continues with what to do.
+
+## The viewer does not respond
+
+> The viewer did not answer in time. It may be hidden: a hidden pane or tab cannot draw the map.
+
+It almost always means that **the viewer is hidden**. A browser does not give animation frames to
+a tab or panel that is not visible, and the map waits for one to draw itself. Each request waits 10
+seconds (60 if it loads a map) and then fails. A timeout does **not** mean that data is missing.
+
+<Tabs>
+  <TabItem label="Desktop app">
+    Open the Browser pane (Cmd+Shift+B on macOS, Ctrl+Shift+B on Windows) with the viewer tab
+    in front, and check that the Claude window is not minimized or covered by another one. Then
+    ask Claude to try again.
+  </TabItem>
+  <TabItem label="Terminal">
+    Keep the viewer tab in front in your browser, in a visible window. Then ask
+    Claude to try again.
+  </TabItem>
+</Tabs>
+
+## “The viewer is not open”
+
+> The viewer is not open. Call viewer_open and open the address it returns.
+
+No viewer page is connected. Ask Claude to open the viewer, or type `/mapvx`,
+and open the full link, with its `#k=…` at the end. If you open the viewer in two tabs, requests
+go to the newest one: close the other.
+
+## An old link does not work
+
+The launch key changes each time the viewer starts, that is, in each Claude Code session. A
+link from another session does not work; ask Claude for a new one.
+
+## 403: “refused this account”
+
+The plugin's access is your portal account's. This table summarizes the messages you may see:
+
+| Message                                                   | What it means                                                                         |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `The MapVX portal refused this account (403).`            | The portal does not recognize the account for the viewer. Check in the portal that your user is active. |
+| `This account may not compute routes on this map (403).`  | Your account cannot compute routes on that map.                                       |
+| `…: the configuration of maps is for MapVX staff`         | Kiosk and QR personalization is only for MapVX staff.                                   |
+| `…: this account cannot open that maps group`             | You do not have access to that maps group in the editor.                              |
+
+Claude does not look for a way around a 403. Ask whoever administers the client in the portal for access. Usage
+metrics also need the client to have analytics turned on (except for staff);
+if it does not, the answer is an error instead of numbers.
+
+## Node.js
+
+> mapvx viewer: Node.js 20 or later is required, but "node" resolved to 18.x.
+
+The viewer runs with the `node` from the `PATH` that Claude Code starts programs with, which may not be
+the one in your terminal.
+
+<Steps>
+
+1. Check the version with `node --version`. It has to be 20 or later.
+
+2. If you use nvm, fnm or asdf, set version 20 or later as the default (for example,
+   `nvm alias default 22`). The viewer does not see the version pinned by a project.
+
+3. Type `/mcp`. If `plugin:mapvx:viewer` shows an error, reconnect it there or open a new
+   session.
+
+</Steps>
+
+## It asks you to sign in again
+
+The viewer session is saved in the browser, for its exact address. If you changed the port, or
+47821 was taken and the viewer used another one (it tries the next nine), the address is different and
+you have to sign in again. To avoid repeating it, keep the port fixed in the
+[configuration](/en/reference/configuration/).
+
+## Widgets do not appear in the chat
+
+Only the [desktop app](/en/get-started/app-and-terminal/) draws the map, the metrics and the kiosk inside
+the chat; in the terminal they arrive as text. If you are in the app and they do not appear after updating
+the plugin, open a new session: each session keeps the widget pages from when it started.
+
+## A published change does not appear
+
+The viewer shows published content as the SDK serves it, and that can take a few minutes.
+Drafts never appear in the viewer, because the connector reads them; to see where a
+draft would go, ask Claude to mark it with a pin.
+
+## The connector does not appear
+
+Authorize it in `/mcp` (see [Authorize the connector](/en/get-started/connector/)). If you had already done it and
+updated the plugin, check `/mcp` again: it may ask for authorization again.
+
+<Aside type="tip" title="None of these?">
+  Write to MapVX support with what you asked for, what Claude answered and the error message. Do not
+  include the viewer link: it carries your launch key.
+</Aside>
+
+<LinkCard title="Report a plugin problem" description="Issues in the GitHub repository." href="https://github.com/MapVX/claude-plugin/issues" />

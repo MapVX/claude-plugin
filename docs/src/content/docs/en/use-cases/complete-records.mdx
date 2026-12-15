@@ -1,0 +1,89 @@
+---
+title: Complete the records that were left half-finished
+description:
+  "Find the stores with no category or no hours, propose what's missing and save only what you
+  approve, as drafts."
+---
+
+import { Aside, CardGrid, LinkCard } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+
+A record with no category is missing the type of store, and one with no hours is missing when it
+opens. Claude finds the incomplete records, proposes the category from MapVX's catalog and asks you
+what it can't know, like the hours. It saves only what you approve, as drafts.
+
+This example follows the one on [loading stores](/en/use-cases/load-stores/): the spreadsheet had two
+stores with no category and one with no hours, in “QA Prod 26-11”, a MapVX test map with made-up
+data.
+
+## 1. What's missing
+
+Claude reads the map's stores and each store's record, and tells you what's missing in each record.
+For the category it searches the shared catalog, the same one the portal uses. A new category would
+be a change for every client, so it doesn't make one up.
+
+<Chat>
+  <User>Check the new stores in QA Prod 26-11: which ones are missing the category or the hours?</User>
+  <Action run="completar-buscar" />
+  <Action run="completar-ficha" />
+  <Action run="completar-categorias" />
+  <Claude>
+    Of the 10 stores in **QA Prod 26-11**, three are missing something:
+
+    | Store | Floor | Missing | Proposal |
+    | --- | --- | --- | --- |
+    | Kiosco Prensa | Lobby QA | Category | *Newsstand* |
+    | Barbería Norte | Second QA | Category | *Salon / Barbershop* |
+    | Heladería Polar | Second QA | Hours | I don't know: what are they? |
+
+    Both categories are from MapVX's catalog. I don't have the ice cream shop's hours anywhere and I
+    won't guess them.
+
+  </Claude>
+</Chat>
+
+## 2. You approve and Claude saves
+
+You answer with what's missing and your yes. Claude saves each change to its store's draft and tells
+you what was saved.
+
+<Chat>
+  <User>The categories are fine. The ice cream shop is open every day from 12:00 to 21:00</User>
+  <Action run="completar-categoria" />
+  <Action run="completar-horario" />
+  <Claude>
+    I saved as drafts the category for **Kiosco Prensa** and **Barbería Norte**, and the hours for
+    **Heladería Polar**: every day, from 12:00 to 21:00. All ten stores are now complete and
+    unpublished. Should I ask to publish them?
+  </Claude>
+</Chat>
+
+<Aside type="tip" title="One record at a time, or all of them">
+  You can approve part of the table (“yes to the kiosk, no to the barbershop”). Claude saves only
+  what you approved and leaves the rest as it was.
+</Aside>
+
+## On a published map
+
+With a map that already has visitors, start with an [audit](/en/use-cases/audit-map/): Claude reads the
+published content and gives you the findings to review. Then ask it to complete what it found, as in
+this example. The changes stay as drafts until a person publishes, so you can review them at your
+own pace.
+
+## Next
+
+<CardGrid>
+  <LinkCard
+    title="Translate the records"
+    description="The descriptions in your map's other languages."
+    href="/en/use-cases/translate-records/"
+  />
+  <LinkCard
+    title="Audit your map"
+    description="The findings for a published map, before an event."
+    href="/en/use-cases/audit-map/"
+  />
+</CardGrid>

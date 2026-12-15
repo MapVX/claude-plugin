@@ -1,0 +1,1225 @@
+/*
+ * MapVX viewer — styled with the MapVX design system v2 (claude.ai artifact "MapVX Design
+ * System v2"): its tokens below, Open Sans for text, Cabin for the wordmark, blue only for
+ * what is active, black for the everyday primary action, everything rounded, panels that
+ * float over the map. The system defines a light theme only, and so does the viewer.
+ */
+
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url(/vendor/fonts/open-sans-latin.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url(/vendor/fonts/open-sans-latin-ext.woff2) format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Cabin";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url(/vendor/fonts/cabin-latin.woff2) format("woff2");
+}
+
+:root {
+  color-scheme: light;
+
+  /* Color (design system v2) */
+  --primary-100: #ececec;
+  --primary-200: #dedede;
+  --primary-400: #a5a5a5;
+  --primary-800: #2d2d2d;
+  --primary-900: #0c0c0c;
+  --secondary-100: #bbddff;
+  --secondary-700: #276ef1;
+  --secondary-800: #2b5bde;
+  --gray-300: #d0d5dd;
+  --bg-100: #f7f7f6;
+  --bg-200: #f1f1f0;
+  --white: #ffffff;
+  --warning-100: #eedcb1;
+  --negative-100: #ffcdd0;
+  --negative-700: #d82e23;
+
+  --color-active: var(--secondary-700);
+  --color-active-hover: var(--secondary-800);
+  --text-primary: #000000;
+  --text-secondary: #4f4f4e;
+  --text-on-dark: var(--white);
+  --surface-page: var(--bg-100);
+  --surface-subtle: var(--bg-200);
+  --surface-card: var(--white);
+  --surface-tag: var(--primary-200);
+  --border-subtle: var(--primary-200);
+  --border-default: var(--primary-100);
+  --border-strong: var(--gray-300);
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px 0 rgba(16, 24, 40, 0.06);
+  --shadow-card: 0 4px 24px 4px rgba(16, 24, 40, 0.1);
+  --shadow-panel: 0 8px 40px 0 rgba(16, 24, 40, 0.12);
+
+  /* Spacing, radius, motion */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-sm: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 120ms;
+
+  /* Type */
+  --font-sans:
+    "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --font-display: "Cabin", "Open Sans", sans-serif;
+  --tracking-tight: -0.05em;
+
+  --panel-width: 340px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* A class that sets `display` would otherwise win over the `hidden` attribute. */
+[hidden] {
+  display: none !important;
+}
+
+.sprite {
+  position: absolute;
+  overflow: hidden;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font: 400 14px/1.5 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-active);
+  outline-offset: 2px;
+}
+
+button:disabled,
+select:disabled,
+input:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+/* ── Views ───────────────────────────────────────────────────────────────────
+ * starting: only the mark, while the viewer finds out who is signed in.
+ * sign-in:  the sign-in page alone — no header, no map.
+ * notice:   the header with the logo and the account, and the notice; no map controls.
+ * map:      everything.
+ */
+
+body:not([data-view="starting"]) .starting,
+body[data-view="starting"] .bar,
+body[data-view="starting"] main,
+body[data-view="sign-in"] .bar,
+body[data-view="sign-in"] main,
+body[data-view="starting"] .alert,
+body[data-view="sign-in"] .alert,
+body[data-view="notice"] .map-only,
+body[data-view="notice"] .stage {
+  display: none !important;
+}
+
+/* ── Logo ────────────────────────────────────────────────────────────────── */
+
+.logo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary-900);
+}
+
+.logo-mark {
+  width: 19px;
+  height: 24px;
+}
+
+.logo-word {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.logo-large {
+  gap: 12px;
+}
+
+.logo-large .logo-mark {
+  width: 31px;
+  height: 40px;
+}
+
+.logo-large .logo-word {
+  font-size: 32px;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+
+.bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+}
+
+.badge {
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  background: var(--surface-tag);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-transform: capitalize;
+}
+
+.badge[data-environment="staging"] {
+  background: var(--warning-100);
+}
+
+.field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+select {
+  max-width: 240px;
+  height: 34px;
+  padding: 0 32px 0 14px;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  appearance: none;
+  background: var(--surface-card)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230c0c0c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 13px center;
+  color: var(--text-primary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-standard);
+}
+
+select:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+/* What the map shows now (a place, a route, an error): a pill floating over the top of the map. */
+.status {
+  position: absolute;
+  top: var(--space-3);
+  left: calc(50% + (var(--panel-width) + var(--space-3)) / 2);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: calc(100% - var(--panel-width) - 120px);
+  padding: 4px 4px 4px 16px;
+  border-radius: var(--radius-full);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  transform: translateX(-50%);
+}
+
+.status-text {
+  min-width: 0;
+  padding: 2px 12px 2px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-clear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-left: -8px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--surface-subtle);
+  color: var(--primary-900);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.status-clear:hover {
+  background: var(--primary-200);
+}
+
+.status-clear svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* An error, in full: a strip between the header and the map. */
+.alert {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-bottom: 1px solid #f4b4b0;
+  background: var(--negative-100);
+  color: #8a1d16;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.alert-text {
+  flex: 1;
+  min-width: 0;
+  padding: 3px 0;
+  overflow-wrap: anywhere;
+}
+
+.alert-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.alert-close:hover {
+  background: rgba(138, 29, 22, 0.1);
+}
+
+.alert-close svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* The account sits at the right end of the header. */
+.account {
+  margin-left: auto;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--primary-900);
+  color: var(--text-on-dark);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Labels give way in a narrow header; they stay the controls' accessible names. */
+@media (max-width: 900px) {
+  .field-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ── Account (viewer/auth.js) ────────────────────────────────────────────── */
+
+.account {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ── Popovers: the client picker and the account menu ────────────────────── */
+
+.popover {
+  position: relative;
+  min-width: 0;
+}
+
+.popover-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 240px;
+  height: 34px;
+  padding: 0 12px 0 14px;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-standard);
+}
+
+.popover-trigger:hover {
+  border-color: var(--border-strong);
+}
+
+.popover-trigger[aria-expanded="true"] {
+  border-color: var(--color-active);
+}
+
+.popover-value,
+.account-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-name {
+  max-width: 160px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.account-menu .popover-trigger {
+  padding-left: 3px;
+}
+
+.popover-chevron {
+  flex: none;
+  width: 10px;
+  height: 7px;
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+
+.popover-trigger[aria-expanded="true"] .popover-chevron {
+  transform: rotate(180deg);
+}
+
+.popover-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 10;
+  display: grid;
+  gap: var(--space-2);
+  width: 280px;
+  padding: var(--space-3);
+  border-radius: var(--radius-xl);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-panel);
+}
+
+.popover-search {
+  height: 38px;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.popover-search:focus {
+  border-color: var(--color-active);
+  outline: 0;
+}
+
+.popover-hint {
+  margin: 0;
+  padding: 0 var(--space-2);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.popover-list {
+  max-height: 280px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.popover-option,
+.menu-item {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-primary);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.popover-option:hover,
+.menu-item:hover {
+  background: var(--surface-subtle);
+}
+
+.popover-option[aria-current="true"] {
+  color: var(--color-active);
+  font-weight: 700;
+}
+
+.client-name {
+  max-width: 200px;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu-who {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-1) 10px;
+  min-width: 0;
+}
+
+.menu-name {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.menu-detail {
+  color: var(--text-secondary);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1) 10px;
+}
+
+.menu-label {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.popover-panel hr {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--border-default);
+}
+
+.menu-item {
+  font-weight: 600;
+}
+
+/* ── Map and the floating places card ────────────────────────────────────── */
+
+main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+}
+
+.places {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--panel-width), calc(100% - 2 * var(--space-3)));
+  /* As tall as its rows, up to the map's height: a short search makes a short card. */
+  max-height: min(680px, calc(100% - 2 * var(--space-3)));
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-panel);
+}
+
+.places-head {
+  padding: var(--space-3);
+}
+
+.places-search-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.places-search-row .search {
+  flex: 1;
+  min-width: 0;
+}
+
+.places-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+}
+
+/* Collapsed: only the search field floats over the map. */
+.places[data-collapsed="true"] .places-body {
+  display: none;
+}
+
+.icon-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--surface-subtle);
+  color: var(--primary-900);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-standard);
+}
+
+.icon-button:hover {
+  background: var(--primary-200);
+}
+
+.icon-button:active {
+  transform: scale(0.94);
+}
+
+.icon-button svg {
+  width: 12px;
+  height: 8px;
+  transform: rotate(180deg);
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+
+/* At the bottom of a narrow pane the card opens upward, so the arrows flip. */
+.places[data-collapsed="true"] .icon-button svg {
+  transform: none;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 44px;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  background: var(--surface-card);
+  cursor: text;
+  transition: border-color var(--dur-fast) var(--ease-standard);
+}
+
+.search:focus-within {
+  border-color: var(--color-active);
+}
+
+.search-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--primary-400);
+}
+
+.search:focus-within .search-icon {
+  color: var(--color-active);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text-primary);
+  font-size: 15px;
+}
+
+.search-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.count {
+  margin: 0;
+  padding: 0 var(--space-5);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.place-list {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0 var(--space-2) var(--space-3);
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.place-list li + li {
+  border-top: 1px solid var(--border-default);
+}
+
+.place {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 10px var(--space-2);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.place:hover {
+  background: var(--surface-subtle);
+}
+
+.place:focus-visible {
+  outline-offset: -2px;
+}
+
+.place[aria-current="true"] {
+  background: color-mix(in srgb, var(--secondary-100) 45%, var(--surface-card));
+}
+
+.place-thumb {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--primary-100);
+  color: var(--primary-400);
+}
+
+.place-thumb svg {
+  width: 22px;
+  height: 22px;
+}
+
+.place-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--white);
+}
+
+.place[aria-current="true"] .place-thumb {
+  box-shadow: 0 0 0 2px var(--color-active);
+}
+
+.place-body {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.place-title {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.place[aria-current="true"] .place-title {
+  color: var(--color-active);
+}
+
+.place-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.place-category {
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tag {
+  flex: none;
+  margin-left: auto;
+  padding: 1px 10px;
+  border-radius: var(--radius-full);
+  background: var(--surface-tag);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.place-empty {
+  padding: var(--space-6) var(--space-4);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* In a narrow pane the card sits at the bottom of the map, over less of it. */
+@media (max-width: 640px) {
+  .places {
+    top: auto;
+    max-height: 44%;
+    right: var(--space-2);
+    bottom: var(--space-2);
+    left: var(--space-2);
+    width: auto;
+    border-radius: var(--radius-xl);
+  }
+
+  .places-head {
+    padding: var(--space-2);
+  }
+
+  .places .icon-button svg {
+    transform: none;
+  }
+
+  .places[data-collapsed="true"] .icon-button svg {
+    transform: rotate(180deg);
+  }
+
+  .status {
+    left: 50%;
+    max-width: calc(100% - 96px);
+  }
+
+  .bar {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  select {
+    max-width: none;
+  }
+
+  /* Two rows: the logo with the client and the account; then the map and the floor. */
+  .bar .map-only {
+    order: 2;
+  }
+
+  .bar .map-only:has(#map-select) {
+    flex: 1 1 60%;
+    min-width: 0;
+  }
+
+  .bar .map-only:has(#map-select) select {
+    width: 100%;
+  }
+
+  .account-name {
+    display: none;
+  }
+
+  .client-picker .popover-trigger {
+    max-width: 150px;
+  }
+
+  .popover-panel {
+    max-width: calc(100vw - 24px);
+  }
+}
+
+/* ── Notice, start and sign-in pages ─────────────────────────────────────── */
+
+.notice {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  background: var(--surface-page);
+  text-align: center;
+}
+
+.notice-mark {
+  width: 31px;
+  height: 40px;
+  margin-bottom: var(--space-2);
+  color: var(--primary-900);
+}
+
+.notice h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.notice p {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.starting {
+  display: grid;
+  flex: 1;
+  place-items: center;
+}
+
+.starting-mark {
+  width: 37px;
+  height: 48px;
+  color: var(--primary-900);
+  animation: starting 1.2s var(--ease-standard) infinite alternate;
+}
+
+@keyframes starting {
+  from {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starting-mark {
+    animation: none;
+  }
+}
+
+.sign-in {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: var(--space-5) var(--space-4);
+  overflow-y: auto;
+}
+
+.sign-in-card {
+  display: grid;
+  gap: var(--space-4);
+  width: min(400px, 100%);
+  padding: var(--space-6);
+  border-radius: var(--radius-2xl);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+
+.sign-in-card .logo {
+  justify-self: center;
+  margin-bottom: var(--space-2);
+}
+
+.sign-in-intro {
+  display: grid;
+  gap: var(--space-1);
+  text-align: center;
+}
+
+.sign-in-card h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.sign-in-hint {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.sign-in-or {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.sign-in-or::before,
+.sign-in-or::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.sign-in-form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.sign-in-field {
+  display: grid;
+  gap: var(--space-1);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sign-in-field input {
+  height: 44px;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 400;
+  transition: border-color var(--dur-fast) var(--ease-standard);
+}
+
+.sign-in-field input:focus {
+  border-color: var(--color-active);
+  outline: 0;
+}
+
+.button {
+  height: 44px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-full);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-standard);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.button-primary {
+  margin-top: var(--space-1);
+  border: 0;
+  background: var(--primary-900);
+  color: var(--text-on-dark);
+}
+
+.button-primary:hover:not(:disabled) {
+  background: var(--primary-800);
+}
+
+.button-outline {
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-card);
+  color: var(--text-primary);
+}
+
+.button-outline:hover:not(:disabled) {
+  background: var(--surface-subtle);
+}
+
+.sign-in-error {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--negative-100);
+  color: #8a1d16;
+}
+
+.sign-in-environment {
+  justify-self: center;
+  margin: 0;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  background: var(--warning-100);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* No places card (still loading, or the map failed): the status centers on the whole map. */
+.stage:has(.places[hidden]) .status {
+  left: 50%;
+  max-width: calc(100% - 96px);
+}
+
+/* ── Style switch (MapVX staff) ──────────────────────────────────────────── */
+
+.style-picker .popover-panel {
+  right: auto;
+  left: 0;
+  width: 320px;
+}
+
+.popover-heading {
+  padding: var(--space-2) 10px var(--space-1);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.popover-option .option-label,
+.popover-option .option-detail {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.popover-option .option-detail {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* ── Route ends (as MapVX's web apps draw them) ──────────────────────────── */
+
+.route-pin {
+  position: relative;
+  pointer-events: none;
+}
+
+.route-pin-start {
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 1px 5px rgb(12 12 12 / 40%);
+}
+
+.route-pin-badge {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 10px 10px 10px 0;
+  background: var(--white);
+  box-shadow:
+    0 0 0 2.5px var(--secondary-700),
+    0 3px 8px rgb(12 12 12 / 30%);
+  color: var(--secondary-700);
+}
+
+.route-pin-badge img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.route-pin-badge svg {
+  width: 22px;
+  height: 22px;
+}
+
+.route-pin-label {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 8px);
+  max-width: 160px;
+  overflow: hidden;
+  transform: translateY(-50%);
+  color: var(--text-primary);
+  font-family: "Open Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  text-shadow:
+    -1px -1px 0 var(--white),
+    1px -1px 0 var(--white),
+    -1px 1px 0 var(--white),
+    1px 1px 0 var(--white),
+    0 0 3px var(--white);
+  white-space: nowrap;
+}
+
+.route-pin-end .route-pin-label {
+  color: var(--secondary-700);
+  font-size: 14px;
+}

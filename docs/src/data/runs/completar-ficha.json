@@ -1,0 +1,13 @@
+{
+  "id": "completar-ficha",
+  "tool": "place_get",
+  "arguments": {
+    "place": "d0fdb756-02eb-4473-8288-43248e0f0feb"
+  },
+  "isError": false,
+  "text": "{\"message\":\"8 field(s) wait to be published\",\"link\":\"https://mapvx.app/maps/edit-place/d0fdb756-02eb-4473-8288-43248e0f0feb\",\"id\":\"d0fdb756-02eb-4473-8288-43248e0f0feb\",\"data\":{\"id\":\"d0fdb756-02eb-4473-8288-43248e0f0feb\",\"firebaseId\":\"-P8aoENvWnCSQnlN-2NI\",\"mapId\":\"90cef168-d037-42f3-9c5d-4f94a5496926\",\"clientId\":\"2ff9ee95-400a-4761-94c5-c868ca5d5e2b\",\"revision\":0,\"floors\":[],\"draftFloors\":[{\"id\":\"1c0aea97-ee9e-4916-ac03-c3e00a665ac9\",\"name\":\"Second QA\",\"level\":2}],\"draft\":{\"alias\":\"S-203\",\"visibility\":\"public\",\"categoryId\":\"3380963d-f7fd-4afc-a49c-72740feed239\",\"tags\":[],\"texts\":[{\"type\":\"title\",\"langCode\":\"default\",\"content\":\"Heladería Polar\"},{\"type\":\"description\",\"langCode\":\"default\",\"content\":\"Artisan ice cream, sorbets and milkshakes.\"}],\"lat\":-33.4252794,\"lng\":-70.6175525,\"link\":null,\"openingHours\":null,\"properties\":[{\"key\":{\"en\":\"Phone\",\"es\":\"Teléfono\",\"default\":\"Phone\"},\"text\":{\"default\":\"+56 9 0000 0203\"},\"type\":\"phone\",\"child_properties\":[]}],\"updatedAt\":\"2026-12-11T20:35:00.304Z\"},\"published\":null,\"pendingChanges\":[\"alias\",\"visibility\",\"categoryId\",\"texts\",\"lat\",\"lng\",\"properties\",\"floors\"]}}",
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-11T20:36:00.689Z",
+  "ms": 0
+}

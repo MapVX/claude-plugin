@@ -1,0 +1,14 @@
+{
+  "id": "traducir-mapa",
+  "tool": "map_get",
+  "prompt": "Traduce al español las descripciones de los locales de comida de QA Prod 26-11",
+  "arguments": {
+    "map": "-P7P1F5MpLDnvEsbiuSZ"
+  },
+  "isError": false,
+  "text": "{\"message\":\"Map QA Prod 26-11: 1 maps group(s)\",\"link\":\"https://mapvx.app/maps/sub-places/90cef168-d037-42f3-9c5d-4f94a5496926\",\"id\":\"90cef168-d037-42f3-9c5d-4f94a5496926\",\"data\":{\"id\":\"90cef168-d037-42f3-9c5d-4f94a5496926\",\"firebaseId\":\"-P7P1F5MpLDnvEsbiuSZ\",\"name\":\"QA Prod 26-11\",\"clientId\":\"2ff9ee95-400a-4761-94c5-c868ca5d5e2b\",\"alias\":null,\"visibility\":\"public\",\"mapsGroups\":[{\"id\":\"eb6f4642-75b3-4e0b-afec-36f842fd4cd0\",\"name\":\"QA Prod 26-11 editado\",\"floors\":[{\"id\":\"b65795d7-65a6-4144-aa68-7c2001a33aef\",\"name\":\"Lobby QA\",\"shortName\":\"G\",\"names\":{\"en\":\"Lobby QA\",\"es\":\"Planta baja QA\",\"default\":\"Lobby QA\"},\"level\":1,\"isDefault\":true},{\"id\":\"1c0aea97-ee9e-4916-ac03-c3e00a665ac9\",\"name\":\"Second QA\",\"shortName\":\"S2\",\"names\":{\"en\":\"Second QA\",\"es\":\"Segundo QA\",\"default\":\"Second QA\"},\"level\":2,\"isDefault\":false},{\"id\":\"1979fcb0-3dd5-44c6-8e98-39249dd53148\",\"name\":\"Rooftop QA\",\"shortName\":\"R\",\"names\":{\"en\":\"Rooftop QA\",\"default\":\"Rooftop QA\"},\"level\":3,\"isDefault\":false}],\"languages\":{\"default\":\"en-US\",\"enabled\":[\"en-US\",\"es-CHL\"]},\"zoom\":{\"min\":12,\"max\":21,\"default\":16},\"initialCenter\":{\"lat\":-33.4251512,\"lng\":-70.6174722},\"bounds\":[]}]}}",
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-11T20:36:48.449Z",
+  "ms": 0
+}

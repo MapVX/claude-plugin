@@ -1,0 +1,139 @@
+{
+  "id": "uso-recorridos",
+  "tool": "viewer_metrics",
+  "prompt": "¿Qué caminos recorren los visitantes? ¿Desde dónde y hacia dónde?",
+  "arguments": {},
+  "isError": false,
+  "text": "{\"report\":\"routes\",\"client\":\"Mapa de ejemplo\",\"from\":\"2026-09-01\",\"to\":\"2026-11-30\",\"parts\":{\"routesSummary\":{\"range\":{\"from\":\"2026-09-01\",\"to\":\"2026-11-30\"},\"total\":1018,\"accessible\":143,\"accessibleShare\":0.14047151277013753,\"qrShare\":0.07,\"distanceAvgM\":164,\"byProduct\":[{\"product\":\"totem\",\"routes\":600},{\"product\":\"mobile_web\",\"routes\":346},{\"product\":\"iframe\",\"routes\":72}],\"byOrigin\":[{\"origin\":\"Totem\",\"routes\":600},{\"origin\":\"Web\",\"routes\":365},{\"origin\":\"QR\",\"routes\":53}]},\"topRoutes\":{\"range\":{\"from\":\"2026-09-01\",\"to\":\"2026-11-30\"},\"items\":[{\"destination\":\"Baños\",\"origin\":\"Totem\",\"originId\":\"-EjTotemNorte01\",\"originName\":\"Tótem Acceso Norte\",\"count\":96},{\"destination\":\"Patio de comidas\",\"origin\":\"Totem\",\"originId\":\"-EjTotemNorte01\",\"originName\":\"Tótem Acceso Norte\",\"count\":81},{\"destination\":\"Estacionamiento\",\"origin\":\"Web\",\"originId\":\"-EjWeb\",\"originName\":\"Web\",\"count\":64},{\"destination\":\"Farmacia\",\"origin\":\"Totem\",\"originId\":\"-EjTotemSur02\",\"originName\":\"Tótem Acceso Sur\",\"count\":47},{\"destination\":\"Baños\",\"origin\":\"Totem\",\"originId\":\"-EjTotemSur02\",\"originName\":\"Tótem Acceso Sur\",\"count\":44},{\"destination\":\"Cajero\",\"origin\":\"Web\",\"originId\":\"-EjWeb\",\"originName\":\"Web\",\"count\":31},{\"destination\":\"Ascensor\",\"origin\":\"Totem\",\"originId\":\"-EjTotemNorte01\",\"originName\":\"Tótem Acceso Norte\",\"count\":28},{\"destination\":\"Informaciones\",\"origin\":\"QR\",\"originId\":\"-EjQrHall\",\"originName\":\"QR Hall central\",\"count\":22},{\"destination\":\"Salida\",\"origin\":\"Totem\",\"originId\":\"-EjTotemSur02\",\"originName\":\"Tótem Acceso Sur\",\"count\":19},{\"destination\":\"Cafetería\",\"origin\":\"Web\",\"originId\":\"-EjWeb\",\"originName\":\"Web\",\"count\":15}]}},\"errors\":{}}",
+  "structuredContent": {
+    "report": "routes",
+    "client": "Mapa de ejemplo",
+    "from": "2026-09-01",
+    "to": "2026-11-30",
+    "parts": {
+      "routesSummary": {
+        "range": {
+          "from": "2026-09-01",
+          "to": "2026-11-30"
+        },
+        "total": 1018,
+        "accessible": 143,
+        "accessibleShare": 0.14047151277013753,
+        "qrShare": 0.07,
+        "distanceAvgM": 164,
+        "byProduct": [
+          {
+            "product": "totem",
+            "routes": 600
+          },
+          {
+            "product": "mobile_web",
+            "routes": 346
+          },
+          {
+            "product": "iframe",
+            "routes": 72
+          }
+        ],
+        "byOrigin": [
+          {
+            "origin": "Totem",
+            "routes": 600
+          },
+          {
+            "origin": "Web",
+            "routes": 365
+          },
+          {
+            "origin": "QR",
+            "routes": 53
+          }
+        ]
+      },
+      "topRoutes": {
+        "range": {
+          "from": "2026-09-01",
+          "to": "2026-11-30"
+        },
+        "items": [
+          {
+            "destination": "Baños",
+            "origin": "Totem",
+            "originId": "-EjTotemNorte01",
+            "originName": "Tótem Acceso Norte",
+            "count": 96
+          },
+          {
+            "destination": "Patio de comidas",
+            "origin": "Totem",
+            "originId": "-EjTotemNorte01",
+            "originName": "Tótem Acceso Norte",
+            "count": 81
+          },
+          {
+            "destination": "Estacionamiento",
+            "origin": "Web",
+            "originId": "-EjWeb",
+            "originName": "Web",
+            "count": 64
+          },
+          {
+            "destination": "Farmacia",
+            "origin": "Totem",
+            "originId": "-EjTotemSur02",
+            "originName": "Tótem Acceso Sur",
+            "count": 47
+          },
+          {
+            "destination": "Baños",
+            "origin": "Totem",
+            "originId": "-EjTotemSur02",
+            "originName": "Tótem Acceso Sur",
+            "count": 44
+          },
+          {
+            "destination": "Cajero",
+            "origin": "Web",
+            "originId": "-EjWeb",
+            "originName": "Web",
+            "count": 31
+          },
+          {
+            "destination": "Ascensor",
+            "origin": "Totem",
+            "originId": "-EjTotemNorte01",
+            "originName": "Tótem Acceso Norte",
+            "count": 28
+          },
+          {
+            "destination": "Informaciones",
+            "origin": "QR",
+            "originId": "-EjQrHall",
+            "originName": "QR Hall central",
+            "count": 22
+          },
+          {
+            "destination": "Salida",
+            "origin": "Totem",
+            "originId": "-EjTotemSur02",
+            "originName": "Tótem Acceso Sur",
+            "count": 19
+          },
+          {
+            "destination": "Cafetería",
+            "origin": "Web",
+            "originId": "-EjWeb",
+            "originName": "Web",
+            "count": 15
+          }
+        ]
+      }
+    },
+    "errors": {}
+  },
+  "images": 0,
+  "widget": true,
+  "calledAt": "2026-12-04T18:58:59.289Z",
+  "ms": 0,
+  "example": true
+}

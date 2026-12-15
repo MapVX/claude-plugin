@@ -1,0 +1,14 @@
+{
+  "name": "mapvx",
+  "owner": {
+    "name": "MapVX"
+  },
+  "description": "MapVX plugins for Claude Code.",
+  "plugins": [
+    {
+      "name": "mapvx",
+      "source": "./plugin",
+      "description": "Show MapVX maps and places on a real map next to the conversation, audit a map's content, show routes, show usage metrics, and get help with the MapVX web SDK."
+    }
+  ]
+}

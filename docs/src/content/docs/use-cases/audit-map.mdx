@@ -1,0 +1,92 @@
+---
+title: Audita tu mapa antes de un evento
+description: "Revisar que cada lugar de un mapa se dibuje y tenga categoría, logo, descripción y horario, con los hallazgos en el viewer y sin cambiar nada."
+---
+
+import { Aside, CardGrid, LinkCard, Tabs, TabItem } from "@astrojs/starlight/components"
+import Chat from "../../../components/chat/Chat.astro"
+import User from "../../../components/chat/User.astro"
+import Claude from "../../../components/chat/Claude.astro"
+import Action from "../../../components/chat/Action.astro"
+
+Antes de un evento o de una apertura, alguien tiene que revisar que el mapa esté completo: que cada
+stand se dibuje, que tenga su categoría, su logo y su descripción, y que no haya lugares repetidos.
+Hacerlo a mano en el portal toma horas en un mapa grande. Con el plugin, Claude recorre todos los
+lugares del mapa publicado, cuenta lo que falta, te lo resume por gravedad y te lo muestra en el
+viewer, hallazgo por hallazgo. No cambia nada: los arreglos se hacen después, como borradores con el
+conector o en el portal.
+
+<Aside type="note">
+  Los hallazgos de una auditoría son del dueño del mapa, así que esta página usa **datos
+  inventados** para un «Mapa de ejemplo». Tienen la misma forma que una respuesta real.
+</Aside>
+
+<Chat>
+  <User>Audita el Mapa de ejemplo antes del evento</User>
+  <Action run="operaciones-lugares" />
+  <Action run="operaciones-formas" />
+  <Claude>
+    **Hallazgos por revisar en el Mapa de ejemplo** (contenido publicado, 4 de diciembre de 2026):
+
+    El mapa tiene 248 lugares: 226 visibles y 22 ocultos, en dos pisos. 194 de los visibles se
+    dibujan como área. De los 32 que son un punto, 25 lo son por diseño (accesos, ascensores,
+    escaleras, baños y cajeros). **Los otros 7 son locales sin forma**: cuatro en el Piso 1 y tres
+    en el Piso 2.
+
+    Hay dos «Café Aurora» con el mismo nombre y la misma posición (L-114 y L-115). Puede ser un
+    local que ocupa dos espacios o un duplicado.
+
+    ¿Te los muestro en el viewer, piso por piso?
+  </Claude>
+</Chat>
+
+## Qué revisa
+
+La auditoría ordena los hallazgos en tres niveles, para que empieces por lo que más se nota en el
+mapa. Cada hallazgo viene con los códigos de los lugares, para encontrarlos en el portal.
+
+<Tabs>
+  <TabItem label="Alta">
+    Lugares visibles **sin posición** (no se pueden encuadrar, marcar ni usar en una ruta), **sin
+    forma** (el mapa no dibuja su área, así que no se pueden colorear ni tocar) y **sin categoría**.
+    Los accesos, ascensores, escaleras, cajeros y otros lugares que son un punto por diseño no
+    cuentan como «sin forma».
+  </TabItem>
+  <TabItem label="Media">
+    El **mismo nombre dos veces en un piso** (solo en tiendas, restaurantes y servicios: los baños y
+    los cajeros se repiten a propósito), el **mismo código** en varios lugares, lugares **sin piso**
+    o en un piso que el mapa no tiene, y **pisos sin lugares** visibles.
+  </TabItem>
+  <TabItem label="Baja">
+    Categorías usadas por un solo lugar o que parecen la misma («Cafetería» y «Café»), nombres con
+    espacios de más, en mayúsculas o con texto de prueba, y la **completitud** de las fichas: cuántas
+    tiendas no tienen logo, descripción u horario.
+  </TabItem>
+</Tabs>
+
+## Del hallazgo al arreglo
+
+Pídele a Claude que te muestre un hallazgo en el viewer («muéstrame los lugares sin categoría») y
+los destaca, piso por piso. Para los lugares que tienen posición pero no forma, pone pines. Cuando
+decidas qué arreglar, el arreglo es un borrador: con el [conector](/get-started/connector/) autorizado,
+Claude puede preparar los cambios de contenido (una categoría, una descripción) y pedir su
+publicación, que una persona aprueba en el portal. Las formas que faltan se dibujan en el editor de
+mapas, o con el [mapeo con IA](/use-cases/map-a-floor/).
+
+<Aside type="caution" title="Hallazgos, no hechos">
+  Una auditoría lee el mapa publicado en un momento dado, y algunos hallazgos son decisiones del
+  dueño del mapa (dos stands de una misma marca, un piso técnico vacío). Si eres del staff de MapVX,
+  los hallazgos son internos hasta que alguien de MapVX los revise: preséntalos como algo por
+  revisar, no como hechos sobre el recinto del cliente.
+</Aside>
+
+Para un mapa con varios pisos, la revisión de formas toma alrededor de un segundo por piso, con el
+viewer a la vista. En mapas muy grandes, Claude puede delegar la auditoría a su [agente experto en
+mapas](/reference/agent/), para que la conversación principal no se llene de listas de lugares.
+
+## Sigue con
+
+<CardGrid>
+  <LinkCard title="Mapea un piso con IA" description="Dibuja los espacios que faltan desde el plano." href="/use-cases/map-a-floor/" />
+  <LinkCard title="Cómo audita Claude" description="La skill map-audit, con cada regla y sus falsos positivos." href="/reference/skills/map-audit/" />
+</CardGrid>

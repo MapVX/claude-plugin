@@ -1,0 +1,32 @@
+{
+  "id": "campanas-activar",
+  "tool": "campaign_activate_request",
+  "prompt": "Actívala en los dos kioscos de la entrada norte",
+  "arguments": {
+    "campaign": "6f1d2c3a-9b8e-4a7d-b2c1-0e5f4a3b2c1d",
+    "group": "1b2c3d4e-5f60-4718-8a9b-0c1d2e3f4a5b",
+    "totems": [
+      "9e8d7c6b-5a49-4382-a1b0-c9d8e7f6a5b4",
+      "8d7c6b5a-4938-4271-b0a9-c8d7e6f5a4b3"
+    ]
+  },
+  "isError": false,
+  "text": "{\"message\":\"Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).\",\"link\":\"https://api-portal.mapvx.app/admin/approvals/c0ffee00-4b1d-4c2e-8f3a-5d6e7f8a9b0c\",\"id\":\"c0ffee00-4b1d-4c2e-8f3a-5d6e7f8a9b0c\",\"data\":{\"id\":\"c0ffee00-4b1d-4c2e-8f3a-5d6e7f8a9b0c\",\"kind\":\"campaign.activate\",\"summary\":\"Activate the campaign \\\"Temporada de verano\\\" on 2 totem(s)\",\"status\":\"pending\",\"expiresAt\":\"2026-12-11T19:00:00.000Z\"}}",
+  "structuredContent": {
+    "message": "Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).",
+    "link": "https://api-portal.mapvx.app/admin/approvals/c0ffee00-4b1d-4c2e-8f3a-5d6e7f8a9b0c",
+    "id": "c0ffee00-4b1d-4c2e-8f3a-5d6e7f8a9b0c",
+    "data": {
+      "id": "c0ffee00-4b1d-4c2e-8f3a-5d6e7f8a9b0c",
+      "kind": "campaign.activate",
+      "summary": "Activate the campaign \"Temporada de verano\" on 2 totem(s)",
+      "status": "pending",
+      "expiresAt": "2026-12-11T19:00:00.000Z"
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-04T19:00:00.000Z",
+  "ms": 0,
+  "example": true
+}

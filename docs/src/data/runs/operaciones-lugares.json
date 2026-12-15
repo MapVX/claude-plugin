@@ -1,0 +1,215 @@
+{
+  "id": "operaciones-lugares",
+  "tool": "sdk_map_places",
+  "prompt": "Audita el Mapa de ejemplo antes del evento",
+  "arguments": {
+    "map": "-OejemploMapa00001",
+    "limit": 20
+  },
+  "isError": false,
+  "text": "{\"map\":{\"id\":\"-OejemploMapa00001\",\"title\":\"Mapa de ejemplo\",\"shown\":true},\"summary\":{\"total\":248,\"hidden\":22,\"matching\":226,\"byFloor\":{\"Piso 1\":128,\"Piso 2\":98},\"byCategory\":{\"Tienda\":171,\"Restaurante\":22,\"Servicios\":8,\"Acceso\":4,\"Ascensor\":4,\"Escalera\":6,\"Baño público\":6,\"Cajero automático\":5}},\"offset\":0,\"returned\":20,\"places\":[{\"id\":\"-OejemploLugar00001\",\"code\":\"L-114\",\"title\":\"Café Aurora\",\"category\":\"Restaurante\",\"floors\":[\"Piso 1\"],\"position\":{\"lat\":-33.45012,\"lng\":-70.65031},\"generalCategory\":\"shopping\",\"hidden\":false,\"visibility\":\"public\",\"hasDescription\":false,\"hasLogo\":false,\"images\":0,\"hasOpeningHours\":false,\"tags\":[]},{\"id\":\"-OejemploLugar00002\",\"code\":\"L-115\",\"title\":\"Café Aurora\",\"category\":\"Restaurante\",\"floors\":[\"Piso 1\"],\"position\":{\"lat\":-33.45012,\"lng\":-70.65031},\"generalCategory\":\"shopping\",\"hidden\":false,\"visibility\":\"public\",\"hasDescription\":false,\"hasLogo\":false,\"images\":0,\"hasOpeningHours\":false,\"tags\":[]},{\"id\":\"-OejemploLugar00003\",\"code\":\"L-121\",\"title\":\"Librería Faro\",\"category\":\"Tienda\",\"floors\":[\"Piso 1\"],\"position\":{\"lat\":-33.45027,\"lng\":-70.65044},\"generalCategory\":\"shopping\",\"hidden\":false,\"visibility\":\"public\",\"hasDescription\":true,\"hasLogo\":true,\"images\":1,\"hasOpeningHours\":false,\"tags\":[]},{\"id\":\"-OejemploLugar00004\",\"code\":\"L-130\",\"title\":\"Zapatería Andes\",\"category\":\"Tienda\",\"floors\":[\"Piso 1\"],\"position\":{\"lat\":-33.45034,\"lng\":-70.65052},\"generalCategory\":\"shopping\",\"hidden\":false,\"visibility\":\"public\",\"hasDescription\":true,\"hasLogo\":false,\"images\":0,\"hasOpeningHours\":true,\"tags\":[]},{\"id\":\"-OejemploLugar00005\",\"code\":\"L-207\",\"title\":\"Óptica Central\",\"category\":\"Tienda\",\"floors\":[\"Piso 2\"],\"position\":{\"lat\":-33.45018,\"lng\":-70.65037},\"generalCategory\":\"shopping\",\"hidden\":false,\"visibility\":\"public\",\"hasDescription\":true,\"hasLogo\":true,\"images\":1,\"hasOpeningHours\":true,\"tags\":[]},{\"id\":\"-OejemploLugar00006\",\"code\":\"L-212\",\"title\":\"Juguetería Luna\",\"category\":\"Tienda\",\"floors\":[\"Piso 2\"],\"position\":{\"lat\":-33.45022,\"lng\":-70.65048},\"generalCategory\":\"shopping\",\"hidden\":false,\"visibility\":\"public\",\"hasDescription\":false,\"hasLogo\":true,\"images\":1,\"hasOpeningHours\":false,\"tags\":[]},{\"id\":\"-OejemploLugar00007\",\"code\":\"L-219\",\"title\":\"Heladería Polar\",\"category\":\"Restaurante\",\"floors\":[\"Piso 2\"],\"position\":{\"lat\":-33.45031,\"lng\":-70.6504},\"generalCategory\":\"shopping\",\"hidden\":false,\"visibility\":\"public\",\"hasDescription\":true,\"hasLogo\":true,\"images\":1,\"hasOpeningHours\":true,\"tags\":[]},{\"id\":\"-OejemploLugar00008\",\"code\":\"L-101\",\"title\":\"Farmacia Norte\",\"category\":\"Tienda\",\"floors\":[\"Piso 1\"],\"position\":{\"lat\":-33.45008,\"lng\":-70.65022},\"generalCategory\":\"shopping\",\"hidden\":false,\"visibility\":\"public\",\"hasDescription\":true,\"hasLogo\":true,\"images\":1,\"hasOpeningHours\":true,\"tags\":[]}]}",
+  "structuredContent": {
+    "map": {
+      "id": "-OejemploMapa00001",
+      "title": "Mapa de ejemplo",
+      "shown": true
+    },
+    "summary": {
+      "total": 248,
+      "hidden": 22,
+      "matching": 226,
+      "byFloor": {
+        "Piso 1": 128,
+        "Piso 2": 98
+      },
+      "byCategory": {
+        "Tienda": 171,
+        "Restaurante": 22,
+        "Servicios": 8,
+        "Acceso": 4,
+        "Ascensor": 4,
+        "Escalera": 6,
+        "Baño público": 6,
+        "Cajero automático": 5
+      }
+    },
+    "offset": 0,
+    "returned": 20,
+    "places": [
+      {
+        "id": "-OejemploLugar00001",
+        "code": "L-114",
+        "title": "Café Aurora",
+        "category": "Restaurante",
+        "floors": [
+          "Piso 1"
+        ],
+        "position": {
+          "lat": -33.45012,
+          "lng": -70.65031
+        },
+        "generalCategory": "shopping",
+        "hidden": false,
+        "visibility": "public",
+        "hasDescription": false,
+        "hasLogo": false,
+        "images": 0,
+        "hasOpeningHours": false,
+        "tags": []
+      },
+      {
+        "id": "-OejemploLugar00002",
+        "code": "L-115",
+        "title": "Café Aurora",
+        "category": "Restaurante",
+        "floors": [
+          "Piso 1"
+        ],
+        "position": {
+          "lat": -33.45012,
+          "lng": -70.65031
+        },
+        "generalCategory": "shopping",
+        "hidden": false,
+        "visibility": "public",
+        "hasDescription": false,
+        "hasLogo": false,
+        "images": 0,
+        "hasOpeningHours": false,
+        "tags": []
+      },
+      {
+        "id": "-OejemploLugar00003",
+        "code": "L-121",
+        "title": "Librería Faro",
+        "category": "Tienda",
+        "floors": [
+          "Piso 1"
+        ],
+        "position": {
+          "lat": -33.45027,
+          "lng": -70.65044
+        },
+        "generalCategory": "shopping",
+        "hidden": false,
+        "visibility": "public",
+        "hasDescription": true,
+        "hasLogo": true,
+        "images": 1,
+        "hasOpeningHours": false,
+        "tags": []
+      },
+      {
+        "id": "-OejemploLugar00004",
+        "code": "L-130",
+        "title": "Zapatería Andes",
+        "category": "Tienda",
+        "floors": [
+          "Piso 1"
+        ],
+        "position": {
+          "lat": -33.45034,
+          "lng": -70.65052
+        },
+        "generalCategory": "shopping",
+        "hidden": false,
+        "visibility": "public",
+        "hasDescription": true,
+        "hasLogo": false,
+        "images": 0,
+        "hasOpeningHours": true,
+        "tags": []
+      },
+      {
+        "id": "-OejemploLugar00005",
+        "code": "L-207",
+        "title": "Óptica Central",
+        "category": "Tienda",
+        "floors": [
+          "Piso 2"
+        ],
+        "position": {
+          "lat": -33.45018,
+          "lng": -70.65037
+        },
+        "generalCategory": "shopping",
+        "hidden": false,
+        "visibility": "public",
+        "hasDescription": true,
+        "hasLogo": true,
+        "images": 1,
+        "hasOpeningHours": true,
+        "tags": []
+      },
+      {
+        "id": "-OejemploLugar00006",
+        "code": "L-212",
+        "title": "Juguetería Luna",
+        "category": "Tienda",
+        "floors": [
+          "Piso 2"
+        ],
+        "position": {
+          "lat": -33.45022,
+          "lng": -70.65048
+        },
+        "generalCategory": "shopping",
+        "hidden": false,
+        "visibility": "public",
+        "hasDescription": false,
+        "hasLogo": true,
+        "images": 1,
+        "hasOpeningHours": false,
+        "tags": []
+      },
+      {
+        "id": "-OejemploLugar00007",
+        "code": "L-219",
+        "title": "Heladería Polar",
+        "category": "Restaurante",
+        "floors": [
+          "Piso 2"
+        ],
+        "position": {
+          "lat": -33.45031,
+          "lng": -70.6504
+        },
+        "generalCategory": "shopping",
+        "hidden": false,
+        "visibility": "public",
+        "hasDescription": true,
+        "hasLogo": true,
+        "images": 1,
+        "hasOpeningHours": true,
+        "tags": []
+      },
+      {
+        "id": "-OejemploLugar00008",
+        "code": "L-101",
+        "title": "Farmacia Norte",
+        "category": "Tienda",
+        "floors": [
+          "Piso 1"
+        ],
+        "position": {
+          "lat": -33.45008,
+          "lng": -70.65022
+        },
+        "generalCategory": "shopping",
+        "hidden": false,
+        "visibility": "public",
+        "hasDescription": true,
+        "hasLogo": true,
+        "images": 1,
+        "hasOpeningHours": true,
+        "tags": []
+      }
+    ]
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-04T18:42:01.902Z",
+  "ms": 36,
+  "excerpt": true,
+  "example": true
+}

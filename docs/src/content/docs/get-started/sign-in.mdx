@@ -1,0 +1,86 @@
+---
+title: Iniciar sesión en el viewer
+description: El viewer de MapVX muestra los mapas de tus clientes con tu cuenta del portal. La sesión la inicias tú, en el viewer, nunca en el chat.
+---
+
+import { Aside, LinkCard, Steps, Tabs, TabItem } from "@astrojs/starlight/components"
+import Shot from "../../../components/Shot.astro"
+import signIn from "../../../assets/capturas/viewer-inicio-sesion.jpg"
+import Terminal from "../../../components/Terminal.astro"
+
+El viewer es una página local (`http://localhost:47821/`) que dibuja los mapas de MapVX con el SDK
+web. Muestra lo que **tu cuenta del portal de MapVX** puede ver: los mapas de tus clientes, con su
+contenido publicado. No usa api keys. Inicias sesión una vez, en la página del viewer, y el navegador
+la recuerda para las sesiones siguientes.
+
+<Aside type="danger" title="La sesión la inicias tú">
+  Inicia sesión en la página del viewer, nunca en el chat. Claude no te va a pedir tu contraseña, un
+  token ni una api key. Si alguna vez te los pide, no los escribas: las [reglas de
+  uso](/guides/security/) se lo prohíben.
+</Aside>
+
+## Cómo
+
+<Steps>
+
+1. Pídele un mapa a Claude o escribe `/mapvx`. Claude arranca el viewer en tu máquina y obtiene su
+   dirección.
+
+2. Abre el viewer. En la **app de escritorio**, Claude lo abre por ti en el Browser pane, al lado de
+   la conversación. En la **terminal**, Claude te da el enlace para que lo abras en el navegador de
+   la misma máquina.
+
+3. Inicia sesión con tu cuenta del portal: con **Google**, o con **correo y contraseña**. Es el mismo
+   inicio de sesión que el portal de MapVX del ambiente elegido (producción, por defecto).
+
+4. Si trabajas con varios clientes, elige uno con el botón de cliente del encabezado. El viewer
+   recuerda tu elección por ambiente.
+
+</Steps>
+
+<Shot src={signIn} alt="La pantalla de inicio de sesión del viewer: botón Continue with Google, o correo y contraseña" caption="El viewer, antes de iniciar sesión." width={400} />
+
+En la terminal, lo primero que ves es el enlace del viewer. Esta es una respuesta real, con la
+launch key del final del enlace reemplazada por puntos suspensivos:
+
+<Terminal log="terminal-primer-mapa" title="claude -p en la terminal" />
+
+## El enlace del viewer es personal
+
+El enlace termina en `#k=…`. Es la **launch key**: un valor al azar que se crea cada vez que arranca
+el viewer, es decir, en cada sesión de Claude Code. Sin ella, ningún otro sitio ni programa de tu
+máquina puede mover el viewer. El navegador nunca la envía a un servidor, porque va después del
+`#`, y el viewer la quita de la barra de direcciones apenas la lee.
+
+Por eso el enlace no se comparte. No lo pegues en tickets, commits, documentos ni mensajes: quien lo
+tenga podría mover tu viewer mientras esté abierto. Un enlace de una sesión anterior deja de servir,
+así que si lo necesitas otra vez, pídele uno nuevo a Claude.
+
+## Qué guarda y qué no
+
+La sesión queda guardada en el navegador, para la dirección exacta del viewer. Si cambias el
+[puerto](/reference/configuration/), la dirección cambia y tienes que volver a iniciar sesión. El
+token de tu cuenta se queda en la página: el viewer no lo registra en ningún log y no lo
+envía al servidor local del plugin ni a Claude. Lo que Claude recibe son los resultados (mapas,
+lugares, rutas), nunca la credencial.
+
+Para cerrar la sesión, abre el menú de la cuenta, bajo tu nombre en el encabezado del viewer. Si un
+administrador fijó tu contraseña, el viewer te pide cambiarla primero en el portal.
+
+## Qué ves según tu cuenta
+
+<Tabs>
+  <TabItem label="Cuenta de un cliente">
+    Ves los mapas de los clientes a los que tu cuenta tiene acceso en el portal, con su contenido
+    publicado. Las métricas de uso aparecen si tu cliente tiene la analítica activa. Si el portal
+    no te deja hacer algo, el viewer tampoco: un 403 es una respuesta, no un error del plugin.
+  </TabItem>
+  <TabItem label="Staff de MapVX">
+    Las cuentas con los roles *MapVX Admin* o *MapVX View* pueden buscar cualquier cliente con el
+    botón de cliente y tienen un selector de estilo de mapa en el encabezado. Son también las únicas
+    que ven la personalización de kioscos. Las [reglas para el
+    staff](/guides/security/#staff-de-mapvx) piden abrir solo lo que la tarea necesita.
+  </TabItem>
+</Tabs>
+
+<LinkCard title="Siguiente: autoriza el conector" description="Para guardar borradores y pedir publicaciones." href="/get-started/connector/" />

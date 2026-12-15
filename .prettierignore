@@ -1,0 +1,23 @@
+# Built and vendored files: committed on purpose, never formatted by hand.
+plugin/dist/
+plugin/viewer/vendor/
+plugin/THIRD_PARTY_NOTICES.md
+widget/generated.js
+plugin/.claude-plugin/types/
+
+# Written by semantic-release and npm.
+CHANGELOG.md
+package-lock.json
+
+node_modules/
+coverage/
+.scannerwork/
+.claude/
+
+# The documentation site: its build, its dependencies and the generated reference. Its sources
+# (Astro and MDX) are checked by its own build (astro check).
+docs/node_modules/
+docs/dist/
+docs/.astro/
+docs/src/
+docs/package-lock.json

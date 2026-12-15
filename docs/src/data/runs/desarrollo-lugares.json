@@ -1,0 +1,73 @@
+{
+  "id": "desarrollo-lugares",
+  "tool": "sdk_map_places",
+  "prompt": "Voy a integrar el mapa de ETM Day en nuestra app de React. ¿Qué lugares tiene y con qué ids?",
+  "arguments": {
+    "map": "-O8b2HffXkbfjbZEObLh",
+    "limit": 5
+  },
+  "isError": false,
+  "text": "{\"map\":{\"id\":\"-O8b2HffXkbfjbZEObLh\",\"title\":\"ETM Day!\",\"shown\":true},\"summary\":{\"total\":1192,\"hidden\":182,\"matching\":1010,\"byFloor\":{\"Nivel General\":1010},\"byCategory\":{\"Stand\":942,\"Acceso\":3,\"Punto de interés\":4,\"Carrito de comida\":14,\"Baño público\":5,\"Evento\":28,\"Servicios\":1,\"Plaza\":1,\"Espacio de trabajo compartido\":1,\"Estacionamiento\":1,\"Patio de comidas\":3,\"Salón\":1,\"Sala de emergencia\":4,\"Servicio al Cliente\":1,\"Startup de tecnología\":1}},\"offset\":0,\"returned\":5,\"places\":[{\"id\":\"-P6AVr8oIL4g-btSeHp3\",\"code\":\"ALI15\",\"title\":\"100% Nuestro - Unimarc\",\"category\":\"Stand\",\"floors\":[\"Nivel General\"],\"position\":{\"lat\":-33.40562972511769,\"lng\":-70.60179213949115},\"generalCategory\":\"art_entertainment\",\"hidden\":false,\"visibility\":\"public\",\"hasDescription\":false,\"hasLogo\":false,\"images\":0,\"hasOpeningHours\":false,\"tags\":[]}]}",
+  "structuredContent": {
+    "map": {
+      "id": "-O8b2HffXkbfjbZEObLh",
+      "title": "ETM Day!",
+      "shown": true
+    },
+    "summary": {
+      "total": 1192,
+      "hidden": 182,
+      "matching": 1010,
+      "byFloor": {
+        "Nivel General": 1010
+      },
+      "byCategory": {
+        "Stand": 942,
+        "Acceso": 3,
+        "Punto de interés": 4,
+        "Carrito de comida": 14,
+        "Baño público": 5,
+        "Evento": 28,
+        "Servicios": 1,
+        "Plaza": 1,
+        "Espacio de trabajo compartido": 1,
+        "Estacionamiento": 1,
+        "Patio de comidas": 3,
+        "Salón": 1,
+        "Sala de emergencia": 4,
+        "Servicio al Cliente": 1,
+        "Startup de tecnología": 1
+      }
+    },
+    "offset": 0,
+    "returned": 5,
+    "places": [
+      {
+        "id": "-P6AVr8oIL4g-btSeHp3",
+        "code": "ALI15",
+        "title": "100% Nuestro - Unimarc",
+        "category": "Stand",
+        "floors": [
+          "Nivel General"
+        ],
+        "position": {
+          "lat": -33.40562972511769,
+          "lng": -70.60179213949115
+        },
+        "generalCategory": "art_entertainment",
+        "hidden": false,
+        "visibility": "public",
+        "hasDescription": false,
+        "hasLogo": false,
+        "images": 0,
+        "hasOpeningHours": false,
+        "tags": []
+      }
+    ]
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-04T18:37:40.843Z",
+  "ms": 14,
+  "excerpt": true
+}

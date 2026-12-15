@@ -1,0 +1,20 @@
+{
+  "id": "traducir-guardar",
+  "tool": "place_set_translations",
+  "arguments": {
+    "place": "811e8faf-0dda-42d9-b179-8e7e45942bd7",
+    "revision": 0,
+    "translations": [
+      {
+        "language": "es-CHL",
+        "description": "Sushi, poke bowls y cocina caliente japonesa."
+      }
+    ]
+  },
+  "isError": false,
+  "text": "{\"message\":\"Draft texts set in es-CHL. Changes the draft only: visitors and totems see nothing until a person publishes the place in the MapVX portal (the link in the answer).\",\"link\":\"https://mapvx.app/maps/edit-store/811e8faf-0dda-42d9-b179-8e7e45942bd7\",\"id\":\"811e8faf-0dda-42d9-b179-8e7e45942bd7\",\"data\":{\"revision\":1}}",
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-11T20:36:48.519Z",
+  "ms": 0
+}

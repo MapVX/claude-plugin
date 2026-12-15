@@ -1,0 +1,135 @@
+---
+title: Mapea un piso con IA
+description: "Dibujar los espacios, puertas y rutas de un piso a partir de su plano, en el borrador del editor de mapas, con vista previa y sin guardar sin tu sí."
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
+import Chat from "../../../components/chat/Chat.astro"
+import User from "../../../components/chat/User.astro"
+import Claude from "../../../components/chat/Claude.astro"
+import Action from "../../../components/chat/Action.astro"
+import Shot from "../../../components/Shot.astro"
+import plan from "../../../assets/capturas/mapeo-plano.jpg"
+import preview from "../../../assets/capturas/mapeo-vista-previa.jpg"
+import chat from "../../../assets/capturas/mapeo-chat.jpg"
+import saved from "../../../assets/capturas/mapeo-guardado.jpg"
+
+Dibujar un piso en el editor de mapas, sala por sala, puerta por puerta, es la parte más lenta de
+publicar un mapa. Con el plugin, Claude lo hace a partir del plano: lo lee, propone los espacios, las
+puertas y la red de rutas, y te los muestra en naranja sobre el mapa. Tú corriges en la
+conversación lo que haga falta. Solo cuando dices que sí, lo guarda en el **borrador** del editor
+del portal, donde tu equipo lo revisa antes de publicarlo.
+
+<Aside type="note" title="Antes de empezar">
+  Necesitas el [conector](/get-started/connector/) autorizado y el plano del piso subido y posicionado en
+  el editor del portal: Claude necesita la latitud y la longitud de cada esquina, y las saca de la
+  posición del plano.
+</Aside>
+
+<Aside type="note" title="Un plano inventado">
+  Este ejemplo se hizo sobre un mapa interno de MapVX, con un plano inventado que se cargó solo en
+  el viewer para las capturas. El borrador se descartó al terminar.
+</Aside>
+
+## 1. Abre el borrador y lee el plano
+
+Claude abre el borrador del piso en el viewer y lee el plano con una grilla en píxeles, para ubicar
+cada esquina. Antes de proponer nada, te cuenta qué ve.
+
+<Chat>
+  <User>Mapea el Piso 8 de la oficina a partir del plano</User>
+  <Action run="mapeo-borrador" />
+  <Action run="mapeo-plano" />
+  <Claude>
+    El borrador del *Piso 8* está vacío y su plano está posicionado. En el plano leo ocho espacios
+    y un pasillo con la entrada en un extremo: Sala Andes, Sala Pacífico, Cocina, Baño, Bodega,
+    Recepción, Oficina abierta y Sala Atacama.
+  </Claude>
+</Chat>
+
+<Shot src={plan} alt="Plano de una oficina con una grilla roja numerada en píxeles: cinco salas arriba, un pasillo al centro y tres espacios abajo" caption="El plano como lo ve Claude, con la grilla en píxeles." />
+
+## 2. Revisa la vista previa
+
+Claude dibuja su propuesta en naranja y la revisa con las mismas reglas que el editor: avisa si dos
+espacios se pisan o si a la entrada de un local le falta su lugar. Te dice cuántos elementos de cada
+tipo guardaría, y en qué piso. Todavía no guarda nada.
+
+<Chat>
+  <Action run="mapeo-vista-previa" />
+  <Action run="mapeo-chat" />
+  <Claude>
+    Esto es lo que guardaría en el *Piso 8*, sin errores ni advertencias: **9 espacios** (las ocho
+    salas y el pasillo), **9 puertas** (la entrada y una por sala) y **8 puntos de ruta con 16
+    arcos**, por el pasillo y hasta cada puerta. El espacio *Baño* queda vinculado al lugar **baño**,
+    que ya existe en el mapa, y su puerta apunta a ese mismo lugar.
+
+    Está en naranja en el viewer y en el chat. **Todavía no guardé nada.** ¿Lo guardo en el
+    borrador?
+  </Claude>
+</Chat>
+
+<Shot src={preview} alt="El plano de la oficina sobre el mapa, con los espacios, las puertas y las rutas propuestas en naranja" caption="La vista previa en el viewer: en naranja, lo que aún no se guarda." />
+
+<Shot src={chat} alt="La misma vista previa en naranja, dentro del chat, con el texto 26 previewed, not saved" caption="La misma vista previa en el chat de la app de escritorio." />
+
+Este es el momento de corregir. Dilo como lo dirías a una persona: «la bodega llega hasta el muro»,
+«agrega una puerta entre la cocina y la oficina abierta», «el baño es de mujeres». Claude rehace la
+vista previa y te la vuelve a mostrar, cuantas veces haga falta.
+
+## 3. Guarda el borrador
+
+Con tu sí, Claude guarda los elementos y después los arcos de ruta, y vuelve a dibujar el borrador
+ya guardado.
+
+<Chat>
+  <User>Sí, guárdalo</User>
+  <Action run="mapeo-guardar" />
+  <Action run="mapeo-guardado" />
+  <Claude>
+    Listo: los 26 elementos y los 16 arcos están en el borrador del *Piso 8*. Los ve quien edita
+    este mapa en el portal; los visitantes, no, hasta que se publique.
+  </Claude>
+</Chat>
+
+<Shot src={saved} alt="El borrador guardado: los espacios en azul, las puertas en gris y las rutas en verde, sobre el plano" caption="El borrador guardado: espacios en azul, puertas en gris y rutas en verde." />
+
+Si alguien cambió el piso en el portal mientras conversaban, MapVX rechaza el guardado: el borrador
+lleva la revisión del piso. Claude vuelve a leer el piso y rehace el cambio sobre lo que hay ahora.
+
+## Después: publicar o deshacer
+
+<Steps>
+
+1. **Revisa en el portal.** Abre el editor de mapas: el piso guardado está en el borrador, como si
+   lo hubiera dibujado una persona. Ajusta ahí lo que prefieras corregir a mano.
+
+2. **Pide publicarlo.** Cuando esté listo, pídeselo a Claude. Crea una propuesta que una persona
+   con acceso al cliente aprueba en el portal; recién con esa aprobación lo ven los visitantes.
+
+3. **O deshazlo.** Si no te convence, pídele a Claude que borre lo que guardó: lo quita del borrador,
+   también con tu sí antes.
+
+</Steps>
+
+<Aside type="caution" title="El borrador es compartido">
+  Todas las personas que editan ese grupo de mapas ven el borrador al mismo tiempo. Avisa a tu
+  equipo antes de mapear un piso en el que otra persona esté trabajando. Y como el conector escribe
+  en producción, el mapeo se hace con el viewer en producción.
+</Aside>
+
+## Lo que puede dibujar
+
+Además de salas y pasillos, Claude puede dibujar locales vinculados a su lugar de MapVX (y crear el
+lugar como borrador si el mapa no lo tiene), muros, escaleras, escaleras mecánicas y ascensores,
+puertas y entradas, puntos de interés, y la red de rutas que usan los kioscos para guiar a la gente.
+También completa nombres, categorías, tags y palabras clave. Un local siempre se vincula a su lugar,
+y su entrada, al espacio del local: las [reglas de uso](/guides/security/) piden no guardar entradas
+de locales sin vincular.
+
+## Sigue con
+
+<CardGrid>
+  <LinkCard title="Audita el mapa" description="Encuentra los lugares que siguen sin forma." href="/use-cases/audit-map/" />
+  <LinkCard title="Cómo mapea Claude" description="La skill layout-mapping, en la referencia." href="/reference/skills/layout-mapping/" />
+</CardGrid>

@@ -1,0 +1,73 @@
+---
+title: Autorizar el conector
+description: El plugin trae el conector MCP de MapVX, que lee borradores y escribe cambios como borradores. Se autoriza una vez en /mcp, con tu cuenta del portal.
+---
+
+import { Aside, Card, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
+
+El plugin trae dos piezas que trabajan juntas. El **viewer** corre en tu máquina, lee lo publicado y
+te lo muestra. El **conector de MapVX** corre en MapVX: lee también lo que todavía no se publica y
+guarda los cambios que pides como borradores. El viewer funciona apenas inicias sesión en él; el
+conector, en cambio, se autoriza una vez en `/mcp`.
+
+<CardGrid>
+  <Card title="Viewer" icon="laptop">
+    Corre en tu máquina, con tu sesión del portal. Abre mapas, busca lugares, dibuja rutas y muestra
+    el borrador del editor. Solo lee: no cambia nada en MapVX.
+  </Card>
+  <Card title="Conector" icon="pencil">
+    Corre en `https://api-portal.mapvx.app/mcp`. Lee el contenido, incluidos los borradores, y
+    escribe borradores: lugares, pisos mapeados, campañas, personalización. Siempre habla con
+    **producción**.
+  </Card>
+</CardGrid>
+
+Todo cambio pasa por el conector: crear o editar un lugar, guardar un piso mapeado, armar una
+campaña o guardar la personalización de un kiosco. Por eso, la primera vez que le pidas a Claude
+algo que escribe, te va a pedir que lo autorices.
+
+## Autorizarlo
+
+<Steps>
+
+1. En una sesión de Claude Code, escribe `/mcp`.
+
+2. Elige el servidor del plugin. En la lista aparece como `plugin:mapvx:connector`, con una marca
+   que indica que viene de un plugin.
+
+3. Elige iniciar sesión. Se abre una página de MapVX en tu navegador: entra con tu cuenta del portal
+   y acepta.
+
+4. Vuelve a Claude Code. Las capacidades del conector ya están disponibles en la sesión.
+
+</Steps>
+
+Mientras no lo autorices, Claude no puede guardar nada. Te lo va a decir así, en vez de buscar otro
+camino. Si actualizas el plugin, vuelve a mirar `/mcp`: a veces la autorización hay que repetirla.
+
+<Aside type="note" title="Tu acceso, no más">
+  El conector actúa con el acceso de quien lo autorizó. Lo que tu cuenta no puede hacer en el
+  portal, tampoco lo puede hacer el conector. Un 403 es una respuesta, no algo que rodear.
+</Aside>
+
+## Borradores y propuestas
+
+Un cambio pasa por dos momentos. Primero, el conector lo **escribe como borrador**: queda guardado
+en MapVX, lo ven quienes editan ese cliente en el portal, pero los visitantes, los kioscos y las
+apps no lo ven. Después, si pides publicarlo, Claude crea una **propuesta**: una solicitud que una
+persona con acceso al cliente revisa y aprueba en el portal. El cambio sale a los visitantes recién
+cuando se aprueba.
+
+Claude te da el enlace al portal de cada borrador y de cada propuesta, y te dice que la propuesta
+espera aprobación. Lo mismo vale para borrar un lugar, activar una campaña o cambiar una
+configuración: Claude lo pide y una persona decide.
+
+<Aside type="caution" title="Cambios grandes">
+  Antes de tocar muchos lugares a la vez, Claude te dice qué va a cambiar y espera tu sí. Si algo no
+  te convence, corrígelo en la conversación antes de responder.
+</Aside>
+
+## Para saber más
+
+<LinkCard title="Documentación del conector MCP de MapVX" description="Todas sus herramientas, permisos y ejemplos, en su propio sitio." href="https://docs.mapvx.app/mcp/" />
+<LinkCard title="Seguridad y reglas de uso" description="Cómo trata el plugin tu cuenta, los secretos y los datos de cada cliente." href="/guides/security/" />

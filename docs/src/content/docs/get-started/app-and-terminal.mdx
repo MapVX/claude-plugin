@@ -1,0 +1,83 @@
+---
+title: App de escritorio y consola
+description: Qué cambia entre la pestaña Code de la app de escritorio de Claude y Claude Code en la terminal, y qué ve cada uno.
+---
+
+import { Aside, Card, CardGrid, LinkCard, Tabs, TabItem } from "@astrojs/starlight/components"
+
+El plugin es el mismo en la terminal, en VS Code y en la pestaña **Code** de la app de escritorio:
+las mismas capacidades, las mismas skills y las mismas reglas. Lo que cambia es **dónde ves el
+mapa**. En la app, el viewer se abre al lado de la conversación y algunos resultados se dibujan
+dentro del chat. En la terminal, el viewer se abre en tu navegador y esos resultados llegan como
+texto.
+
+|                            | App de escritorio (pestaña Code)                                      | Terminal y VS Code                                  |
+| -------------------------- | --------------------------------------------------------------------- | --------------------------------------------------- |
+| El viewer                  | Se abre en el **Browser pane**, junto a la conversación               | Claude te da un enlace; lo abres en tu navegador    |
+| El mapa en el chat         | Un mapa interactivo del piso, con zoom y clic en cada lugar           | Un resumen en texto (mapa, piso, cuántos lugares)   |
+| Métricas de uso            | Indicadores, un gráfico por día y tablas                              | Los mismos números, que Claude resume en texto      |
+| Personalización de kioscos | La vista previa del kiosco, con pestañas para editar                  | Los ajustes y lo que se guardaría, en texto         |
+| Iniciar sesión             | En el Browser pane                                                    | En tu navegador                                     |
+| Conector (`/mcp`)          | Igual                                                                 | Igual                                               |
+
+## Dónde se abre el viewer
+
+<Tabs>
+  <TabItem label="App de escritorio">
+    El **Browser pane** es un navegador dentro de la app (Cmd+Shift+B en macOS, Ctrl+Shift+B en
+    Windows), con un perfil propio, separado de tu navegador. Cuando Claude abre el viewer ahí, ves
+    el mapa mientras conversas, y Claude lo mueve: cambia de piso, destaca lugares, dibuja rutas.
+    Inicias sesión una vez y el Browser pane la recuerda para la dirección del viewer.
+  </TabItem>
+  <TabItem label="Terminal y VS Code">
+    Claude te da el enlace del viewer. Ábrelo **en el navegador de la misma máquina** donde corre
+    Claude Code y deja la pestaña visible mientras trabajas: las rutas, los destacados y los
+    hallazgos de una auditoría se ven ahí. Con una sola pantalla, pon la terminal y el navegador
+    lado a lado.
+  </TabItem>
+</Tabs>
+
+<Aside type="caution" title="El viewer tiene que estar a la vista">
+  Un navegador no le da cuadros de animación a una pestaña o un panel oculto, y el mapa no se
+  dibuja. Si el Browser pane está cerrado, o la pestaña del viewer queda detrás de otra, los pedidos
+  esperan y fallan por tiempo. Tráelo al frente y pídele a Claude que lo intente otra vez. Ver
+  [Solución de problemas](/guides/troubleshooting/#el-viewer-no-responde).
+</Aside>
+
+## El mapa, las métricas y el kiosco dentro del chat
+
+Tres resultados del plugin traen, además del texto, una pequeña página que la app dibuja bajo la
+respuesta. Son **MCP Apps**, y solo la app de escritorio las muestra.
+
+<CardGrid>
+  <Card title="El mapa del piso" icon="seti:image">
+    Un piso del mapa con lo que muestra el viewer: destacados, pines, la ruta y el borrador del
+    editor. Se puede mover, acercar y hacer clic en cada local.
+  </Card>
+  <Card title="Las métricas" icon="analytics">
+    Indicadores, un gráfico por día y tablas por producto, para el resumen de uso, las búsquedas o
+    las rutas.
+  </Card>
+  <Card title="La vista previa del kiosco" icon="desktop">
+    El kiosco o el directorio QR con la personalización que estás probando, con pestañas para
+    seguir editando.
+  </Card>
+</CardGrid>
+
+Cada widget es una foto del momento en que se pidió: se puede mover y hacer clic, pero no sigue al
+viewer. Para uno actualizado, pídelo de nuevo. La página no carga nada de internet: los datos vienen
+dentro del resultado, y la geometría del mapa no pasa por el modelo, que solo ve un resumen.
+
+<Aside type="note">
+  La pestaña Code dibuja MCP Apps con una opción que Anthropic no documenta y que puede cambiar sin
+  aviso. Si un widget deja de aparecer, el resultado sigue llegando como texto.
+</Aside>
+
+## Desde un script
+
+Con `claude -p` (sin interacción) el plugin carga igual, pero nadie abre el viewer. Sirve para
+preguntas que Claude puede contestar con un viewer ya abierto en otra parte, o para obtener el
+enlace. `/plugin` no funciona en `claude -p`; para instalar, usa `claude plugin …` desde la
+terminal.
+
+<LinkCard title="Solución de problemas" description="El viewer no responde, los widgets no aparecen, Node.js y más." href="/guides/troubleshooting/" />

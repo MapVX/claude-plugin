@@ -1,0 +1,111 @@
+---
+title: Encuentra y muestra lugares en tu mapa
+description: "Abrir un mapa, buscar lugares por nombre o categoría y destacarlos en el viewer o en el chat, sin buscar ids ni recorrer el portal."
+---
+
+import { Aside, CardGrid, LinkCard, Tabs, TabItem } from "@astrojs/starlight/components"
+import Chat from "../../../components/chat/Chat.astro"
+import User from "../../../components/chat/User.astro"
+import Claude from "../../../components/chat/Claude.astro"
+import Action from "../../../components/chat/Action.astro"
+import Shot from "../../../components/Shot.astro"
+import map3d from "../../../assets/capturas/viewer-etm-3d.jpg"
+import inlineMap from "../../../assets/capturas/widget-mapa-en-chat.jpg"
+
+Para una demo, una reunión con un cliente o una pregunta rápida («¿dónde quedan los escenarios?»),
+pídeselo a Claude en tus palabras. Abre el mapa en el viewer, encuentra los lugares por nombre,
+código o categoría y los destaca. En la app de escritorio, además, puede dejarte el mapa dentro del
+chat, listo para mostrar. No necesitas saber ids ni recorrer el portal.
+
+Esta es una sesión real sobre **ETM Day!**, el mapa de un evento publicado en MapVX.
+
+## Abrir el mapa
+
+Basta con nombrar el mapa. Claude lo busca entre los mapas del cliente que elegiste en el viewer, lo
+abre y te dice qué tiene: sus pisos y cuántos lugares visibles hay.
+
+<Chat>
+  <User>Muéstrame el mapa de ETM Day</User>
+  <Action run="ventas-abrir-mapa" />
+  <Claude>
+    Abrí **ETM Day!** en el viewer: un solo nivel, *Nivel General*, con 1010 lugares.
+  </Claude>
+</Chat>
+
+<Shot src={map3d} alt="El viewer muestra ETM Day! en 3D: el parque con sus árboles, los escenarios y los stands del evento" caption="ETM Day! en el viewer, con los modelos 3D del mapa." />
+
+Si el nombre coincide con más de un mapa, Claude te pregunta cuál antes de abrir. Nunca inventa un
+id: lo que no encuentra entre los mapas de tu cuenta, no lo abre.
+
+## Encontrar y destacar lugares
+
+Pide los lugares como los llamarías en una conversación. Claude busca en el mapa abierto, te dice
+cuántos encontró y en qué pisos, y los destaca en el viewer. Si quedan en pisos distintos, encuadra
+los del piso que se ve y te avisa de los demás.
+
+<Chat>
+  <User>¿Dónde están los escenarios? Destácalos en el mapa</User>
+  <Action run="ventas-buscar-escenarios" />
+  <Action run="ventas-destacar-escenarios" />
+  <Claude>
+    Hay 6 escenarios, todos en *Nivel General*: Escenario, Escenario Conecta, Escenario Impacta,
+    Escenario Impulsa, Escenario Talleres y Escenarios Paneles y Entrevistas. Los destaqué en el
+    viewer.
+  </Claude>
+</Chat>
+
+## El mapa en el chat
+
+En la app de escritorio, Claude puede dibujar un piso dentro de la conversación, con lo que muestra
+el viewer en ese momento: el piso, sus alrededores, los íconos, los nombres y lo que esté destacado.
+Queda en el chat con zoom y clic en cada lugar, así que sirve para compartir pantalla en una reunión
+sin cambiar de ventana.
+
+<Chat>
+  <User>Ponme ese mapa aquí en el chat para la demo</User>
+  <Action run="ventas-mapa-en-chat" />
+  <Claude>
+    Listo: ETM Day! está en el chat, con el *Nivel General* y sus 262 lugares con forma. Puedes
+    acercarte y hacer clic en cada stand.
+  </Claude>
+</Chat>
+
+<Shot src={inlineMap} alt="El mapa de ETM Day! dibujado dentro del chat: el parque con sus stands y escenarios, y las calles de alrededor" caption="ETM Day! en el chat de la app de escritorio." />
+
+## Otras cosas que puedes pedir
+
+<Tabs>
+  <TabItem label="Un lugar">
+    «Muéstrame el stand de MapVX», «¿en qué piso está la farmacia?» o «selecciona el local B-112».
+    Claude lo busca por nombre o código, cambia de piso si hace falta, lo encuadra y lo marca.
+  </TabItem>
+  <TabItem label="Una categoría">
+    «Destaca todos los baños», «¿qué restaurantes hay en el piso 2?». Claude busca por categoría y
+    colorea los resultados, piso por piso.
+  </TabItem>
+  <TabItem label="Un piso">
+    «Pásate al piso 3», «muéstrame el subterráneo». Claude cambia de piso por su nombre, como lo
+    muestra el viewer.
+  </TabItem>
+  <TabItem label="Limpiar">
+    «Limpia el mapa». Claude quita la selección, los destacados, los pines y las rutas, y deja el
+    mapa como estaba.
+  </TabItem>
+</Tabs>
+
+<Aside type="caution" title="Deja el viewer a la vista">
+  En la app de escritorio, deja el Browser pane abierto con la pestaña del viewer al frente; en la
+  terminal, la pestaña del navegador. Si está oculto, los pedidos esperan y fallan por tiempo. Ver
+  [Solución de problemas](/guides/troubleshooting/).
+</Aside>
+
+El viewer muestra el contenido **publicado**, así que un cambio recién publicado puede tardar unos
+minutos en aparecer. Y muestra solo los mapas de los clientes a los que tu cuenta tiene acceso: las
+[reglas de uso](/guides/security/) piden no llevar datos de un cliente al trabajo de otro.
+
+## Sigue con
+
+<CardGrid>
+  <LinkCard title="Muestra rutas accesibles" description="De un lugar a otro, sin escaleras si lo pides." href="/use-cases/accessible-routes/" />
+  <LinkCard title="Cómo lo hace Claude" description="La skill mapvx, en la referencia." href="/reference/skills/mapvx/" />
+</CardGrid>

@@ -1,0 +1,92 @@
+---
+title: Audit your map before an event
+description: "Check that every place on a map is drawn and has a category, logo, description and hours, with the findings in the viewer and without changing anything."
+---
+
+import { Aside, CardGrid, LinkCard, Tabs, TabItem } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+
+Before an event or an opening, someone has to check that the map is complete: that every booth is
+drawn, that it has its category, its logo and its description, and that there are no repeated
+places. Doing it by hand in the portal takes hours on a large map. With the plugin, Claude goes
+through every place on the published map, counts what is missing, sums it up by severity and shows
+it to you in the viewer, one finding at a time. It changes nothing: fixes come later, as drafts with
+the connector or in the portal.
+
+<Aside type="note">
+  An audit's findings belong to the map's owner, so this page uses **made-up data** for a “Mapa de
+  ejemplo”. It has the same shape as a real answer.
+</Aside>
+
+<Chat>
+  <User>Audit the Mapa de ejemplo before the event</User>
+  <Action run="operaciones-lugares" />
+  <Action run="operaciones-formas" />
+  <Claude>
+    **Findings to review in Mapa de ejemplo** (published content, December 4, 2026):
+
+    The map has 248 places: 226 visible and 22 hidden, on two floors. 194 of the visible ones are
+    drawn as an area. Of the 32 that are a dot, 25 are so by design (entrances, elevators, stairs,
+    restrooms and ATMs). **The other 7 are stores with no shape**: four on Piso 1 and three on
+    Piso 2.
+
+    There are two “Café Aurora” with the same name and the same position (L-114 and L-115). It may
+    be one store that takes two spaces, or a duplicate.
+
+    Do you want me to show them in the viewer, floor by floor?
+  </Claude>
+</Chat>
+
+## What it checks
+
+The audit sorts the findings into three levels, so you can start with what stands out most on the
+map. Each finding comes with the codes of the places, so you can find them in the portal.
+
+<Tabs>
+  <TabItem label="High">
+    Visible places **with no position** (they can't be framed, marked or used in a route), **with no
+    shape** (the map doesn't draw their area, so they can't be colored or tapped) and **with no
+    category**. Entrances, elevators, stairs, ATMs and other places that are a dot by design don't
+    count as “with no shape”.
+  </TabItem>
+  <TabItem label="Medium">
+    The **same name twice on a floor** (only for stores, restaurants and services: restrooms and
+    ATMs repeat on purpose), the **same code** on several places, places **with no floor** or on a
+    floor the map doesn't have, and **floors with no** visible places.
+  </TabItem>
+  <TabItem label="Low">
+    Categories used by a single place or that look like the same one (“Coffee Shop” and “Café”),
+    names with extra spaces, in all caps or with test text, and how **complete** the listings are:
+    how many stores have no logo, description or hours.
+  </TabItem>
+</Tabs>
+
+## From finding to fix
+
+Ask Claude to show you a finding in the viewer (“show me the places with no category”) and it
+highlights them, floor by floor. For places that have a position but no shape, it drops pins. When
+you decide what to fix, the fix is a draft: with the [connector](/en/get-started/connector/) authorized,
+Claude can prepare the content changes (a category, a description) and request publishing, which a
+person approves in the portal. Missing shapes are drawn in the map editor, or with
+[AI mapping](/en/use-cases/map-a-floor/).
+
+<Aside type="caution" title="Findings, not facts">
+  An audit reads the published map at a given moment, and some findings are decisions made by the
+  map's owner (two booths of the same brand, an empty technical floor). If you are MapVX staff,
+  findings stay internal until someone at MapVX reviews them: present them as something to review,
+  not as facts about the client's venue.
+</Aside>
+
+On a map with several floors, the shape check takes about a second per floor, with the viewer in
+view. On very large maps, Claude can hand the audit to its [map expert
+agent](/en/reference/agent/), so the main conversation doesn't fill up with lists of places.
+
+## Next
+
+<CardGrid>
+  <LinkCard title="Map a floor with AI" description="Draw the missing spaces from the floor plan." href="/en/use-cases/map-a-floor/" />
+  <LinkCard title="How Claude audits" description="The map-audit skill, with every rule and its false positives." href="/en/reference/skills/map-audit/" />
+</CardGrid>
