@@ -149,6 +149,11 @@ export default defineConfig({
                   translations: { en: "Personalize kiosks and QR" },
                   link: "/use-cases/personalize/",
                 },
+                {
+                  label: "Crea y publica un evento",
+                  translations: { en: "Create and publish an event" },
+                  link: "/use-cases/events/",
+                },
               ],
             },
             {
@@ -210,6 +215,32 @@ export default defineConfig({
                   label: "Resuelve una ruta con escalera",
                   translations: { en: "Fix a route with stairs" },
                   link: "/use-cases/route-with-stairs/",
+                },
+                {
+                  label: "Ajusta los pisos y los idiomas",
+                  translations: { en: "Adjust floors and languages" },
+                  link: "/use-cases/floors/",
+                },
+              ],
+            },
+            {
+              label: "Operación (staff de MapVX)",
+              translations: { en: "Operations (MapVX staff)" },
+              items: [
+                {
+                  label: "Revisa el Sync Center",
+                  translations: { en: "Review the Sync Center" },
+                  link: "/use-cases/sync-center/",
+                },
+                {
+                  label: "Investiga los errores de ruta",
+                  translations: { en: "Investigate route errors" },
+                  link: "/use-cases/route-errors/",
+                },
+                {
+                  label: "Administra las API keys",
+                  translations: { en: "Manage API keys" },
+                  link: "/use-cases/api-keys/",
                 },
               ],
             },

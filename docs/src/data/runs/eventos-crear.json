@@ -1,0 +1,83 @@
+{
+  "id": "eventos-crear",
+  "tool": "event_create_draft",
+  "prompt": "Sí",
+  "arguments": {
+    "client": "2ff9ee95-400a-4761-94c5-c868ca5d5e2b",
+    "scope": "venue",
+    "texts": [
+      {
+        "langCode": "en",
+        "type": "name",
+        "content": "QA Winter Fair"
+      },
+      {
+        "langCode": "es",
+        "type": "name",
+        "content": "Feria de invierno QA"
+      },
+      {
+        "langCode": "en",
+        "type": "description",
+        "content": "Local makers and workshops for the whole family."
+      },
+      {
+        "langCode": "es",
+        "type": "description",
+        "content": "Productores locales y talleres para toda la familia."
+      }
+    ],
+    "schedules": [
+      {
+        "timezone": "America/Santiago",
+        "freq": "WEEKLY",
+        "byday": [
+          "SA"
+        ],
+        "startDate": "2026-12-19",
+        "endDate": "2027-01-31",
+        "timeStart": "10:00",
+        "timeEnd": "18:00"
+      }
+    ],
+    "places": [
+      {
+        "place": "90cef168-d037-42f3-9c5d-4f94a5496926",
+        "type": "stage"
+      }
+    ]
+  },
+  "isError": false,
+  "text": "{\"message\":\"Draft event created: no visitor, totem or app shows it until it is published.\",\"link\":\"https://mapvx.app/admin/events/fa2ac136-dd0b-4a96-a1bb-6fcf7a987129\",\"id\":\"fa2ac136-dd0b-4a96-a1bb-6fcf7a987129\",\"data\":{\"id\":\"fa2ac136-dd0b-4a96-a1bb-6fcf7a987129\",\"status\":\"draft\",\"scope\":\"venue\",\"visibility\":\"public\",\"names\":{\"en\":\"QA Winter Fair\",\"es\":\"Feria de invierno QA\"},\"schedules\":1,\"occurrencesTotal\":7,\"places\":[{\"id\":\"90cef168-d037-42f3-9c5d-4f94a5496926\",\"name\":\"QA Prod 26-11\",\"type\":\"stage\"}],\"hasImage\":false,\"revision\":\"cb125387643eb42fc2be\"}}",
+  "structuredContent": {
+    "message": "Draft event created: no visitor, totem or app shows it until it is published.",
+    "link": "https://mapvx.app/admin/events/fa2ac136-dd0b-4a96-a1bb-6fcf7a987129",
+    "id": "fa2ac136-dd0b-4a96-a1bb-6fcf7a987129",
+    "data": {
+      "id": "fa2ac136-dd0b-4a96-a1bb-6fcf7a987129",
+      "status": "draft",
+      "scope": "venue",
+      "visibility": "public",
+      "names": {
+        "en": "QA Winter Fair",
+        "es": "Feria de invierno QA"
+      },
+      "schedules": 1,
+      "occurrencesTotal": 7,
+      "places": [
+        {
+          "id": "90cef168-d037-42f3-9c5d-4f94a5496926",
+          "name": "QA Prod 26-11",
+          "type": "stage"
+        }
+      ],
+      "hasImage": false,
+      "revision": "cb125387643eb42fc2be"
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:00:00.000Z",
+  "ms": 0,
+  "example": true
+}

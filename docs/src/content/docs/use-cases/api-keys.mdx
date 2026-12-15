@@ -1,0 +1,97 @@
+---
+title: Administra las API keys de un cliente
+description: "Para el staff de MapVX: qué API keys tiene un cliente, qué permite cada una, y cambiar sus orígenes o rotarla por propuesta, sin que el token pase nunca por el chat."
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
+import Chat from "../../../components/chat/Chat.astro"
+import User from "../../../components/chat/User.astro"
+import Claude from "../../../components/chat/Claude.astro"
+import Action from "../../../components/chat/Action.astro"
+
+Las **API keys** son las llaves con que la web, los kioscos o la app de un cliente cargan sus mapas
+con el SDK de MapVX. Cada una dice qué puede pedir (mapas, búsquedas, rutas), desde qué sitios
+(sus orígenes) y de qué lugares. Con el [conector de MapVX](/get-started/connector/), Claude las
+busca, te explica qué permite cada una y pide los cambios como propuestas. Es trabajo del **staff
+de MapVX**, y cada lectura queda en el registro de auditoría.
+
+<Aside type="caution" title="El token nunca pasa por el chat">
+  Claude nombra cada key por su **referencia** y un token enmascarado. No ve, no pide y no escribe
+  un token, ni siquiera al crear o rotar una key: el token nuevo lo revela quien aprueba, en la
+  página de API keys del portal, y lo entrega por fuera del chat.
+</Aside>
+
+<Aside type="note" title="Datos de ejemplo">
+  Esta página usa keys, referencias y sitios **inventados** de un «Cliente de ejemplo», con la
+  forma real de las respuestas del conector.
+</Aside>
+
+## Qué keys tiene
+
+<Chat>
+  <User>¿Qué API keys tiene el Cliente de ejemplo?</User>
+  <Action run="keys-buscar" />
+  <Claude>
+    Tiene tres keys activas: **Web pública** (para www.ejemplo.cl), **Kioscos** y **App móvil**. Las
+    tres se usaron en las últimas 24 horas. Kioscos y App móvil no limitan sus orígenes, lo normal
+    para un kiosco o una app; la web solo funciona desde su sitio.
+  </Claude>
+  <User>Abre la de la web pública</User>
+  <Action run="keys-ficha" />
+  <Claude>
+    La key Web pública (referencia 3f9a1c07b2d4e815) carga mapas, búsquedas, mapas vectoriales,
+    exploración y rutas de todos los mapas del cliente, y solo desde https://www.ejemplo.cl. Existe
+    desde marzo de 2025.
+  </Claude>
+</Chat>
+
+## Cambiarla
+
+Cada cambio es una **propuesta** a la revisión que Claude leyó, con solo lo que cambia. Si alguien
+cambia la key en el portal antes de la aprobación, la propuesta se rechaza y Claude la vuelve a
+leer.
+
+<Chat>
+  <User>Agrega el sitio de pruebas https://staging.ejemplo.cl a sus orígenes</User>
+  <Action run="keys-origenes" />
+  <Claude>
+    Pedí agregar https://staging.ejemplo.cl a los orígenes de Web pública. Nada cambió todavía: la
+    propuesta espera la aprobación del staff de MapVX en el portal.
+  </Claude>
+  <User>El cliente cree que el token se filtró en un repositorio. ¿Qué hacemos?</User>
+  <Claude>
+    Te propongo **rotarla**: una key nueva, «Web pública 2027», con los mismos permisos y orígenes.
+    La antigua sigue funcionando para que la web no se caiga. Cuando la web ya use el token nuevo,
+    se revoca la antigua, y eso no se puede deshacer. ¿Pido la rotación?
+  </Claude>
+  <User>Sí, rótala</User>
+  <Action run="keys-rotar" />
+  <Claude>
+    Pedí la rotación. Cuando el staff la apruebe, el token nuevo se revela en la página de API keys
+    del portal, no aquí. Avísame cuando la web lo use y pido revocar la antigua.
+  </Claude>
+</Chat>
+
+<Steps>
+
+1. **Crear** una key pide el cliente, un nombre, qué puede pedir, de qué lugares y desde qué
+   sitios. Al aprobarla, la respuesta trae su referencia; el token se revela en el portal.
+
+2. **Rotar** da una key nueva con los mismos permisos y deja la antigua funcionando.
+
+3. **Revocar** es para siempre: toda web, kiosco o app que use ese token deja de cargar mapas.
+   Claude lo dice antes de pedirlo, y espera tu sí.
+
+</Steps>
+
+Después de revocar una key, el SDK puede seguir respondiendo desde su caché por unos minutos. Si el
+portal avisa que no pudo vaciarlo, Claude puede vaciar el caché de esa key: corre de inmediato, así
+que te pregunta antes. Las llaves de servicio, con las que se comunican los sistemas de MapVX entre
+sí, no son API keys y el conector no las alcanza.
+
+## Sigue con
+
+<CardGrid>
+  <LinkCard title="Depura un mapa del SDK que no carga" description="La CSP, el contenedor y las credenciales, en orden." href="/use-cases/debug-sdk/" />
+  <LinkCard title="Seguridad y reglas de uso" description="Cómo trata el plugin los secretos y los datos de cada cliente." href="/guides/security/" />
+</CardGrid>

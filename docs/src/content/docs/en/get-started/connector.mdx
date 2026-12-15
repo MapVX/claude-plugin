@@ -17,13 +17,13 @@ connector, on the other hand, is authorized once in `/mcp`.
   </Card>
   <Card title="Connector" icon="pencil">
     Runs at `https://api-portal.mapvx.app/mcp`. It reads the content, drafts included, and
-    writes drafts: places, mapped floors, campaigns, personalization. It always talks to
-    **production**.
+    writes drafts: places, mapped floors, events, campaigns, ads, personalization. It always
+    talks to **production**.
   </Card>
 </CardGrid>
 
-Every change goes through the connector: creating or editing a place, saving a mapped floor, building a
-campaign or saving a kiosk's personalization. That is why, the first time you ask Claude
+Every change goes through the connector: creating or editing a place, saving a mapped floor,
+building an event or a campaign, asking for a new floor or saving a kiosk's personalization. That is why, the first time you ask Claude
 for something that writes, it will ask you to authorize it.
 
 ## Authorize it
@@ -43,24 +43,44 @@ for something that writes, it will ask you to authorize it.
 </Steps>
 
 Until you authorize it, Claude cannot save anything. It will tell you so, instead of looking for another
-way. If you update the plugin, check `/mcp` again: sometimes you have to authorize it again.
+way.
+
+<Aside type="note" title="Authorize it again when MapVX adds tools">
+  Each time the connector gains capabilities (events, maps groups, the Sync Center, route errors,
+  API keys), what you authorize changes, and MapVX asks you to accept it again. If Claude is missing
+  tools this documentation names, open `/mcp`, choose `plugin:mapvx:connector` and authorize it
+  again.
+</Aside>
 
 <Aside type="note" title="Your access, nothing more">
   The connector acts with the access of whoever authorized it. What your account cannot do in the
-  portal, the connector cannot do either. A 403 is an answer, not something to get around.
+  portal, the connector cannot do either. Today, writing drafts, asking for proposals and running
+  operations is MapVX staff's. A 403 is an answer, not something to get around.
 </Aside>
 
 ## Drafts and proposals
 
 A change goes through two stages. First, the connector **writes it as a draft**: it is saved
 in MapVX, people who edit that client in the portal see it, but visitors, kiosks and
-apps do not. Then, if you ask to publish it, Claude creates a **proposal**: a request that a
-person with access to the client reviews and approves in the portal. The change reaches visitors only
-when it is approved.
+apps do not. Then, if you ask to publish it, Claude creates a **proposal**: a request that **MapVX
+staff** review and approve or reject in the portal, under **Approvals**. The change reaches visitors
+only when it is approved.
 
 Claude gives you the portal link for each draft and each proposal, and tells you that the proposal
-is waiting for approval. The same goes for deleting a place, activating a campaign or changing a
-configuration: Claude asks for it and a person decides.
+is waiting for approval. The same goes for deleting a place, publishing an event, activating a
+campaign, adding a floor or changing an API key: Claude asks for it and MapVX staff decide.
+
+Each change carries the **revision** of what Claude read: a mark of how it was. If someone changes
+it in the portal first, the connector refuses the change, and Claude reads it again and redoes it
+on what is there. That way nobody approves something other than what was reviewed.
+
+## What runs at once
+
+A few MapVX staff capabilities are not proposals, because they change no content: trying a failed
+route again, regenerating or cancelling a map's route computation, capturing a client's CMS now or
+dropping a cache. They run as soon as you say yes, are limited per person per hour, and are recorded
+in the audit log. Claude always asks before each one. Staff reads (people, access, API keys, the
+audit log, route errors, the Sync Center) are recorded too.
 
 <Aside type="caution" title="Large changes">
   Before touching many places at once, Claude tells you what will change and waits for your yes. If something does not

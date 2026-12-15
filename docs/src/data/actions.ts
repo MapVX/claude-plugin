@@ -4,9 +4,10 @@
 // the reference (/reference/tools/).
 //
 // `kind` picks the line's icon: look (reads MapVX), map (moves the viewer), chat (draws in the
-// chat), draft (writes a draft) or request (asks a person to approve).
+// chat), draft (writes a draft), request (asks MapVX staff to approve) or run (an operation that
+// acts at once, after the person's yes).
 
-export type ActionKind = "look" | "map" | "chat" | "draft" | "request"
+export type ActionKind = "look" | "map" | "chat" | "draft" | "request" | "run"
 
 export interface ActionInfo {
   readonly kind: ActionKind
@@ -239,5 +240,150 @@ export const ACTIONS: Readonly<Record<string, ActionInfo>> = {
     kind: "map",
     es: "Calcula la ruta sin escaleras y la dibuja en el viewer",
     en: "Works out the step-free route and draws it in the viewer",
+  },
+  "auditoria-kioscos": {
+    kind: "look",
+    es: "Lee los kioscos del Mapa de ejemplo: dos, uno inactivo",
+    en: "Reads the Mapa de ejemplo's kiosks: two, one inactive",
+  },
+  "auditoria-campanas": {
+    kind: "look",
+    es: "Lee las campañas de su grupo de mapas: ninguna",
+    en: "Reads the campaigns of its maps group: none",
+  },
+  "eventos-crear": {
+    kind: "draft",
+    es: "Crea el evento como borrador, con sus nombres, sus sábados y el mapa",
+    en: "Creates the event as a draft, with its names, its Saturdays and the map",
+  },
+  "eventos-imagen": {
+    kind: "draft",
+    es: "Agrega la imagen del enlace al borrador del evento",
+    en: "Adds the image from the link to the event's draft",
+  },
+  "eventos-revisar": {
+    kind: "look",
+    es: "Lee el borrador: siete sábados, la imagen y su revisión",
+    en: "Reads the draft: seven Saturdays, the image and its revision",
+  },
+  "eventos-publicar": {
+    kind: "request",
+    es: "Pide publicar el evento, a la revisión que acaba de leer",
+    en: "Asks to publish the event, at the revision it just read",
+  },
+  "pisos-grupo": {
+    kind: "look",
+    es: "Lee el grupo de mapas: sus pisos, sus idiomas y sus revisiones",
+    en: "Reads the maps group: its floors, its languages and its revisions",
+  },
+  "pisos-nombre": {
+    kind: "request",
+    es: "Pide agregar «Azotea QA» como nombre en español de Rooftop QA",
+    en: "Asks to add “Azotea QA” as Rooftop QA's Spanish name",
+  },
+  "pisos-bienvenida": {
+    kind: "request",
+    es: "Pide agregar el texto de bienvenida en español",
+    en: "Asks to add the Spanish welcome text",
+  },
+  "pisos-crear": {
+    kind: "request",
+    es: "Pide crear el piso «Basement QA» bajo el Lobby",
+    en: "Asks to create the “Basement QA” floor below the Lobby",
+  },
+  "campanas-extender": {
+    kind: "request",
+    es: "Pide cambiar la fecha de término de la campaña",
+    en: "Asks to change the campaign's end date",
+  },
+  "anuncios-crear": {
+    kind: "draft",
+    es: "Crea el anuncio como borrador en los dos kioscos de la entrada norte",
+    en: "Creates the ad as a draft on the two north entrance kiosks",
+  },
+  "anuncios-activar": {
+    kind: "request",
+    es: "Pide activar el anuncio",
+    en: "Asks to activate the ad",
+  },
+  "kioscos-etiquetas": {
+    kind: "request",
+    es: "Pide agregar la etiqueta «entrada» al kiosco",
+    en: "Asks to add the “entrada” tag to the kiosk",
+  },
+  "sync-estado": {
+    kind: "look",
+    es: "Lee el estado del Sync Center del cliente: 14 cambios esperan",
+    en: "Reads the client's Sync Center status: 14 changes are waiting",
+  },
+  "sync-fallas": {
+    kind: "look",
+    es: "Lee las fallas de la última semana: dos",
+    en: "Reads the last week's failures: two",
+  },
+  "sync-pendientes": {
+    kind: "look",
+    es: "Lee los cambios pendientes del Mapa de ejemplo, lugar por lugar",
+    en: "Reads the Mapa de ejemplo's pending changes, place by place",
+  },
+  "sync-aceptar": {
+    kind: "request",
+    es: "Pide aceptar los tres cambios elegidos",
+    en: "Asks to accept the three chosen changes",
+  },
+  "sync-capturar": {
+    kind: "run",
+    es: "Captura el CMS ahora: dos cambios nuevos",
+    en: "Captures the CMS now: two new changes",
+  },
+  "rutas-mapas": {
+    kind: "look",
+    es: "Lee los errores de ruta de la semana, por mapa",
+    en: "Reads the week's route errors, by map",
+  },
+  "rutas-pares": {
+    kind: "look",
+    es: "Lee las rutas que fallan una y otra vez en el Mapa de ejemplo",
+    en: "Reads the routes that keep failing on the Mapa de ejemplo",
+  },
+  "rutas-ficha": {
+    kind: "look",
+    es: "Abre una falla: sin camino accesible hasta los baños",
+    en: "Opens one failure: no step-free path to the restrooms",
+  },
+  "rutas-reejecutar": {
+    kind: "run",
+    es: "Vuelve a pedir la ruta: sigue sin camino",
+    en: "Asks for the route again: still no path",
+  },
+  "rutas-cache": {
+    kind: "look",
+    es: "Lee el caché de rutas del mapa: es anterior a la última publicación",
+    en: "Reads the map's route cache: it predates the last publish",
+  },
+  "rutas-regenerar": {
+    kind: "request",
+    es: "Pide regenerar el caché de rutas completo, sin saltarse resguardos",
+    en: "Asks to regenerate the whole route cache, skipping no guard",
+  },
+  "keys-buscar": {
+    kind: "look",
+    es: "Busca las API keys activas del cliente: tres",
+    en: "Looks up the client's active API keys: three",
+  },
+  "keys-ficha": {
+    kind: "look",
+    es: "Lee qué permite la key de la web pública, y su revisión",
+    en: "Reads what the public website key allows, and its revision",
+  },
+  "keys-origenes": {
+    kind: "request",
+    es: "Pide agregar el sitio de pruebas a sus orígenes",
+    en: "Asks to add the staging site to its origins",
+  },
+  "keys-rotar": {
+    kind: "request",
+    es: "Pide una key nueva con los mismos permisos; la antigua sigue funcionando",
+    en: "Asks for a new key with the same grants; the old one keeps working",
   },
 }

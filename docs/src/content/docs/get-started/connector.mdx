@@ -17,13 +17,13 @@ conector, en cambio, se autoriza una vez en `/mcp`.
   </Card>
   <Card title="Conector" icon="pencil">
     Corre en `https://api-portal.mapvx.app/mcp`. Lee el contenido, incluidos los borradores, y
-    escribe borradores: lugares, pisos mapeados, campañas, personalización. Siempre habla con
-    **producción**.
+    escribe borradores: lugares, pisos mapeados, eventos, campañas, anuncios, personalización.
+    Siempre habla con **producción**.
   </Card>
 </CardGrid>
 
-Todo cambio pasa por el conector: crear o editar un lugar, guardar un piso mapeado, armar una
-campaña o guardar la personalización de un kiosco. Por eso, la primera vez que le pidas a Claude
+Todo cambio pasa por el conector: crear o editar un lugar, guardar un piso mapeado, armar un evento
+o una campaña, pedir un piso nuevo o guardar la personalización de un kiosco. Por eso, la primera vez que le pidas a Claude
 algo que escribe, te va a pedir que lo autorices.
 
 ## Autorizarlo
@@ -43,24 +43,45 @@ algo que escribe, te va a pedir que lo autorices.
 </Steps>
 
 Mientras no lo autorices, Claude no puede guardar nada. Te lo va a decir así, en vez de buscar otro
-camino. Si actualizas el plugin, vuelve a mirar `/mcp`: a veces la autorización hay que repetirla.
+camino.
+
+<Aside type="note" title="Vuelve a autorizarlo cuando MapVX agrega herramientas">
+  Cada vez que el conector suma capacidades (eventos, grupos de mapas, el Sync Center, los errores
+  de ruta, las API keys), cambia lo que autorizas, y MapVX te pide aceptarlo otra vez. Si a Claude
+  le faltan herramientas que esta documentación nombra, abre `/mcp`, elige
+  `plugin:mapvx:connector` y autorízalo de nuevo.
+</Aside>
 
 <Aside type="note" title="Tu acceso, no más">
   El conector actúa con el acceso de quien lo autorizó. Lo que tu cuenta no puede hacer en el
-  portal, tampoco lo puede hacer el conector. Un 403 es una respuesta, no algo que rodear.
+  portal, tampoco lo puede hacer el conector. Hoy, escribir borradores, pedir propuestas y correr
+  operaciones es del staff de MapVX. Un 403 es una respuesta, no algo que rodear.
 </Aside>
 
 ## Borradores y propuestas
 
 Un cambio pasa por dos momentos. Primero, el conector lo **escribe como borrador**: queda guardado
 en MapVX, lo ven quienes editan ese cliente en el portal, pero los visitantes, los kioscos y las
-apps no lo ven. Después, si pides publicarlo, Claude crea una **propuesta**: una solicitud que una
-persona con acceso al cliente revisa y aprueba en el portal. El cambio sale a los visitantes recién
-cuando se aprueba.
+apps no lo ven. Después, si pides publicarlo, Claude crea una **propuesta**: una solicitud que el
+**staff de MapVX** revisa y aprueba o rechaza en el portal, en **Aprobaciones**. El cambio sale a
+los visitantes recién cuando se aprueba.
 
 Claude te da el enlace al portal de cada borrador y de cada propuesta, y te dice que la propuesta
-espera aprobación. Lo mismo vale para borrar un lugar, activar una campaña o cambiar una
-configuración: Claude lo pide y una persona decide.
+espera aprobación. Lo mismo vale para borrar un lugar, publicar un evento, activar una campaña,
+agregar un piso o cambiar una API key: Claude lo pide y el staff de MapVX decide.
+
+Cada cambio lleva la **revisión** de lo que Claude leyó: una marca de cómo estaba. Si alguien lo
+cambia en el portal antes, el conector rechaza el cambio, y Claude vuelve a leer y lo rehace sobre lo
+que hay. Así nadie aprueba algo distinto de lo que se revisó.
+
+## Lo que corre al instante
+
+Unas pocas capacidades del staff de MapVX no son propuestas, porque no cambian contenido: volver a
+probar una ruta que falló, regenerar o cancelar el cálculo de rutas de un mapa, capturar ahora el
+CMS de un cliente o vaciar un caché. Corren apenas dices que sí, tienen un límite por persona y por
+hora, y quedan en el registro de auditoría. Claude siempre pregunta antes de cada una. Las lecturas
+del staff (personas, accesos, API keys, auditoría, errores de ruta, Sync Center) también quedan
+registradas.
 
 <Aside type="caution" title="Cambios grandes">
   Antes de tocar muchos lugares a la vez, Claude te dice qué va a cambiar y espera tu sí. Si algo no

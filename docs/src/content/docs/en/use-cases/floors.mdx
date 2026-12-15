@@ -1,0 +1,86 @@
+---
+title: Adjust your map's floors and languages
+description: "Floor names missing in a language, a new floor and the welcome text, requested from the conversation as proposals MapVX staff approve."
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+
+A **maps group** is what a kiosk, the QR or an app shows together: its maps, its floors and its
+settings (languages, zoom, welcome text, splash screens). With the [MapVX
+connector](/en/get-started/connector/), Claude reads the whole group, finds what is missing and asks
+for the changes. Each change is a **proposal**: MapVX staff approve it in the portal, and only then
+do the floors or settings change.
+
+<Aside type="note" title="Sample data">
+  This page uses the internal test map **QA Prod 26-11** (client “MapVX - oficina Chile”): its
+  three floors and two languages are real. The revisions, the proposal ids and the connector's
+  answers are **examples**, with the real shape of its answers. Nothing was approved.
+</Aside>
+
+## Review the floors
+
+<Chat>
+  <User>Which floors does QA Prod 26-11 have, and in which languages?</User>
+  <Action run="pisos-grupo" />
+  <Claude>
+    The group “QA Prod 26-11 editado” shows one map with three floors: Lobby QA (the first one shown),
+    Second QA and Rooftop QA. It is in English, the main language, and Spanish. Two things are
+    incomplete in Spanish: **Rooftop QA has no Spanish name**, so the floor selector shows it in
+    English, and the **welcome text** is only in English. Shall I ask to add both? I suggest
+    “Azotea QA” and “Bienvenido a QA Prod”.
+  </Claude>
+  <User>Yes, ask for both</User>
+  <Action run="pisos-nombre" />
+  <Action run="pisos-bienvenida" />
+  <Claude>
+    I asked for both. Nothing has changed yet: the two proposals are waiting for MapVX staff to
+    approve them in the portal, at the links in the answers.
+  </Claude>
+</Chat>
+
+## Add a floor
+
+A new floor is a proposal too. Claude needs its name, its level and its place in the selector, and
+asks for the names in the map's languages.
+
+<Chat>
+  <User>Also add a basement, below the Lobby</User>
+  <Claude>
+    I'll ask for the floor “Basement QA” (“Subterráneo QA” in Spanish), at level 0 and first in the
+    selector, below the Lobby. It will be empty until someone maps it in the editor. Shall I go
+    ahead?
+  </Claude>
+  <User>Yes</User>
+  <Action run="pisos-crear" />
+</Chat>
+
+<Steps>
+
+1. Each proposal carries the **revision** Claude read: the group's, each floor's and its settings'.
+   If someone changes something in the portal before the approval, the proposal is refused and
+   Claude reads the group again.
+
+2. MapVX staff review the proposal under **Approvals**. Deleting a floor or a group counts in the
+   proposal what goes with it (places, kiosks, QR codes), so the decision is an informed one.
+
+3. On approval, the change reaches the group's kiosks, QR and apps.
+
+</Steps>
+
+## What else you can ask
+
+The initial zoom and center of the map, the enabled languages, the group's products, the splash
+screens, the banner and the welcome logo (these three from a public link to the image), or a
+floor's level and order. To draw the new floor, go on with [map a floor with
+AI](/en/use-cases/map-a-floor/): the floor plan is not a proposal, it is uploaded in the portal.
+
+## Next
+
+<CardGrid>
+  <LinkCard title="Map a floor with AI" description="From the plan to the editor draft, with a preview." href="/en/use-cases/map-a-floor/" />
+  <LinkCard title="Translate the records" description="Place descriptions in the map's other languages." href="/en/use-cases/translate-records/" />
+</CardGrid>

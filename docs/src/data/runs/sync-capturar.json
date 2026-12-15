@@ -1,0 +1,26 @@
+{
+  "id": "sync-capturar",
+  "tool": "sync_capture_run",
+  "prompt": "Sí, captura ahora",
+  "arguments": {
+    "client": "9c45a724-f546-4110-aa4b-17bd81e14be2"
+  },
+  "isError": false,
+  "text": "{\"message\":\"Capture done for Cliente de ejemplo: 2 changes added, 0 reopened, 1 superseded.\",\"link\":\"https://mapvx.app/admin/sync-center\",\"data\":{\"client\":\"9c45a724-f546-4110-aa4b-17bd81e14be2\",\"added\":2,\"reopened\":0,\"superseded\":1,\"at\":\"2026-12-12T15:36:02.000Z\"}}",
+  "structuredContent": {
+    "message": "Capture done for Cliente de ejemplo: 2 changes added, 0 reopened, 1 superseded.",
+    "link": "https://mapvx.app/admin/sync-center",
+    "data": {
+      "client": "9c45a724-f546-4110-aa4b-17bd81e14be2",
+      "added": 2,
+      "reopened": 0,
+      "superseded": 1,
+      "at": "2026-12-12T15:36:02.000Z"
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:36:00.000Z",
+  "ms": 0,
+  "example": true
+}

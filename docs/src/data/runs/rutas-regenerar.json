@@ -1,0 +1,29 @@
+{
+  "id": "rutas-regenerar",
+  "tool": "route_regenerate_request",
+  "prompt": "Sí, pide regenerarlo",
+  "arguments": {
+    "map": "-OejemploMapa00001",
+    "revision": "2f73766517dce7a6278a4d10cff89376043f15117deffaab38b39f608f280971",
+    "mode": "full"
+  },
+  "isError": false,
+  "text": "{\"id\":\"c81e1833-52a1-41cc-af0a-e583d1a21ccd\",\"message\":\"Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).\",\"link\":\"https://mapvx.app/admin/approvals/c81e1833-52a1-41cc-af0a-e583d1a21ccd\",\"data\":{\"id\":\"c81e1833-52a1-41cc-af0a-e583d1a21ccd\",\"kind\":\"routecache.regenerate\",\"summary\":\"Regenerate the route cache of Mapa de ejemplo (full, no guard skipped)\",\"status\":\"pending\",\"expiresAt\":\"2026-12-19T15:00:00.000Z\"}}",
+  "structuredContent": {
+    "id": "c81e1833-52a1-41cc-af0a-e583d1a21ccd",
+    "message": "Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).",
+    "link": "https://mapvx.app/admin/approvals/c81e1833-52a1-41cc-af0a-e583d1a21ccd",
+    "data": {
+      "id": "c81e1833-52a1-41cc-af0a-e583d1a21ccd",
+      "kind": "routecache.regenerate",
+      "summary": "Regenerate the route cache of Mapa de ejemplo (full, no guard skipped)",
+      "status": "pending",
+      "expiresAt": "2026-12-19T15:00:00.000Z"
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:46:00.000Z",
+  "ms": 0,
+  "example": true
+}

@@ -1,0 +1,35 @@
+{
+  "id": "pisos-crear",
+  "tool": "floor_create_request",
+  "prompt": "Sí",
+  "arguments": {
+    "group": "eb6f4642-75b3-4e0b-afec-36f842fd4cd0",
+    "revision": "82a7252d081fa7db",
+    "name": "Basement QA",
+    "shortName": "B1",
+    "nameTranslations": {
+      "es": "Subterráneo QA"
+    },
+    "level": 0,
+    "index": 0
+  },
+  "isError": false,
+  "text": "{\"id\":\"540df2e5-7e42-46a2-ae1b-c180ced35ce8\",\"message\":\"Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).\",\"link\":\"https://mapvx.app/admin/approvals/540df2e5-7e42-46a2-ae1b-c180ced35ce8\",\"data\":{\"id\":\"540df2e5-7e42-46a2-ae1b-c180ced35ce8\",\"kind\":\"floor.create\",\"summary\":\"Add the floor \\\"Basement QA\\\" (level 0) to \\\"QA Prod 26-11 editado\\\"\",\"status\":\"pending\",\"expiresAt\":\"2026-12-19T15:00:00.000Z\"}}",
+  "structuredContent": {
+    "id": "540df2e5-7e42-46a2-ae1b-c180ced35ce8",
+    "message": "Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).",
+    "link": "https://mapvx.app/admin/approvals/540df2e5-7e42-46a2-ae1b-c180ced35ce8",
+    "data": {
+      "id": "540df2e5-7e42-46a2-ae1b-c180ced35ce8",
+      "kind": "floor.create",
+      "summary": "Add the floor \"Basement QA\" (level 0) to \"QA Prod 26-11 editado\"",
+      "status": "pending",
+      "expiresAt": "2026-12-19T15:00:00.000Z"
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:12:00.000Z",
+  "ms": 0,
+  "example": true
+}

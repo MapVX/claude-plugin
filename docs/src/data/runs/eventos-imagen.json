@@ -1,0 +1,30 @@
+{
+  "id": "eventos-imagen",
+  "tool": "event_set_image",
+  "prompt": "Usa esta imagen: https://cdn.example.com/feria-invierno-522x180.png",
+  "arguments": {
+    "event": "fa2ac136-dd0b-4a96-a1bb-6fcf7a987129",
+    "revision": "cb125387643eb42fc2be",
+    "url": "https://cdn.example.com/feria-invierno-522x180.png"
+  },
+  "isError": false,
+  "text": "{\"message\":\"Image set on the draft event.\",\"link\":\"https://mapvx.app/admin/events/fa2ac136-dd0b-4a96-a1bb-6fcf7a987129\",\"id\":\"fa2ac136-dd0b-4a96-a1bb-6fcf7a987129\",\"data\":{\"id\":\"fa2ac136-dd0b-4a96-a1bb-6fcf7a987129\",\"status\":\"draft\",\"hasImage\":true,\"width\":522,\"height\":180,\"revision\":\"ec42f0224928801c373f\"}}",
+  "structuredContent": {
+    "message": "Image set on the draft event.",
+    "link": "https://mapvx.app/admin/events/fa2ac136-dd0b-4a96-a1bb-6fcf7a987129",
+    "id": "fa2ac136-dd0b-4a96-a1bb-6fcf7a987129",
+    "data": {
+      "id": "fa2ac136-dd0b-4a96-a1bb-6fcf7a987129",
+      "status": "draft",
+      "hasImage": true,
+      "width": 522,
+      "height": 180,
+      "revision": "ec42f0224928801c373f"
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:01:00.000Z",
+  "ms": 0,
+  "example": true
+}

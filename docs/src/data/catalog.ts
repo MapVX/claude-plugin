@@ -317,12 +317,12 @@ export const SKILLS: Readonly<Record<string, SkillInfo>> = {
   },
   "map-audit": {
     summary:
-      "Auditar el contenido de un mapa: lugares sin forma o posición, categorías faltantes, nombres duplicados o mal escritos, pisos vacíos, fichas sin descripción, logo u horario. Muestra cada hallazgo en el mapa y no cambia nada.",
+      "Auditar el contenido de un mapa: lugares sin forma o posición, categorías faltantes, nombres duplicados o mal escritos, pisos vacíos, fichas sin descripción, logo u horario; con el conector, también sus kioscos, eventos, campañas, anuncios y ofertas y, para el staff de MapVX, sus errores de ruta y el Sync Center. Muestra cada hallazgo en el mapa y no cambia nada.",
     examples: ["Audita el mapa de ETM Day", "¿Qué le falta a este mapa antes del evento?"],
     useCase: "/use-cases/audit-map/",
     en: {
       summary:
-        "Audit a map's content: places with no shape or position, missing categories, duplicated or misspelled names, empty floors, places with no description, logo or opening hours. Shows each finding on the map and changes nothing.",
+        "Audit a map's content: places with no shape or position, missing categories, duplicated or misspelled names, empty floors, places with no description, logo or opening hours; with the connector, also its kiosks, events, campaigns, ads and offers and, for MapVX staff, its route errors and the Sync Center. Shows each finding on the map and changes nothing.",
       examples: ["Audit the ETM Day map", "What is this map missing before the event?"],
     },
   },
@@ -346,6 +346,25 @@ export const SKILLS: Readonly<Record<string, SkillInfo>> = {
       summary:
         "See and change how a map's kiosks and QR directory look: brand colors, directory, icons and typeface, with the preview in the chat. Saves drafts with the connector and publishes only if you ask.",
       examples: ["Put our brand colors on the kiosk", "Change the QR welcome text"],
+    },
+  },
+  operations: {
+    summary:
+      "Operación para el staff de MapVX con el conector: revisar el Sync Center (cambios del CMS de un cliente y sus fallas), investigar los errores de ruta y el caché de rutas, ajustar los avisos de errores y administrar las API keys de un cliente por su referencia, sin ver nunca un token. Lo que ejecuta al instante lo pregunta antes; lo demás son propuestas que el staff aprueba.",
+    examples: [
+      "¿Qué cambios del CMS esperan en el Sync Center?",
+      "¿Qué mapas fallan más al calcular rutas esta semana?",
+      "Rota la API key de la web del cliente",
+    ],
+    useCase: "/use-cases/route-errors/",
+    en: {
+      summary:
+        "Operations for MapVX staff with the connector: review the Sync Center (a client's CMS changes and its failures), investigate route errors and the route cache, adjust the error alerts and manage a client's API keys by reference, never seeing a token. What runs at once it asks first; the rest are proposals staff approve.",
+      examples: [
+        "Which CMS changes are waiting in the Sync Center?",
+        "Which maps fail to route most this week?",
+        "Rotate the API key of the client's website",
+      ],
     },
   },
   "sdk-integration": {
@@ -372,10 +391,10 @@ export const AGENTS: Readonly<
 > = {
   "map-expert": {
     summary:
-      "Un subagente para el trabajo de mapas que pide más que una consulta: auditorías, preguntas sobre todos los lugares de un mapa, rutas explicadas paso a paso y ayuda con el SDK. Trabaja en su propio contexto con las herramientas del viewer y no edita archivos.",
+      "Un subagente para el trabajo de mapas que pide más que una consulta: auditorías, preguntas sobre todos los lugares de un mapa, rutas explicadas paso a paso y ayuda con el SDK. También revisa kioscos, eventos, campañas, errores de ruta y el Sync Center. Trabaja en su propio contexto con las herramientas del viewer y las de lectura del conector: no cambia nada en MapVX ni edita archivos.",
     en: {
       summary:
-        "A subagent for map work that takes more than a lookup: audits, questions about every place of a map, routes explained step by step and help with the SDK. It works in its own context with the viewer's tools and does not edit files.",
+        "A subagent for map work that takes more than a lookup: audits, questions about every place of a map, routes explained step by step and help with the SDK. It also reviews kiosks, events, campaigns, route errors and the Sync Center. It works in its own context with the viewer's tools and the connector's read tools: it changes nothing in MapVX and does not edit files.",
     },
   },
 }

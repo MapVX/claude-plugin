@@ -1,0 +1,86 @@
+---
+title: Ajusta los pisos y los idiomas de tu mapa
+description: "Nombres de pisos que faltan en un idioma, un piso nuevo y el texto de bienvenida, pedidos desde la conversación como propuestas que aprueba el staff de MapVX."
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
+import Chat from "../../../components/chat/Chat.astro"
+import User from "../../../components/chat/User.astro"
+import Claude from "../../../components/chat/Claude.astro"
+import Action from "../../../components/chat/Action.astro"
+
+Un **grupo de mapas** es lo que muestran juntos un kiosco, el QR o una app: sus mapas, sus pisos y
+su configuración (los idiomas, el zoom, el texto de bienvenida, las pantallas de inicio). Con el
+[conector de MapVX](/get-started/connector/), Claude lee el grupo completo, encuentra lo que falta
+y pide los cambios. Cada cambio es una **propuesta**: el staff de MapVX la aprueba en el portal, y
+recién entonces cambian los pisos o la configuración.
+
+<Aside type="note" title="Datos de ejemplo">
+  Esta página usa el mapa interno de pruebas **QA Prod 26-11** (cliente «MapVX - oficina Chile»):
+  sus tres pisos y sus dos idiomas son los reales. Las revisiones, los ids de las propuestas y las
+  respuestas del conector son de **ejemplo**, con la forma real de sus respuestas. No se aprobó
+  nada.
+</Aside>
+
+## Revisar los pisos
+
+<Chat>
+  <User>¿Qué pisos tiene QA Prod 26-11 y en qué idiomas?</User>
+  <Action run="pisos-grupo" />
+  <Claude>
+    El grupo «QA Prod 26-11 editado» muestra un mapa con tres pisos: Lobby QA (el inicial), Second
+    QA y Rooftop QA. Está en inglés, el idioma principal, y en español. Hay dos cosas incompletas en
+    español: **Rooftop QA no tiene nombre en español**, así que el selector de pisos lo muestra en
+    inglés, y el **texto de bienvenida** solo está en inglés. ¿Pido agregar los dos? Te propongo
+    «Azotea QA» y «Bienvenido a QA Prod».
+  </Claude>
+  <User>Sí, pide las dos cosas</User>
+  <Action run="pisos-nombre" />
+  <Action run="pisos-bienvenida" />
+  <Claude>
+    Pedí las dos. Nada cambió todavía: las dos propuestas esperan que el staff de MapVX las apruebe
+    en el portal, en los enlaces de las respuestas.
+  </Claude>
+</Chat>
+
+## Agregar un piso
+
+Un piso nuevo también es una propuesta. Claude necesita su nombre, su nivel y su lugar en el
+selector, y pide los nombres en los idiomas del mapa.
+
+<Chat>
+  <User>Agrega también un subterráneo, bajo el Lobby</User>
+  <Claude>
+    Voy a pedir el piso «Basement QA» («Subterráneo QA» en español), en el nivel 0 y primero en el
+    selector, bajo el Lobby. Va a estar vacío hasta que alguien lo mapee en el editor. ¿Sigo?
+  </Claude>
+  <User>Sí</User>
+  <Action run="pisos-crear" />
+</Chat>
+
+<Steps>
+
+1. Cada propuesta lleva la **revisión** que Claude leyó: la del grupo, la de cada piso y la de su
+   configuración. Si alguien cambia algo en el portal antes de la aprobación, la propuesta se
+   rechaza y Claude vuelve a leer el grupo.
+
+2. El staff de MapVX revisa la propuesta en **Aprobaciones**. Borrar un piso o un grupo cuenta en
+   la propuesta lo que se va con él (lugares, kioscos, códigos QR), para que se decida sabiendo.
+
+3. Al aprobarla, el cambio llega a los kioscos, al QR y a las apps del grupo.
+
+</Steps>
+
+## Lo que también puedes pedir
+
+El zoom inicial y el centro del mapa, los idiomas activos, los productos del grupo, las pantallas de
+inicio, el banner y el logo de bienvenida (estos tres, desde un enlace público a la imagen), o
+cambiar el nivel y el orden de un piso. Para dibujar el piso nuevo, sigue con [mapear un piso con
+IA](/use-cases/map-a-floor/): el plano no es una propuesta, se sube en el portal.
+
+## Sigue con
+
+<CardGrid>
+  <LinkCard title="Mapea un piso con IA" description="Del plano al borrador del editor, con vista previa." href="/use-cases/map-a-floor/" />
+  <LinkCard title="Traduce las fichas" description="Las descripciones de los lugares en los otros idiomas del mapa." href="/use-cases/translate-records/" />
+</CardGrid>

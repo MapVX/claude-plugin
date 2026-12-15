@@ -1,0 +1,28 @@
+{
+  "id": "anuncios-activar",
+  "tool": "ad_activate_request",
+  "prompt": "Ya subí la imagen en el portal. Pide activarlo",
+  "arguments": {
+    "ad": "33153f48-103a-4ad8-a6e8-f656e6708bb6",
+    "revision": "cd4fdeeb4d3739ee7ab2f44b83ad983ea7d42ea356583feb8af08941dcbfa72e"
+  },
+  "isError": false,
+  "text": "{\"id\":\"1d904905-a36f-4588-a259-d9c10b5bc87f\",\"message\":\"Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).\",\"link\":\"https://mapvx.app/admin/approvals/1d904905-a36f-4588-a259-d9c10b5bc87f\",\"data\":{\"id\":\"1d904905-a36f-4588-a259-d9c10b5bc87f\",\"kind\":\"ad.activate\",\"summary\":\"Activate the ad \\\"Heladería Polar: 2x1 en conos\\\" (2 totems, 2027-01-05 → 2027-01-26)\",\"status\":\"pending\",\"expiresAt\":\"2026-12-19T15:00:00.000Z\"}}",
+  "structuredContent": {
+    "id": "1d904905-a36f-4588-a259-d9c10b5bc87f",
+    "message": "Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).",
+    "link": "https://mapvx.app/admin/approvals/1d904905-a36f-4588-a259-d9c10b5bc87f",
+    "data": {
+      "id": "1d904905-a36f-4588-a259-d9c10b5bc87f",
+      "kind": "ad.activate",
+      "summary": "Activate the ad \"Heladería Polar: 2x1 en conos\" (2 totems, 2027-01-05 → 2027-01-26)",
+      "status": "pending",
+      "expiresAt": "2026-12-19T15:00:00.000Z"
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:25:00.000Z",
+  "ms": 0,
+  "example": true
+}

@@ -1,9 +1,9 @@
 ---
 title: The MapVX plugin for Claude Code
-description: The map next to the conversation. Show, explore, audit, map and personalize MapVX maps from Claude Code, with drafts that a person approves.
+description: The map next to the conversation. Show, explore, audit, map and personalize MapVX maps from Claude Code, with drafts that MapVX staff approve.
 template: splash
 hero:
-  tagline: The map next to the conversation. Show, explore, audit, map and personalize MapVX maps from Claude Code, with drafts that a person approves.
+  tagline: The map next to the conversation. Show, explore, audit, map and personalize MapVX maps from Claude Code, with drafts that MapVX staff approve.
   # Relative on purpose: Starlight does not add the base to hero links, and this page is the
   # site's root, so `get-started/app/` resolves under /claude-plugin/ and under a preview alike.
   actions:
@@ -21,7 +21,7 @@ The plugin connects [Claude Code](https://claude.com/claude-code) to your MapVX 
 Claude for something in your own words (“where are the stages?”, “audit the map before the event”,
 “map floor 8 from the floor plan”) and Claude opens the map, looks up what it needs and shows you the
 result on the map. To read, it uses your MapVX portal account. When something changes, it stays
-as a draft, and it is only published when a person approves it in the portal.
+as a draft, and it is only published when MapVX staff approve it in the portal.
 
 ## What it includes
 
@@ -35,12 +35,13 @@ as a draft, and it is only published when a person approves it in the portal.
     conversation, ready for a demo or a meeting.
   </Card>
   <Card title="Skills for each task" icon="open-book">
-    Audit a map, map a floor with AI, personalize kiosks and QR, and integrate the web SDK. Claude
+    Audit a map, map a floor with AI, personalize kiosks and QR, run the Sync Center, routes and
+    API keys, and integrate the web SDK. Claude
     loads each skill only when the task needs it: you do not have to name it.
   </Card>
   <Card title="Changes with approval" icon="approve-check">
     The viewer only reads. Changes go through the MapVX connector as drafts, and publishing is a
-    proposal that a person with access to the client approves in the portal.
+    proposal that MapVX staff approve in the portal.
   </Card>
 </CardGrid>
 
@@ -70,9 +71,10 @@ publishes anything, it shows you what it is going to do and waits for your yes.
 ## Use cases
 
 Each case shows a complete task as a conversation: what the person asks, what Claude does and
-what they get. The cases about map content use **ETM Day!**, an event published in MapVX. The ones
-about usage, searches, routes and campaigns use made-up data, because a client's metrics belong to
-the client.
+what they get. The cases about published content use **ETM Day!**, an event published in MapVX. The
+ones that create or change places, events or floors use a MapVX test map. The ones about usage,
+searches, routes, campaigns, route errors, the Sync Center and API keys use made-up data, because a
+client's data belongs to the client.
 
 <CardGrid>
   <LinkCard title="Get usage data for your products" description="Sessions, routes and users of kiosks, web, QR and SDK, with charts in the chat." href="/en/use-cases/usage-data/" />
@@ -84,7 +86,20 @@ the client.
   <LinkCard title="Show accessible routes" description="Distance, time and steps, drawn in the viewer." href="/en/use-cases/accessible-routes/" />
   <LinkCard title="Audit your map before an event" description="Places with no shape, no logo or duplicated, as findings." href="/en/use-cases/audit-map/" />
   <LinkCard title="Map a floor with AI" description="From the floor plan to the editor's draft, with a preview." href="/en/use-cases/map-a-floor/" />
+  <LinkCard title="Prepare a client's quarterly report" description="Usage, searches and routes in one text for the client." href="/en/use-cases/client-report/" />
+  <LinkCard title="Create and publish an event" description="Names, dates, image and place, with approval." href="/en/use-cases/events/" />
+  <LinkCard title="Load new stores from a spreadsheet" description="Checked against the map and saved as drafts." href="/en/use-cases/load-stores/" />
+  <LinkCard title="Complete half-finished records" description="The missing category and hours, with your approval." href="/en/use-cases/complete-records/" />
+  <LinkCard title="Translate your map's records" description="The descriptions in the map's other languages." href="/en/use-cases/translate-records/" />
+  <LinkCard title="Show a store before publishing it" description="A draft as a pin, in the viewer and in the chat." href="/en/use-cases/show-draft/" />
+  <LinkCard title="Compare your map's floors" description="What kind of stores each floor has, in a table." href="/en/use-cases/compare-floors/" />
+  <LinkCard title="Resolve a complaint about a route with stairs" description="The unconnected lift, found and fixed in the draft." href="/en/use-cases/route-with-stairs/" />
+  <LinkCard title="Adjust floors and languages" description="A missing name, a new floor, the welcome text." href="/en/use-cases/floors/" />
+  <LinkCard title="Review the Sync Center changes" description="For staff: a client's CMS failures and changes." href="/en/use-cases/sync-center/" />
+  <LinkCard title="Investigate route errors" description="For staff: what fails, why, and the route cache." href="/en/use-cases/route-errors/" />
+  <LinkCard title="Manage a client's API keys" description="For staff: by ref, never seeing a token." href="/en/use-cases/api-keys/" />
   <LinkCard title="Integrate your map into your app" description="@mapvx/web-js with real ids from the map." href="/en/use-cases/integrate-sdk/" />
+  <LinkCard title="Debug an SDK map that doesn't load" description="CSP, container and credentials, in order." href="/en/use-cases/debug-sdk/" />
 </CardGrid>
 
 ## In two commands

@@ -1,0 +1,73 @@
+{
+  "id": "keys-buscar",
+  "tool": "api_key_search",
+  "prompt": "¿Qué API keys tiene el Cliente de ejemplo?",
+  "arguments": {
+    "client": "9c45a724-f546-4110-aa4b-17bd81e14be2",
+    "status": "active"
+  },
+  "isError": false,
+  "text": "{\"message\":\"3 API key(s)\",\"link\":\"https://mapvx.app/admin/api-keys\",\"data\":{\"items\":[{\"ref\":\"3f9a1c07b2d4e815\",\"name\":\"Web pública\",\"token\":\"mvx_••••••••c41e\",\"status\":\"active\",\"endpoints\":[\"exploration\",\"search\",\"map\",\"vectorMap\",\"route\"],\"origins\":[\"https://www.ejemplo.cl\"],\"lastUsedAt\":\"2026-12-12T14:58:00.000Z\"},{\"ref\":\"8c2e5d91a0f3b647\",\"name\":\"Kioscos\",\"token\":\"mvx_••••••••77d0\",\"status\":\"active\",\"endpoints\":[\"exploration\",\"search\",\"map\",\"vectorMap\",\"route\"],\"origins\":[],\"lastUsedAt\":\"2026-12-12T15:01:00.000Z\"},{\"ref\":\"51b7e3a9d6c20f84\",\"name\":\"App móvil\",\"token\":\"mvx_••••••••0a92\",\"status\":\"active\",\"endpoints\":[\"exploration\",\"search\",\"map\",\"route\"],\"origins\":[],\"lastUsedAt\":\"2026-12-11T22:14:00.000Z\"}],\"total\":3,\"page\":1,\"pageSize\":20}}",
+  "structuredContent": {
+    "message": "3 API key(s)",
+    "link": "https://mapvx.app/admin/api-keys",
+    "data": {
+      "items": [
+        {
+          "ref": "3f9a1c07b2d4e815",
+          "name": "Web pública",
+          "token": "mvx_••••••••c41e",
+          "status": "active",
+          "endpoints": [
+            "exploration",
+            "search",
+            "map",
+            "vectorMap",
+            "route"
+          ],
+          "origins": [
+            "https://www.ejemplo.cl"
+          ],
+          "lastUsedAt": "2026-12-12T14:58:00.000Z"
+        },
+        {
+          "ref": "8c2e5d91a0f3b647",
+          "name": "Kioscos",
+          "token": "mvx_••••••••77d0",
+          "status": "active",
+          "endpoints": [
+            "exploration",
+            "search",
+            "map",
+            "vectorMap",
+            "route"
+          ],
+          "origins": [],
+          "lastUsedAt": "2026-12-12T15:01:00.000Z"
+        },
+        {
+          "ref": "51b7e3a9d6c20f84",
+          "name": "App móvil",
+          "token": "mvx_••••••••0a92",
+          "status": "active",
+          "endpoints": [
+            "exploration",
+            "search",
+            "map",
+            "route"
+          ],
+          "origins": [],
+          "lastUsedAt": "2026-12-11T22:14:00.000Z"
+        }
+      ],
+      "total": 3,
+      "page": 1,
+      "pageSize": 20
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:50:00.000Z",
+  "ms": 0,
+  "example": true
+}

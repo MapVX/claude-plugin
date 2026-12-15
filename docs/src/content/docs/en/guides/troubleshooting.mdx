@@ -95,10 +95,24 @@ The viewer shows published content as the SDK serves it, and that can take a few
 Drafts never appear in the viewer, because the connector reads them; to see where a
 draft would go, ask Claude to mark it with a pin.
 
-## The connector does not appear
+## The connector does not appear, or is missing tools
 
-Authorize it in `/mcp` (see [Authorize the connector](/en/get-started/connector/)). If you had already done it and
-updated the plugin, check `/mcp` again: it may ask for authorization again.
+Authorize it in `/mcp` (see [Authorize the connector](/en/get-started/connector/)). If you already
+had and Claude says it lacks a capability this documentation names (events, floors, the Sync
+Center, route errors, API keys), MapVX added tools and the authorization has to be accepted again:
+open `/mcp`, choose `plugin:mapvx:connector` and authorize it again.
+
+## “Stale”: someone changed something first
+
+Each connector change carries the revision of what Claude read. If someone saved in the portal
+meanwhile, the connector refuses it with a message that says `stale` or `changed since`. Nothing is
+lost: Claude reads it again, tells you what changed and redoes the change on what is there now.
+
+## A proposal does not move
+
+MapVX staff approve or reject proposals in the portal, under **Approvals**. If nobody decides them,
+they expire. A proposal is also refused on approval if what it changes was touched after it was
+asked for: ask Claude to ask for it again.
 
 <Aside type="tip" title="None of these?">
   Write to MapVX support with what you asked for, what Claude answered and the error message. Do not

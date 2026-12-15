@@ -47,7 +47,9 @@ The other tools act on the open viewer. Until the page is open they answer that 
 | Remove selection, highlights, pins and routes               | `viewer_clear`                                          |
 
 Deeper work has its own skills: auditing a map's content (`map-audit`), integrating the web SDK in
-code (`sdk-integration`), the kiosks' and QR's look (`personalization`). For a long piece of map work, hand it to the `mapvx:map-expert` agent.
+code (`sdk-integration`), the kiosks' and QR's look (`personalization`), mapping a floor
+(`layout-mapping`) and, for MapVX staff, the Sync Center, route errors, the route cache and API
+keys (`operations`). For a long piece of map work, hand it to the `mapvx:map-expert` agent.
 
 Typical request, "how do I get from Adidas to the cinema without stairs":
 
@@ -64,8 +66,11 @@ Typical request, "show me Dunkin' in Parque Arauco":
 4. `viewer_show_place` with the place id and the `map`.
 
 The plugin's MapVX agent connector (the `connector` server, authorized once in `/mcp`) finds
-content too, including drafts the SDK does not serve yet; pass the ids it returns. To show where an unpublished place would go,
-use `viewer_add_markers` with its coordinates.
+content too, including drafts the SDK does not serve yet; pass the ids it returns. To show where
+an unpublished place would go, use `viewer_add_markers` with its coordinates. It also reads and
+drafts what the viewer does not show: a client's events, a map's maps groups and floors, its kiosks,
+campaigns, ads and offers. Each change is a draft or a proposal at the revision just read; MapVX
+staff approve proposals in the portal.
 
 ## Rules
 

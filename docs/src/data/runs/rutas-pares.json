@@ -1,0 +1,66 @@
+{
+  "id": "rutas-pares",
+  "tool": "route_error_repeated_list",
+  "prompt": "¿Qué rutas fallan una y otra vez en el Mapa de ejemplo?",
+  "arguments": {
+    "from": "2026-12-05",
+    "to": "2026-12-11",
+    "timezone": "America/Santiago",
+    "venue": [
+      "-OejemploMapa00001"
+    ],
+    "limit": 5
+  },
+  "isError": false,
+  "text": "{\"message\":\"3 repeated pair(s)\",\"link\":\"https://mapvx.app/admin/route-errors\",\"data\":{\"items\":[{\"fromKey\":\"kiosk:entrada-norte\",\"toKey\":\"place:banos-piso-2\",\"from\":\"Kiosco Entrada norte\",\"to\":\"Baños Piso 2\",\"reducedMobility\":true,\"failures\":118,\"status\":\"new\",\"firstSeen\":\"2026-12-06T10:12:00.000Z\",\"lastSeen\":\"2026-12-11T19:40:00.000Z\"},{\"fromKey\":\"kiosk:entrada-norte\",\"toKey\":\"place:cine\",\"from\":\"Kiosco Entrada norte\",\"to\":\"Cine\",\"reducedMobility\":true,\"failures\":29,\"status\":\"new\",\"firstSeen\":\"2026-12-06T11:02:00.000Z\",\"lastSeen\":\"2026-12-11T18:15:00.000Z\"},{\"fromKey\":\"place:patio-comidas\",\"toKey\":\"place:estacionamiento-b\",\"from\":\"Patio de comidas\",\"to\":\"Estacionamiento B\",\"reducedMobility\":false,\"failures\":6,\"status\":\"recurring\",\"firstSeen\":\"2026-10-02T13:00:00.000Z\",\"lastSeen\":\"2026-12-09T20:01:00.000Z\"}],\"malformed\":4,\"total\":3,\"hasMore\":false,\"nextOffset\":null}}",
+  "structuredContent": {
+    "message": "3 repeated pair(s)",
+    "link": "https://mapvx.app/admin/route-errors",
+    "data": {
+      "items": [
+        {
+          "fromKey": "kiosk:entrada-norte",
+          "toKey": "place:banos-piso-2",
+          "from": "Kiosco Entrada norte",
+          "to": "Baños Piso 2",
+          "reducedMobility": true,
+          "failures": 118,
+          "status": "new",
+          "firstSeen": "2026-12-06T10:12:00.000Z",
+          "lastSeen": "2026-12-11T19:40:00.000Z"
+        },
+        {
+          "fromKey": "kiosk:entrada-norte",
+          "toKey": "place:cine",
+          "from": "Kiosco Entrada norte",
+          "to": "Cine",
+          "reducedMobility": true,
+          "failures": 29,
+          "status": "new",
+          "firstSeen": "2026-12-06T11:02:00.000Z",
+          "lastSeen": "2026-12-11T18:15:00.000Z"
+        },
+        {
+          "fromKey": "place:patio-comidas",
+          "toKey": "place:estacionamiento-b",
+          "from": "Patio de comidas",
+          "to": "Estacionamiento B",
+          "reducedMobility": false,
+          "failures": 6,
+          "status": "recurring",
+          "firstSeen": "2026-10-02T13:00:00.000Z",
+          "lastSeen": "2026-12-09T20:01:00.000Z"
+        }
+      ],
+      "malformed": 4,
+      "total": 3,
+      "hasMore": false,
+      "nextOffset": null
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:41:00.000Z",
+  "ms": 0,
+  "example": true
+}

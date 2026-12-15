@@ -1,0 +1,31 @@
+{
+  "id": "kioscos-etiquetas",
+  "tool": "kiosk_tags_request",
+  "prompt": "Etiqueta el kiosco N1 como «entrada»",
+  "arguments": {
+    "totem": "9e8d7c6b-5a49-4382-a1b0-c9d8e7f6a5b4",
+    "revision": "96d07fcf40de73beb617d18a5b45b34a92bad5de5eeaa4ca7d3e5af4037a0fe4",
+    "add": [
+      "entrada"
+    ]
+  },
+  "isError": false,
+  "text": "{\"id\":\"d68c5d97-35b3-4732-af19-87b7338ec8c4\",\"message\":\"Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).\",\"link\":\"https://mapvx.app/admin/approvals/d68c5d97-35b3-4732-af19-87b7338ec8c4\",\"data\":{\"id\":\"d68c5d97-35b3-4732-af19-87b7338ec8c4\",\"kind\":\"kiosk.tags\",\"summary\":\"Change the tags of totem \\\"Entrada norte 1\\\": add entrada\",\"status\":\"pending\",\"expiresAt\":\"2026-12-19T15:00:00.000Z\"}}",
+  "structuredContent": {
+    "id": "d68c5d97-35b3-4732-af19-87b7338ec8c4",
+    "message": "Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).",
+    "link": "https://mapvx.app/admin/approvals/d68c5d97-35b3-4732-af19-87b7338ec8c4",
+    "data": {
+      "id": "d68c5d97-35b3-4732-af19-87b7338ec8c4",
+      "kind": "kiosk.tags",
+      "summary": "Change the tags of totem \"Entrada norte 1\": add entrada",
+      "status": "pending",
+      "expiresAt": "2026-12-19T15:00:00.000Z"
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:26:00.000Z",
+  "ms": 0,
+  "example": true
+}

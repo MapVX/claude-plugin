@@ -1,0 +1,66 @@
+{
+  "id": "rutas-mapas",
+  "tool": "route_errors_stats_get",
+  "prompt": "¿Qué mapas fallan más al calcular rutas esta semana?",
+  "arguments": {
+    "from": "2026-12-05",
+    "to": "2026-12-11",
+    "timezone": "America/Santiago",
+    "groupBy": "venue",
+    "sort": "failures",
+    "limit": 5
+  },
+  "isError": false,
+  "text": "{\"message\":\"12 480 route requests, 311 failures (2.5 %) from 2026-12-05 to 2026-12-11\",\"link\":\"https://mapvx.app/admin/route-errors\",\"data\":{\"totals\":{\"requests\":12480,\"failures\":311,\"noPath\":248,\"errored\":21,\"invalidRequest\":42,\"failureRate\":0.0249,\"fixed\":37,\"failing\":18},\"highlights\":{\"floor\":\"Piso 2\",\"destination\":\"Baños Piso 2\",\"errorCode\":\"NO_PATH\"},\"groups\":[{\"key\":\"-OejemploMapa00001\",\"name\":\"Mapa de ejemplo\",\"requests\":2140,\"failures\":163,\"failureRate\":0.0762},{\"key\":\"-OejemploMapa00002\",\"name\":\"Mapa de ejemplo 2\",\"requests\":3310,\"failures\":61,\"failureRate\":0.0184},{\"key\":\"-OejemploMapa00003\",\"name\":\"Mapa de ejemplo 3\",\"requests\":1985,\"failures\":40,\"failureRate\":0.0202}],\"groupsTotal\":9,\"groupsTruncated\":true}}",
+  "structuredContent": {
+    "message": "12 480 route requests, 311 failures (2.5 %) from 2026-12-05 to 2026-12-11",
+    "link": "https://mapvx.app/admin/route-errors",
+    "data": {
+      "totals": {
+        "requests": 12480,
+        "failures": 311,
+        "noPath": 248,
+        "errored": 21,
+        "invalidRequest": 42,
+        "failureRate": 0.0249,
+        "fixed": 37,
+        "failing": 18
+      },
+      "highlights": {
+        "floor": "Piso 2",
+        "destination": "Baños Piso 2",
+        "errorCode": "NO_PATH"
+      },
+      "groups": [
+        {
+          "key": "-OejemploMapa00001",
+          "name": "Mapa de ejemplo",
+          "requests": 2140,
+          "failures": 163,
+          "failureRate": 0.0762
+        },
+        {
+          "key": "-OejemploMapa00002",
+          "name": "Mapa de ejemplo 2",
+          "requests": 3310,
+          "failures": 61,
+          "failureRate": 0.0184
+        },
+        {
+          "key": "-OejemploMapa00003",
+          "name": "Mapa de ejemplo 3",
+          "requests": 1985,
+          "failures": 40,
+          "failureRate": 0.0202
+        }
+      ],
+      "groupsTotal": 9,
+      "groupsTruncated": true
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:40:00.000Z",
+  "ms": 0,
+  "example": true
+}

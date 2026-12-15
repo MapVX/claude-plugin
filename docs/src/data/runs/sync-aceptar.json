@@ -1,0 +1,32 @@
+{
+  "id": "sync-aceptar",
+  "tool": "sync_change_accept_request",
+  "prompt": "Acepta los cambios de Café Central, Librería Norte y Tienda Aurora",
+  "arguments": {
+    "client": "9c45a724-f546-4110-aa4b-17bd81e14be2",
+    "changes": [
+      "9a22b90e-caa4-43f4-a420-dc4d829ca935",
+      "8d69e0af-2c84-4c2b-a096-c61f193112f5",
+      "1b88fafd-ef59-44db-a10e-c75ea7e3a3ce"
+    ]
+  },
+  "isError": false,
+  "text": "{\"id\":\"5b2f3cfe-1387-49b8-a85b-59e76a5c005f\",\"message\":\"Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).\",\"link\":\"https://mapvx.app/admin/approvals/5b2f3cfe-1387-49b8-a85b-59e76a5c005f\",\"data\":{\"id\":\"5b2f3cfe-1387-49b8-a85b-59e76a5c005f\",\"kind\":\"sync.change-accept\",\"summary\":\"Accept 3 pending changes of Cliente de ejemplo (3 places): publishes them and rebuilds the map tiles once\",\"status\":\"pending\",\"expiresAt\":\"2026-12-19T15:00:00.000Z\"}}",
+  "structuredContent": {
+    "id": "5b2f3cfe-1387-49b8-a85b-59e76a5c005f",
+    "message": "Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).",
+    "link": "https://mapvx.app/admin/approvals/5b2f3cfe-1387-49b8-a85b-59e76a5c005f",
+    "data": {
+      "id": "5b2f3cfe-1387-49b8-a85b-59e76a5c005f",
+      "kind": "sync.change-accept",
+      "summary": "Accept 3 pending changes of Cliente de ejemplo (3 places): publishes them and rebuilds the map tiles once",
+      "status": "pending",
+      "expiresAt": "2026-12-19T15:00:00.000Z"
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:34:00.000Z",
+  "ms": 0,
+  "example": true
+}

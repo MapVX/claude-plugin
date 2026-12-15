@@ -1,6 +1,6 @@
 ---
 title: Audit your map before an event
-description: "Check that every place on a map is drawn and has a category, logo, description and hours, with the findings in the viewer and without changing anything."
+description: "Check that every place on a map is drawn and has a category, logo, description and hours, and what its kiosks, events and campaigns show, with the findings in the viewer and without changing anything."
 ---
 
 import { Aside, CardGrid, LinkCard, Tabs, TabItem } from "@astrojs/starlight/components"
@@ -64,13 +64,49 @@ map. Each finding comes with the codes of the places, so you can find them in th
   </TabItem>
 </Tabs>
 
+## Beyond the places
+
+With the [connector](/en/get-started/connector/) authorized, the audit also checks what the viewer
+does not show: the map's **kiosks**, its **events**, the **campaigns** and **ads** running on its
+kiosks, and the **offers** of the stores you name.
+
+<Chat>
+  <User>Also check the Mapa de ejemplo's kiosks and campaigns</User>
+  <Action run="auditoria-kioscos" />
+  <Action run="auditoria-campanas" />
+  <Claude>
+    The Mapa de ejemplo has **two kiosks**, both on Piso 1 and with no tags. “Tótem Acceso Norte” is
+    active and **“Tótem Acceso Sur” is inactive**: turn it on before the event. Their maps group has
+    **no campaigns**, so the kiosks show no ads between one search and the next. It is not an error:
+    it is something to decide before the event.
+  </Claude>
+</Chat>
+
+<Tabs>
+  <TabItem label="Kiosks and events">
+    Kiosks that are inactive or on no floor, or with no campaigns when the other kiosks of their
+    group have some. Active events that already ended, and published events with no place, no image
+    or no name in one of the map's languages.
+  </TabItem>
+  <TabItem label="Campaigns, ads and offers">
+    Campaigns and ads active after their end date, or with no pieces for their kiosks' screen
+    orientation. Offers of a hidden store or with no hours.
+  </TabItem>
+  <TabItem label="MapVX staff">
+    The map's route error rate and the routes that keep failing, whether its route cache predates
+    the last publish, and its Sync Center's failures and old changes. Every read is recorded in the
+    audit log. See [route errors](/en/use-cases/route-errors/) and [Sync
+    Center](/en/use-cases/sync-center/).
+  </TabItem>
+</Tabs>
+
 ## From finding to fix
 
 Ask Claude to show you a finding in the viewer (“show me the places with no category”) and it
 highlights them, floor by floor. For places that have a position but no shape, it drops pins. When
 you decide what to fix, the fix is a draft: with the [connector](/en/get-started/connector/) authorized,
-Claude can prepare the content changes (a category, a description) and request publishing, which a
-person approves in the portal. Missing shapes are drawn in the map editor, or with
+Claude can prepare the content changes (a category, a description) and request publishing, which MapVX
+staff approve in the portal. Missing shapes are drawn in the map editor, or with
 [AI mapping](/en/use-cases/map-a-floor/).
 
 <Aside type="caution" title="Findings, not facts">

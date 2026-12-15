@@ -30,9 +30,10 @@ The plugin also brings the MapVX agent connector (`connector`, the portal's MCP 
 `https://api-portal.mapvx.app/mcp`). After installing or updating, open `/mcp`, pick
 `plugin:mapvx:connector` and authorize it with your MapVX account in the browser. Its tools read
 content (drafts included), write drafts and, when you ask, publish them: `publish_request` (and the
-other `*_request` tools) creates a proposal that a person with access to the client approves in the
-portal, from the link it returns; the change goes live on that approval. It always talks to
-production: the `environment` option changes only the viewer.
+other `*_request` tools) creates a proposal that MapVX staff approve in the portal
+(`/admin/approvals`), from the link it returns; the change goes live on that approval. When MapVX
+adds connector tools, authorize it again in `/mcp`. It always talks to production: the `environment`
+option changes only the viewer.
 
 Status: early. You sign in to the viewer with your MapVX portal account. It lists the maps of your
 client, frames the map on its places, and lists the places of the current floor. You can search the

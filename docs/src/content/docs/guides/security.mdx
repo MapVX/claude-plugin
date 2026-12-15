@@ -6,7 +6,7 @@ description: Cómo protege el plugin tu cuenta y los datos de cada cliente, y la
 import { Aside, Card, CardGrid, LinkCard } from "@astrojs/starlight/components"
 
 En resumen: el plugin lee MapVX con tu cuenta y nada más que tu cuenta, cada cambio queda como
-borrador y publicar siempre requiere que una persona lo apruebe en el portal. Además, en cada
+borrador y publicar siempre requiere que el staff de MapVX lo apruebe en el portal. Además, en cada
 sesión Claude recibe las [reglas de uso](/reference/rules/) del plugin, que le dicen cómo tratar
 tus secretos, los datos de cada cliente y los cambios. Esta página explica esas reglas y lo que las
 respalda.
@@ -22,7 +22,7 @@ respalda.
     Los datos de un cliente no se mezclan con el trabajo de otro.
   </Card>
   <Card title="Borradores y propuestas" icon="approve-check">
-    Nada se publica sin que una persona lo apruebe en el portal.
+    Nada se publica sin que el staff de MapVX lo apruebe en el portal.
   </Card>
 </CardGrid>
 
@@ -56,9 +56,15 @@ minutos después de publicar.
 
 El viewer solo lee. Cambiar contenido pasa por el [conector](/get-started/connector/), que escribe
 borradores, o lo hace una persona en el portal. Publicar es una **propuesta**: Claude la crea solo
-si tú lo pides, y una persona con acceso al cliente la aprueba en el portal. Claude te da el enlace y
-te dice que espera aprobación. Antes de un cambio a muchos lugares, Claude te dice qué va a cambiar y
-espera tu sí.
+si tú lo pides, y el staff de MapVX la aprueba en el portal, en **Aprobaciones**. Claude te da el
+enlace y te dice que espera aprobación. Antes de un cambio a muchos lugares, Claude te dice qué va a
+cambiar y espera tu sí. Cada cambio lleva la revisión de lo que Claude leyó: si alguien lo cambió
+antes, el conector lo rechaza, y Claude vuelve a leer y lo rehace sobre lo que hay.
+
+Unas pocas operaciones del staff no son propuestas y corren al instante: volver a probar una ruta,
+regenerar o cancelar el cálculo de rutas, capturar el CMS de un cliente o vaciar un caché. Tienen un
+límite por persona y por hora, quedan en el registro de auditoría, y Claude pregunta antes de cada
+una.
 
 El acceso es siempre el de tu cuenta. Si MapVX niega algo (un 403), Claude te lo dice y no busca
 cómo rodearlo: pide el acceso a quien administra el cliente en el portal.
@@ -73,9 +79,19 @@ revisión del piso, así que si alguien guardó antes, Claude vuelve a leer el p
 sobre lo que hay. Y un local es su lugar: su polígono se vincula al lugar de MapVX, y su entrada, al
 local.
 
+### API keys y avisos
+
+Las API keys se nombran por su referencia y un token enmascarado. Claude no ve ni escribe un token,
+ni siquiera al crear o rotar una key: el token nuevo lo revela quien aprueba, en el portal. Revocar
+una key no se puede deshacer, y Claude lo dice antes de pedirlo. Del mismo modo, los avisos de
+errores de ruta muestran sus destinatarios enmascarados y sus webhooks y secretos solo como
+«configurado»: se cambian en el portal, nunca desde el chat.
+
 ## Staff de MapVX
 
-Las cuentas del staff de MapVX ven los mapas de todos los clientes, así que tienen reglas extra.
+Las cuentas del staff de MapVX ven los mapas de todos los clientes, y algunas lecturas son solo
+suyas: personas, accesos, API keys, auditoría, analítica, errores de ruta y el Sync Center. Cada
+una queda en el registro de auditoría, así que tienen reglas extra.
 Abren solo lo que la tarea necesita y nunca comparten datos de un cliente con otro. Los resultados
 de una auditoría son internos hasta que alguien de MapVX los revisa: se presentan como hallazgos por
 revisar, no como hechos sobre el recinto del cliente. Y como el contenido sin publicar vive en el

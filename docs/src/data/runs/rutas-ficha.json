@@ -1,0 +1,53 @@
+{
+  "id": "rutas-ficha",
+  "tool": "route_error_get",
+  "prompt": "Abre una de las fallas de los baños",
+  "arguments": {
+    "id": "e7ef79b1-9869-48e9-a125-5a55622deadb"
+  },
+  "isError": false,
+  "text": "{\"message\":\"No path: Kiosco Entrada norte → Baños Piso 2 (accessible)\",\"link\":\"https://mapvx.app/admin/route-errors\",\"id\":\"e7ef79b1-9869-48e9-a125-5a55622deadb\",\"data\":{\"id\":\"e7ef79b1-9869-48e9-a125-5a55622deadb\",\"map\":{\"firebaseId\":\"-OejemploMapa00001\",\"name\":\"Mapa de ejemplo\"},\"from\":\"Kiosco Entrada norte\",\"to\":\"Baños Piso 2\",\"reducedMobility\":true,\"kind\":\"no_path\",\"errorCode\":\"NO_PATH\",\"request\":{\"endpoint\":\"sdk_v2_route\",\"query\":{\"reducedMobility\":\"true\",\"lang\":\"es\"}},\"sdk\":{\"product\":\"totem\",\"version\":\"4.10.0\"},\"reruns\":[],\"silence\":{\"existing\":null,\"wouldCreate\":{\"reducedMobility\":true,\"errorCode\":\"NO_PATH\"}},\"revision\":\"5e03b471e9d9394fb9bd35501f78b5992fcb7a24c90853f3faa3fbd413c8e1f8\",\"at\":\"2026-12-11T19:40:00.000Z\"}}",
+  "structuredContent": {
+    "message": "No path: Kiosco Entrada norte → Baños Piso 2 (accessible)",
+    "link": "https://mapvx.app/admin/route-errors",
+    "id": "e7ef79b1-9869-48e9-a125-5a55622deadb",
+    "data": {
+      "id": "e7ef79b1-9869-48e9-a125-5a55622deadb",
+      "map": {
+        "firebaseId": "-OejemploMapa00001",
+        "name": "Mapa de ejemplo"
+      },
+      "from": "Kiosco Entrada norte",
+      "to": "Baños Piso 2",
+      "reducedMobility": true,
+      "kind": "no_path",
+      "errorCode": "NO_PATH",
+      "request": {
+        "endpoint": "sdk_v2_route",
+        "query": {
+          "reducedMobility": "true",
+          "lang": "es"
+        }
+      },
+      "sdk": {
+        "product": "totem",
+        "version": "4.10.0"
+      },
+      "reruns": [],
+      "silence": {
+        "existing": null,
+        "wouldCreate": {
+          "reducedMobility": true,
+          "errorCode": "NO_PATH"
+        }
+      },
+      "revision": "5e03b471e9d9394fb9bd35501f78b5992fcb7a24c90853f3faa3fbd413c8e1f8",
+      "at": "2026-12-11T19:40:00.000Z"
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:42:00.000Z",
+  "ms": 0,
+  "example": true
+}

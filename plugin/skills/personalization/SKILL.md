@@ -59,8 +59,8 @@ the Diseño and Íconos tabs yet: they are saved, but the QR does not show them;
      is replaced, never merged) and `patch.welcome_message` the welcome text. Never edit the theme by
      hand or write only part of it.
    - Categories: `config_operation_request {operation: "patch-menu", input: {layerId, ops}}`. Menus
-     have no drafts: this is a proposal, and the categories change on the devices when a person
-     approves it. Say so before asking.
+     have no drafts: this is a proposal, and the categories change on the devices when MapVX staff
+     approve it. Say so before asking.
      Then `viewer_appearance` again: it shows the saved draft (and "unpublished draft").
 6. **Publish only when asked.** `config_operation_request {operation: "publish-config", input:
 {layerId, draftHash}}` per product layer, with the layer's current draft hash (connector

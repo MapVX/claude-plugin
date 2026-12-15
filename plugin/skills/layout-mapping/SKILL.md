@@ -70,8 +70,8 @@ Two sides, never mixed:
    the preview as fields and saved inside `properties`. A space or point with `placeId` also adds
    its tag labels and keywords to that place's draft. For the rest of the place: `place_update`
    (description), `place_set_category`, `place_set_hours`.
-10. **Publish only when asked.** `layout_publish_request` creates a proposal; a person with the
-    editor permission approves it in the portal, and the map changes after that. Give the link and
+10. **Publish only when asked.** `layout_publish_request` creates a proposal; MapVX staff
+    approve it in the portal (`/admin/approvals`), and the map changes after that. Give the link and
     say it is waiting for approval until it is.
 
 ## Rules of thumb

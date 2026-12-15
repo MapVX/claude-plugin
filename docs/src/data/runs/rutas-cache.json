@@ -1,0 +1,41 @@
+{
+  "id": "rutas-cache",
+  "tool": "route_cache_status_get",
+  "prompt": "¿Y el caché de rutas del mapa?",
+  "arguments": {
+    "map": "-OejemploMapa00001"
+  },
+  "isError": false,
+  "text": "{\"message\":\"Route cache of Mapa de ejemplo: stale (older than the last route graph publish)\",\"link\":\"https://mapvx.app/admin/route-cache\",\"data\":{\"map\":{\"firebaseId\":\"-OejemploMapa00001\",\"name\":\"Mapa de ejemplo\"},\"servedFromCache\":true,\"status\":\"stale\",\"generatedAt\":\"2026-12-01T04:10:00.000Z\",\"graphPublishedAt\":\"2026-12-05T21:32:00.000Z\",\"noPathLast7Days\":163,\"autoRegenerate\":false,\"runs\":[{\"id\":\"4e65d3fb-e8ad-4535-a81b-021b30785b12\",\"mode\":\"full\",\"status\":\"succeeded\",\"startedAt\":\"2026-12-01T04:00:00.000Z\",\"endedAt\":\"2026-12-01T04:10:00.000Z\"}],\"revision\":\"2f73766517dce7a6278a4d10cff89376043f15117deffaab38b39f608f280971\"}}",
+  "structuredContent": {
+    "message": "Route cache of Mapa de ejemplo: stale (older than the last route graph publish)",
+    "link": "https://mapvx.app/admin/route-cache",
+    "data": {
+      "map": {
+        "firebaseId": "-OejemploMapa00001",
+        "name": "Mapa de ejemplo"
+      },
+      "servedFromCache": true,
+      "status": "stale",
+      "generatedAt": "2026-12-01T04:10:00.000Z",
+      "graphPublishedAt": "2026-12-05T21:32:00.000Z",
+      "noPathLast7Days": 163,
+      "autoRegenerate": false,
+      "runs": [
+        {
+          "id": "4e65d3fb-e8ad-4535-a81b-021b30785b12",
+          "mode": "full",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T04:00:00.000Z",
+          "endedAt": "2026-12-01T04:10:00.000Z"
+        }
+      ],
+      "revision": "2f73766517dce7a6278a4d10cff89376043f15117deffaab38b39f608f280971"
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:45:00.000Z",
+  "ms": 0,
+  "example": true
+}

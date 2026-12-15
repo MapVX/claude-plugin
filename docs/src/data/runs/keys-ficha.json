@@ -1,0 +1,48 @@
+{
+  "id": "keys-ficha",
+  "tool": "api_key_get",
+  "prompt": "Abre la de la web pública",
+  "arguments": {
+    "ref": "3f9a1c07b2d4e815"
+  },
+  "isError": false,
+  "text": "{\"message\":\"API key Web pública (active)\",\"link\":\"https://mapvx.app/admin/api-keys\",\"data\":{\"ref\":\"3f9a1c07b2d4e815\",\"name\":\"Web pública\",\"token\":\"mvx_••••••••c41e\",\"client\":{\"id\":\"9c45a724-f546-4110-aa4b-17bd81e14be2\",\"name\":\"Cliente de ejemplo\"},\"status\":\"active\",\"endpoints\":[\"exploration\",\"search\",\"map\",\"vectorMap\",\"route\"],\"scopes\":[{\"type\":\"client\",\"id\":\"9c45a724-f546-4110-aa4b-17bd81e14be2\"}],\"origins\":[\"https://www.ejemplo.cl\"],\"styles\":[],\"createdAt\":\"2025-03-14T12:00:00.000Z\",\"revision\":\"df6e08570a2a8883c5e96554023860b4536f4851164075f1402e9122d2a0c39f\"}}",
+  "structuredContent": {
+    "message": "API key Web pública (active)",
+    "link": "https://mapvx.app/admin/api-keys",
+    "data": {
+      "ref": "3f9a1c07b2d4e815",
+      "name": "Web pública",
+      "token": "mvx_••••••••c41e",
+      "client": {
+        "id": "9c45a724-f546-4110-aa4b-17bd81e14be2",
+        "name": "Cliente de ejemplo"
+      },
+      "status": "active",
+      "endpoints": [
+        "exploration",
+        "search",
+        "map",
+        "vectorMap",
+        "route"
+      ],
+      "scopes": [
+        {
+          "type": "client",
+          "id": "9c45a724-f546-4110-aa4b-17bd81e14be2"
+        }
+      ],
+      "origins": [
+        "https://www.ejemplo.cl"
+      ],
+      "styles": [],
+      "createdAt": "2025-03-14T12:00:00.000Z",
+      "revision": "df6e08570a2a8883c5e96554023860b4536f4851164075f1402e9122d2a0c39f"
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:51:00.000Z",
+  "ms": 0,
+  "example": true
+}
