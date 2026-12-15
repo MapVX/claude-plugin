@@ -6,17 +6,25 @@
 // shows each one in a section with the id `file-<name>`, so in a skill's files (plugin/skills/)
 // those links become anchors. Anywhere else such a link is left as it is.
 
-/** @param {{ base: string }} options */
-export const rehypeBase = ({ base }) => {
+/**
+ * Adds the base to one root-relative link. Safe to call twice on the same link.
+ * @param {string} base
+ * @param {string} value
+ */
+export const withBase = (base, value) => {
   const prefix = base.replace(/\/$/, "")
-  /** @param {string} value */
-  const fix = (value) =>
-    typeof value === "string" &&
+  return typeof value === "string" &&
     value.startsWith("/") &&
     !value.startsWith("//") &&
     !value.startsWith(`${prefix}/`)
-      ? `${prefix}${value}`
-      : value
+    ? `${prefix}${value}`
+    : value
+}
+
+/** @param {{ base: string }} options */
+export const rehypeBase = ({ base }) => {
+  /** @param {string} value */
+  const fix = (value) => withBase(base, value)
   /** @param {any} node @param {boolean} skill */
   const visit = (node, skill) => {
     if (node.type === "element") {
