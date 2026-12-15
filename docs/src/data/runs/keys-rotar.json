@@ -1,0 +1,29 @@
+{
+  "id": "keys-rotar",
+  "tool": "api_key_rotate_request",
+  "prompt": "Sí, rótala",
+  "arguments": {
+    "ref": "3f9a1c07b2d4e815",
+    "revision": "df6e08570a2a8883c5e96554023860b4536f4851164075f1402e9122d2a0c39f",
+    "name": "Web pública 2027"
+  },
+  "isError": false,
+  "text": "{\"id\":\"06eab8ff-12a1-49be-aff0-3c012c614cd0\",\"message\":\"Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).\",\"link\":\"https://mapvx.app/admin/approvals/06eab8ff-12a1-49be-aff0-3c012c614cd0\",\"data\":{\"id\":\"06eab8ff-12a1-49be-aff0-3c012c614cd0\",\"kind\":\"apikey.rotate\",\"summary\":\"Rotate the API key Web pública (3f9a1c07b2d4e815): a new key \\\"Web pública 2027\\\" with the same grants; the old one keeps working\",\"status\":\"pending\",\"expiresAt\":\"2026-12-19T15:00:00.000Z\"}}",
+  "structuredContent": {
+    "id": "06eab8ff-12a1-49be-aff0-3c012c614cd0",
+    "message": "Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).",
+    "link": "https://mapvx.app/admin/approvals/06eab8ff-12a1-49be-aff0-3c012c614cd0",
+    "data": {
+      "id": "06eab8ff-12a1-49be-aff0-3c012c614cd0",
+      "kind": "apikey.rotate",
+      "summary": "Rotate the API key Web pública (3f9a1c07b2d4e815): a new key \"Web pública 2027\" with the same grants; the old one keeps working",
+      "status": "pending",
+      "expiresAt": "2026-12-19T15:00:00.000Z"
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:53:00.000Z",
+  "ms": 0,
+  "example": true
+}

@@ -1,0 +1,45 @@
+{
+  "id": "sync-fallas",
+  "tool": "sync_failure_list",
+  "prompt": "¿Qué fallas hay?",
+  "arguments": {
+    "client": "9c45a724-f546-4110-aa4b-17bd81e14be2",
+    "since": "2026-12-05T00:00:00Z"
+  },
+  "isError": false,
+  "text": "{\"message\":\"2 failure(s)\",\"link\":\"https://mapvx.app/admin/sync-center\",\"data\":{\"items\":[{\"id\":\"3f524cdc-07a1-4d7c-a220-bdb049fe8dd4\",\"stage\":\"notify\",\"webhookId\":\"509bcf06-5e86-4593-aaa2-aaa378974bb1\",\"code\":\"HTTP_502\",\"message\":\"Webhook answered 502 after 5 attempts\",\"at\":\"2026-12-10T14:02:31.000Z\"},{\"id\":\"e4ab4e3b-1493-45a9-a7b4-e51cdefbaa10\",\"stage\":\"capture\",\"connection\":\"CMS tiendas\",\"code\":\"TIMEOUT\",\"message\":\"The CMS did not answer within 30 s\",\"at\":\"2026-12-08T06:00:41.000Z\"}],\"total\":2,\"limit\":20,\"offset\":0,\"hasMore\":false,\"nextOffset\":null}}",
+  "structuredContent": {
+    "message": "2 failure(s)",
+    "link": "https://mapvx.app/admin/sync-center",
+    "data": {
+      "items": [
+        {
+          "id": "3f524cdc-07a1-4d7c-a220-bdb049fe8dd4",
+          "stage": "notify",
+          "webhookId": "509bcf06-5e86-4593-aaa2-aaa378974bb1",
+          "code": "HTTP_502",
+          "message": "Webhook answered 502 after 5 attempts",
+          "at": "2026-12-10T14:02:31.000Z"
+        },
+        {
+          "id": "e4ab4e3b-1493-45a9-a7b4-e51cdefbaa10",
+          "stage": "capture",
+          "connection": "CMS tiendas",
+          "code": "TIMEOUT",
+          "message": "The CMS did not answer within 30 s",
+          "at": "2026-12-08T06:00:41.000Z"
+        }
+      ],
+      "total": 2,
+      "limit": 20,
+      "offset": 0,
+      "hasMore": false,
+      "nextOffset": null
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:31:00.000Z",
+  "ms": 0,
+  "example": true
+}

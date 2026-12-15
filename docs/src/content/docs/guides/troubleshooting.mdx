@@ -95,10 +95,24 @@ El viewer muestra lo publicado tal como lo sirve el SDK, y eso puede tardar unos
 borradores no aparecen nunca en el viewer, porque los lee el conector; para ver dónde iría un
 borrador, pídele a Claude que lo marque con un pin.
 
-## No aparece el conector
+## No aparece el conector, o le faltan herramientas
 
 Autorízalo en `/mcp` (ver [Autorizar el conector](/get-started/connector/)). Si ya lo habías hecho y
-actualizaste el plugin, vuelve a mirar `/mcp`: puede pedir la autorización otra vez.
+Claude dice que no tiene una capacidad que esta documentación nombra (los eventos, los pisos, el
+Sync Center, los errores de ruta, las API keys), MapVX agregó herramientas y hay que aceptar la
+autorización otra vez: abre `/mcp`, elige `plugin:mapvx:connector` y autorízalo de nuevo.
+
+## «Stale»: alguien cambió algo antes
+
+Cada cambio del conector lleva la revisión de lo que Claude leyó. Si alguien guardó en el portal
+mientras tanto, el conector lo rechaza con un mensaje que dice `stale` o `changed since`. No se
+perdió nada: Claude vuelve a leer, te dice qué cambió y rehace el cambio sobre lo que hay ahora.
+
+## Una propuesta no avanza
+
+Las propuestas las aprueba o rechaza el staff de MapVX en el portal, en **Aprobaciones**. Si
+nadie las decide, vencen. Una propuesta también se rechaza al aprobarla si lo que cambia se tocó
+después de pedirla: pídele a Claude que la pida otra vez.
 
 <Aside type="tip" title="¿Nada de esto?">
   Escríbele a soporte de MapVX con lo que pediste, lo que respondió Claude y el mensaje de error. No

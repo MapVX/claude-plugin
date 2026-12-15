@@ -24928,7 +24928,7 @@ var runAppearance = async (deps, input) => {
         operation: "patch-menu",
         input: { layerId: layerRef(product), ops: files.menuOps }
       },
-      why: "the Directory categories: menus have no drafts, so this is a proposal a person approves; it applies on approval"
+      why: "the Directory categories: menus have no drafts, so this is a proposal MapVX staff approve; it applies on approval"
     });
   }
   const uploads = files.pending.map((asset) => ({
@@ -25117,7 +25117,7 @@ var INSTRUCTIONS = [
   "of interest inside it; a client is the company that owns the maps.",
   "The viewer shows published content as the MapVX account signed in to the viewer sees it.",
   "It changes nothing in MapVX: changes go through the MapVX agent connector (the plugin's connector",
-  "server), which writes drafts and, when asked, requests publishing; a person approves it in the portal.",
+  "server), which writes drafts and, when asked, requests publishing; MapVX staff approve it in the portal.",
   "Never ask for a password or a token: a person signs in in the viewer itself.",
   "Layout mode (viewer_show_layout and the viewer_layout_* tools) draws a maps group's layout editor draft",
   "and floor plans over the map, lets you read a floor plan as an image, and previews features you propose",

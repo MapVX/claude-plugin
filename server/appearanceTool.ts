@@ -600,7 +600,7 @@ export const runAppearance = async (deps: AppearanceDeps, input: AppearanceInput
         operation: "patch-menu",
         input: { layerId: layerRef(product), ops: files.menuOps },
       },
-      why: "the Directory categories: menus have no drafts, so this is a proposal a person approves; it applies on approval",
+      why: "the Directory categories: menus have no drafts, so this is a proposal MapVX staff approve; it applies on approval",
     })
   }
   // A theme or a menu only ever holds stored URLs: while a file is not uploaded, saving starts with

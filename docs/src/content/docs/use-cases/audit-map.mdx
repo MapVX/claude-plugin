@@ -1,6 +1,6 @@
 ---
 title: Audita tu mapa antes de un evento
-description: "Revisar que cada lugar de un mapa se dibuje y tenga categoría, logo, descripción y horario, con los hallazgos en el viewer y sin cambiar nada."
+description: "Revisar que cada lugar de un mapa se dibuje y tenga categoría, logo, descripción y horario, y lo que muestran sus kioscos, eventos y campañas, con los hallazgos en el viewer y sin cambiar nada."
 ---
 
 import { Aside, CardGrid, LinkCard, Tabs, TabItem } from "@astrojs/starlight/components"
@@ -64,13 +64,49 @@ mapa. Cada hallazgo viene con los códigos de los lugares, para encontrarlos en 
   </TabItem>
 </Tabs>
 
+## Más allá de los lugares
+
+Con el [conector](/get-started/connector/) autorizado, la auditoría también revisa lo que el viewer
+no muestra: los **kioscos** del mapa, sus **eventos**, las **campañas** y los **anuncios** que
+corren en sus kioscos, y las **ofertas** de los locales que nombres.
+
+<Chat>
+  <User>Revisa también los kioscos y las campañas del Mapa de ejemplo</User>
+  <Action run="auditoria-kioscos" />
+  <Action run="auditoria-campanas" />
+  <Claude>
+    El Mapa de ejemplo tiene **dos kioscos**, los dos en el Piso 1 y sin etiquetas. «Tótem Acceso
+    Norte» está activo y **«Tótem Acceso Sur» está inactivo**: conviene encenderlo antes del evento.
+    Su grupo de mapas **no tiene campañas**, así que los kioscos no muestran publicidad entre una
+    búsqueda y otra. No es un error: es algo para decidir antes del evento.
+  </Claude>
+</Chat>
+
+<Tabs>
+  <TabItem label="Kioscos y eventos">
+    Kioscos inactivos o sin piso, o sin campañas cuando los demás kioscos de su grupo sí tienen.
+    Eventos activos que ya terminaron, y eventos publicados sin lugar, sin imagen o sin nombre en
+    algún idioma del mapa.
+  </TabItem>
+  <TabItem label="Campañas, anuncios y ofertas">
+    Campañas y anuncios activos después de su fecha de término, o sin piezas para la orientación de
+    pantalla de sus kioscos. Ofertas de un local oculto o sin horario.
+  </TabItem>
+  <TabItem label="Staff de MapVX">
+    La tasa de errores de ruta del mapa y las rutas que fallan una y otra vez, si su caché de rutas
+    es anterior a la última publicación, y las fallas y los cambios antiguos de su Sync Center. Cada
+    lectura queda en el registro de auditoría. Ver [errores de ruta](/use-cases/route-errors/) y
+    [Sync Center](/use-cases/sync-center/).
+  </TabItem>
+</Tabs>
+
 ## Del hallazgo al arreglo
 
 Pídele a Claude que te muestre un hallazgo en el viewer («muéstrame los lugares sin categoría») y
 los destaca, piso por piso. Para los lugares que tienen posición pero no forma, pone pines. Cuando
 decidas qué arreglar, el arreglo es un borrador: con el [conector](/get-started/connector/) autorizado,
 Claude puede preparar los cambios de contenido (una categoría, una descripción) y pedir su
-publicación, que una persona aprueba en el portal. Las formas que faltan se dibujan en el editor de
+publicación, que el staff de MapVX aprueba en el portal. Las formas que faltan se dibujan en el editor de
 mapas, o con el [mapeo con IA](/use-cases/map-a-floor/).
 
 <Aside type="caution" title="Hallazgos, no hechos">

@@ -1,0 +1,113 @@
+---
+title: Investigate route errors
+description: "For MapVX staff: which maps fail to route, which routes keep failing, why, and how to fix it with the route cache, from the conversation."
+---
+
+import { Aside, CardGrid, LinkCard, Steps, Tabs, TabItem } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+
+When a kiosk, the website or an app asks for a route and MapVX cannot find one, the failure is
+recorded: from where, to where, whether it was step-free and what came back. With the [MapVX
+connector](/en/get-started/connector/), Claude reads those failures, finds the ones that repeat,
+tries them again and checks the map's **route cache**, the routes MapVX works out in advance to
+answer fast. It is **MapVX staff** work, and every read is recorded in the audit log.
+
+<Aside type="note" title="Sample data">
+  A client's route errors belong to them, so this page uses **made-up data** for a “Mapa de
+  ejemplo” and two more maps. They have the same shape as the connector's real answers.
+</Aside>
+
+## Where it fails
+
+<Chat>
+  <User>Which maps fail to route most this week?</User>
+  <Action run="rutas-mapas" />
+  <Claude>
+    From December 5 to 11 there were 12,480 route requests and 311 failures (2.5 %). Almost half
+    come from one map: the **Mapa de ejemplo** failed 163 out of 2,140 times (7.6 %), three times
+    more than the next ones. Most are “no path”, and the destination that fails most is Baños
+    Piso 2.
+  </Claude>
+  <User>Which routes keep failing on the Mapa de ejemplo?</User>
+  <Action run="rutas-pares" />
+  <Claude>
+    Two new routes explain almost all of it, and both are **step-free** and start at the north
+    entrance kiosk: to Baños Piso 2 (118 failures) and to the Cine (29). They started on December
+    6. The third, from the food court to parking B, fails rarely and since October.
+  </Claude>
+</Chat>
+
+## Why it fails
+
+<Chat>
+  <User>Open one of the restroom failures</User>
+  <Action run="rutas-ficha" />
+  <Claude>
+    It is a “no path” on the step-free route, asked from the kiosk with SDK 4.10.0. Nobody has
+    tried it again yet. Shall I ask for it again now, from the server? It runs at once and is
+    recorded in the audit log.
+  </Claude>
+  <User>Yes, try it again</User>
+  <Action run="rutas-reejecutar" />
+  <User>And the map's route cache?</User>
+  <Action run="rutas-cache" />
+  <Claude>
+    Still no path, and the cache explains it: the Mapa de ejemplo's routes were worked out on
+    **December 1**, but the route network was published again on **December 5**, and the cache
+    does not regenerate by itself on each publish. The failures started right after. I suggest
+    asking for a full regeneration, without skipping any of its guards.
+  </Claude>
+  <User>Yes, ask to regenerate it</User>
+  <Action run="rutas-regenerar" />
+  <Claude>
+    I asked to regenerate the Mapa de ejemplo's route cache. Nothing has changed yet: the proposal
+    is waiting for MapVX staff's approval in the portal. When it finishes, I can try the restroom
+    route again if you like.
+  </Claude>
+</Chat>
+
+To see the failing route on the map, ask Claude to draw it in the viewer: it shows the standard
+path and, if there is one, the step-free one. If the problem is in the route network (a lift not
+connected, a missing arc), go on with [fix a route with stairs](/en/use-cases/route-with-stairs/).
+
+## What runs at once and what waits
+
+<Tabs>
+  <TabItem label="Reads">
+    The errors, the repeated routes, one failure and the cache status are only read. They change
+    nothing, but every read is recorded in the audit log: Claude reads what the question needs.
+  </TabItem>
+  <TabItem label="Operations">
+    Trying a failure again, regenerating some places of a map, cancelling or retrying a
+    regeneration and dropping the SDK cache **run at once**, limited per person per hour. Claude
+    says what will run and waits for your yes every time.
+  </TabItem>
+  <TabItem label="Proposals">
+    Regenerating a whole map or several maps, regenerating on every publish, marking a failure as
+    expected and changing the error alerts are **proposals** MapVX staff approve in the portal.
+  </TabItem>
+</Tabs>
+
+<Steps>
+
+1. A regeneration skips a guard (rewriting everything, accepting that the map loses routes, or
+   content flagged as anomalous) only if you ask for it in those words, after reading the
+   regeneration that flagged it. The proposal names it.
+
+2. A failure that cannot be fixed (a route that cannot exist, test traffic) is marked as expected
+   for a while or forever: it is still recorded, but sends no alert.
+
+3. The error alerts show their recipients masked and their webhooks only as “configured”. What
+   changes is their frequency, their filters or whether they are on, never who they reach.
+
+</Steps>
+
+## Next
+
+<CardGrid>
+  <LinkCard title="Fix a route with stairs" description="The unconnected lift, found and fixed in the draft." href="/en/use-cases/route-with-stairs/" />
+  <LinkCard title="Review the Sync Center changes" description="What the client's CMS proposes, accepted by proposal." href="/en/use-cases/sync-center/" />
+</CardGrid>

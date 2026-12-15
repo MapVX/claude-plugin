@@ -1,0 +1,28 @@
+{
+  "id": "eventos-publicar",
+  "tool": "event_publish_request",
+  "prompt": "Pide publicarlo",
+  "arguments": {
+    "event": "fa2ac136-dd0b-4a96-a1bb-6fcf7a987129",
+    "revision": "ec42f0224928801c373f"
+  },
+  "isError": false,
+  "text": "{\"id\":\"4f9d0eb6-b55a-44c7-ade7-a07eed20de89\",\"message\":\"Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).\",\"link\":\"https://mapvx.app/admin/approvals/4f9d0eb6-b55a-44c7-ade7-a07eed20de89\",\"data\":{\"id\":\"4f9d0eb6-b55a-44c7-ade7-a07eed20de89\",\"kind\":\"event.publish\",\"summary\":\"Publish the event \\\"QA Winter Fair\\\" (venue QA Prod 26-11, 7 occurrences)\",\"status\":\"pending\",\"expiresAt\":\"2026-12-19T15:00:00.000Z\"}}",
+  "structuredContent": {
+    "id": "4f9d0eb6-b55a-44c7-ade7-a07eed20de89",
+    "message": "Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).",
+    "link": "https://mapvx.app/admin/approvals/4f9d0eb6-b55a-44c7-ade7-a07eed20de89",
+    "data": {
+      "id": "4f9d0eb6-b55a-44c7-ade7-a07eed20de89",
+      "kind": "event.publish",
+      "summary": "Publish the event \"QA Winter Fair\" (venue QA Prod 26-11, 7 occurrences)",
+      "status": "pending",
+      "expiresAt": "2026-12-19T15:00:00.000Z"
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:03:00.000Z",
+  "ms": 0,
+  "example": true
+}

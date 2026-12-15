@@ -1,0 +1,31 @@
+{
+  "id": "rutas-reejecutar",
+  "tool": "route_error_rerun",
+  "prompt": "Sí, vuelve a probarla",
+  "arguments": {
+    "id": "e7ef79b1-9869-48e9-a125-5a55622deadb"
+  },
+  "isError": false,
+  "text": "{\"message\":\"Still no path (HTTP 404, 212 ms). The failure stays failing.\",\"link\":\"https://mapvx.app/admin/route-errors\",\"id\":\"e7ef79b1-9869-48e9-a125-5a55622deadb\",\"data\":{\"routed\":false,\"status\":404,\"latencyMs\":212,\"target\":\"same\",\"query\":{\"reducedMobility\":\"true\",\"lang\":\"es\"},\"checkStatus\":\"failing\"}}",
+  "structuredContent": {
+    "message": "Still no path (HTTP 404, 212 ms). The failure stays failing.",
+    "link": "https://mapvx.app/admin/route-errors",
+    "id": "e7ef79b1-9869-48e9-a125-5a55622deadb",
+    "data": {
+      "routed": false,
+      "status": 404,
+      "latencyMs": 212,
+      "target": "same",
+      "query": {
+        "reducedMobility": "true",
+        "lang": "es"
+      },
+      "checkStatus": "failing"
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:44:00.000Z",
+  "ms": 0,
+  "example": true
+}

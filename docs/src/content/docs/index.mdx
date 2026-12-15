@@ -1,9 +1,9 @@
 ---
 title: El plugin de MapVX para Claude Code
-description: El mapa junto a la conversación. Muestra, recorre, audita, mapea y personaliza los mapas de MapVX desde Claude Code, con borradores que una persona aprueba.
+description: El mapa junto a la conversación. Muestra, recorre, audita, mapea y personaliza los mapas de MapVX desde Claude Code, con borradores que el staff de MapVX aprueba.
 template: splash
 hero:
-  tagline: El mapa junto a la conversación. Muestra, recorre, audita, mapea y personaliza los mapas de MapVX desde Claude Code, con borradores que una persona aprueba.
+  tagline: El mapa junto a la conversación. Muestra, recorre, audita, mapea y personaliza los mapas de MapVX desde Claude Code, con borradores que el staff de MapVX aprueba.
   # Relative on purpose: Starlight does not add the base to hero links, and this page is the
   # site's root, so `get-started/app/` resolves under /claude-plugin/ and under a preview alike.
   actions:
@@ -21,7 +21,7 @@ El plugin conecta [Claude Code](https://claude.com/claude-code) con tus mapas de
 algo a Claude en tus palabras («¿dónde están los escenarios?», «audita el mapa antes del evento»,
 «mapea el piso 8 desde el plano») y Claude abre el mapa, busca lo que hace falta y te muestra el
 resultado sobre el mapa. Para leer usa tu cuenta del portal de MapVX. Cuando algo cambia, queda
-como borrador, y solo se publica cuando una persona lo aprueba en el portal.
+como borrador, y solo se publica cuando el staff de MapVX lo aprueba en el portal.
 
 ## Qué trae
 
@@ -35,12 +35,13 @@ como borrador, y solo se publica cuando una persona lo aprueba en el portal.
     dibujan dentro de la conversación, listos para una demo o una reunión.
   </Card>
   <Card title="Skills para cada tarea" icon="open-book">
-    Auditar un mapa, mapear un piso con IA, personalizar kioscos y QR, e integrar el SDK web. Claude
+    Auditar un mapa, mapear un piso con IA, personalizar kioscos y QR, operar el Sync Center, las
+    rutas y las API keys, e integrar el SDK web. Claude
     carga cada skill solo cuando la tarea la necesita: no hace falta nombrarla.
   </Card>
   <Card title="Cambios con aprobación" icon="approve-check">
     El viewer solo lee. Los cambios pasan por el conector de MapVX como borradores, y publicar es
-    una propuesta que una persona con acceso al cliente aprueba en el portal.
+    una propuesta que el staff de MapVX aprueba en el portal.
   </Card>
 </CardGrid>
 
@@ -71,8 +72,9 @@ guardar o publicar algo, te muestra lo que va a hacer y espera tu sí.
 
 Cada caso muestra una tarea completa como conversación: lo que pide la persona, lo que hace Claude
 y lo que obtiene. Los casos sobre el contenido publicado usan **ETM Day!**, un evento publicado en
-MapVX. Los que crean o cambian lugares usan locales inventados en un mapa de prueba de MapVX. Los de
-uso, búsquedas, rutas y campañas usan datos inventados, porque las métricas de un cliente son suyas.
+MapVX. Los que crean o cambian lugares, eventos o pisos usan un mapa de prueba de MapVX. Los de
+uso, búsquedas, rutas, campañas, errores de ruta, Sync Center y API keys usan datos inventados,
+porque los datos de un cliente son suyos.
 
 <CardGrid>
   <LinkCard title="Obtén los datos de uso de tus productos" description="Sesiones, rutas y usuarios de kioscos, web, QR y SDK, con gráficos en el chat." href="/use-cases/usage-data/" />
@@ -81,6 +83,7 @@ uso, búsquedas, rutas y campañas usan datos inventados, porque las métricas d
   <LinkCard title="Prepara el informe del trimestre" description="Uso, búsquedas y rutas en un texto para el cliente." href="/use-cases/client-report/" />
   <LinkCard title="Crea campañas de publicidad desde tu agente" description="Borrador, video, horarios y activación con aprobación." href="/use-cases/ad-campaigns/" />
   <LinkCard title="Personaliza tus kioscos y tu QR" description="Prueba tus colores con la vista previa, sin guardar." href="/use-cases/personalize/" />
+  <LinkCard title="Crea y publica un evento" description="Nombres, fechas, imagen y lugar, con aprobación." href="/use-cases/events/" />
   <LinkCard title="Carga locales desde una planilla" description="Revisados contra el mapa y guardados como borradores." href="/use-cases/load-stores/" />
   <LinkCard title="Completa las fichas a medias" description="La categoría y el horario que faltan, con tu aprobación." href="/use-cases/complete-records/" />
   <LinkCard title="Traduce las fichas de tu mapa" description="Las descripciones en los otros idiomas del mapa." href="/use-cases/translate-records/" />
@@ -90,7 +93,11 @@ uso, búsquedas, rutas y campañas usan datos inventados, porque las métricas d
   <LinkCard title="Audita tu mapa antes de un evento" description="Lugares sin forma, sin logo o duplicados, como hallazgos." href="/use-cases/audit-map/" />
   <LinkCard title="Mapea un piso con IA" description="Del plano al borrador del editor, con vista previa." href="/use-cases/map-a-floor/" />
   <LinkCard title="Compara los pisos de tu mapa" description="Qué tipo de locales tiene cada piso, en una tabla." href="/use-cases/compare-floors/" />
+  <LinkCard title="Ajusta los pisos y los idiomas" description="Un nombre que falta, un piso nuevo, la bienvenida." href="/use-cases/floors/" />
   <LinkCard title="Resuelve un reclamo por una ruta con escalera" description="El ascensor sin conectar, encontrado y arreglado en el borrador." href="/use-cases/route-with-stairs/" />
+  <LinkCard title="Revisa los cambios del Sync Center" description="Para el staff: fallas y cambios del CMS de un cliente." href="/use-cases/sync-center/" />
+  <LinkCard title="Investiga los errores de ruta" description="Para el staff: qué falla, por qué, y el caché de rutas." href="/use-cases/route-errors/" />
+  <LinkCard title="Administra las API keys de un cliente" description="Para el staff: por referencia, sin ver nunca un token." href="/use-cases/api-keys/" />
   <LinkCard title="Integra tu mapa en tu app" description="@mapvx/web-js con ids reales del mapa." href="/use-cases/integrate-sdk/" />
   <LinkCard title="Depura un mapa del SDK que no carga" description="La CSP, el contenedor y las credenciales, en orden." href="/use-cases/debug-sdk/" />
 </CardGrid>

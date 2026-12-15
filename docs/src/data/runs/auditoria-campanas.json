@@ -1,0 +1,27 @@
+{
+  "id": "auditoria-campanas",
+  "tool": "campaign_list",
+  "prompt": "Revisa también los kioscos y las campañas del Mapa de ejemplo",
+  "arguments": {
+    "mapsGroup": "0b7e4c1a-5d2f-4e83-9a16-3c8f7d20b541"
+  },
+  "isError": false,
+  "text": "{\"message\":\"0 campaign(s)\",\"link\":\"https://mapvx.app/admin/channels/campaigns\",\"data\":{\"items\":[],\"total\":0,\"limit\":25,\"offset\":0,\"hasMore\":false,\"nextOffset\":null}}",
+  "structuredContent": {
+    "message": "0 campaign(s)",
+    "link": "https://mapvx.app/admin/channels/campaigns",
+    "data": {
+      "items": [],
+      "total": 0,
+      "limit": 25,
+      "offset": 0,
+      "hasMore": false,
+      "nextOffset": null
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T23:40:05.000Z",
+  "ms": 0,
+  "example": true
+}

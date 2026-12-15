@@ -1,0 +1,111 @@
+{
+  "id": "sync-pendientes",
+  "tool": "sync_pending_change_list",
+  "prompt": "Muéstrame los cambios que esperan",
+  "arguments": {
+    "client": "9c45a724-f546-4110-aa4b-17bd81e14be2",
+    "parentPlaceId": "-OejemploMapa00001",
+    "limit": 10
+  },
+  "isError": false,
+  "text": "{\"message\":\"14 change(s) on 6 place(s), first 6\",\"link\":\"https://mapvx.app/admin/sync-center\",\"data\":{\"items\":[{\"place\":{\"id\":\"f64551fc-d6f0-4823-ab87-971cfb914464\",\"name\":\"Café Central\"},\"map\":\"Mapa de ejemplo\",\"storeCode\":\"L-112\",\"operation\":\"CHANGE\",\"fields\":[{\"field\":\"openingHours\",\"current\":\"Lu-Do 09:00-21:00\",\"options\":[{\"id\":\"9a22b90e-caa4-43f4-a420-dc4d829ca935\",\"value\":\"Lu-Do 08:00-22:00\",\"at\":\"2026-12-11T06:00:00.000Z\"}],\"optionsTotal\":1}]},{\"place\":{\"id\":\"3946ca64-ff78-493c-a610-90a437cbb6b3\",\"name\":\"Librería Norte\"},\"map\":\"Mapa de ejemplo\",\"storeCode\":\"L-120\",\"operation\":\"CHANGE\",\"fields\":[{\"field\":\"phone\",\"current\":\"+56 2 2345 6789\",\"options\":[{\"id\":\"8d69e0af-2c84-4c2b-a096-c61f193112f5\",\"value\":\"+56 2 2345 6000\",\"at\":\"2026-12-11T06:00:00.000Z\"}],\"optionsTotal\":1}]},{\"place\":{\"id\":null,\"name\":\"Tienda Aurora\"},\"map\":\"Mapa de ejemplo\",\"storeCode\":\"L-208\",\"operation\":\"CREATE\",\"fields\":[{\"field\":\"name\",\"current\":null,\"options\":[{\"id\":\"1b88fafd-ef59-44db-a10e-c75ea7e3a3ce\",\"value\":\"Tienda Aurora\",\"at\":\"2026-12-10T06:00:00.000Z\"}],\"optionsTotal\":1}]},{\"place\":{\"id\":\"ab71fc4c-8a1c-4d62-a920-2b36ee7c07dd\",\"name\":\"Óptica Sur\"},\"map\":\"Mapa de ejemplo\",\"storeCode\":\"L-031\",\"operation\":\"DELETE\",\"fields\":[],\"since\":\"2026-11-20T06:00:00.000Z\"}],\"total\":6,\"changesTotal\":14,\"limit\":10,\"offset\":0,\"hasMore\":false,\"nextOffset\":null}}",
+  "structuredContent": {
+    "message": "14 change(s) on 6 place(s), first 6",
+    "link": "https://mapvx.app/admin/sync-center",
+    "data": {
+      "items": [
+        {
+          "place": {
+            "id": "f64551fc-d6f0-4823-ab87-971cfb914464",
+            "name": "Café Central"
+          },
+          "map": "Mapa de ejemplo",
+          "storeCode": "L-112",
+          "operation": "CHANGE",
+          "fields": [
+            {
+              "field": "openingHours",
+              "current": "Lu-Do 09:00-21:00",
+              "options": [
+                {
+                  "id": "9a22b90e-caa4-43f4-a420-dc4d829ca935",
+                  "value": "Lu-Do 08:00-22:00",
+                  "at": "2026-12-11T06:00:00.000Z"
+                }
+              ],
+              "optionsTotal": 1
+            }
+          ]
+        },
+        {
+          "place": {
+            "id": "3946ca64-ff78-493c-a610-90a437cbb6b3",
+            "name": "Librería Norte"
+          },
+          "map": "Mapa de ejemplo",
+          "storeCode": "L-120",
+          "operation": "CHANGE",
+          "fields": [
+            {
+              "field": "phone",
+              "current": "+56 2 2345 6789",
+              "options": [
+                {
+                  "id": "8d69e0af-2c84-4c2b-a096-c61f193112f5",
+                  "value": "+56 2 2345 6000",
+                  "at": "2026-12-11T06:00:00.000Z"
+                }
+              ],
+              "optionsTotal": 1
+            }
+          ]
+        },
+        {
+          "place": {
+            "id": null,
+            "name": "Tienda Aurora"
+          },
+          "map": "Mapa de ejemplo",
+          "storeCode": "L-208",
+          "operation": "CREATE",
+          "fields": [
+            {
+              "field": "name",
+              "current": null,
+              "options": [
+                {
+                  "id": "1b88fafd-ef59-44db-a10e-c75ea7e3a3ce",
+                  "value": "Tienda Aurora",
+                  "at": "2026-12-10T06:00:00.000Z"
+                }
+              ],
+              "optionsTotal": 1
+            }
+          ]
+        },
+        {
+          "place": {
+            "id": "ab71fc4c-8a1c-4d62-a920-2b36ee7c07dd",
+            "name": "Óptica Sur"
+          },
+          "map": "Mapa de ejemplo",
+          "storeCode": "L-031",
+          "operation": "DELETE",
+          "fields": [],
+          "since": "2026-11-20T06:00:00.000Z"
+        }
+      ],
+      "total": 6,
+      "changesTotal": 14,
+      "limit": 10,
+      "offset": 0,
+      "hasMore": false,
+      "nextOffset": null
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:32:00.000Z",
+  "ms": 0,
+  "example": true
+}

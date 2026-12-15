@@ -1,0 +1,97 @@
+---
+title: Manage a client's API keys
+description: "For MapVX staff: which API keys a client has, what each one allows, and changing its origins or rotating it by proposal, without the token ever going through the chat."
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+
+**API keys** are the keys a client's website, kiosks or app load their maps with through the MapVX
+SDK. Each one says what it may ask for (maps, searches, routes), from which sites (its origins) and
+for which places. With the [MapVX connector](/en/get-started/connector/), Claude finds them,
+explains what each one allows and asks for changes as proposals. It is **MapVX staff** work, and
+every read is recorded in the audit log.
+
+<Aside type="caution" title="The token never goes through the chat">
+  Claude names each key by its **ref** and a masked token. It does not see, ask for or write a
+  token, not even when creating or rotating a key: the approver reveals the new token in the
+  portal's API keys page and hands it over outside the chat.
+</Aside>
+
+<Aside type="note" title="Sample data">
+  This page uses **made-up** keys, refs and sites of a “Cliente de ejemplo”, with the real shape of
+  the connector's answers.
+</Aside>
+
+## Which keys it has
+
+<Chat>
+  <User>Which API keys does the Cliente de ejemplo have?</User>
+  <Action run="keys-buscar" />
+  <Claude>
+    It has three active keys: **Web pública** (for www.ejemplo.cl), **Kioscos** and **App móvil**.
+    All three were used in the last 24 hours. Kioscos and App móvil do not limit their origins, as
+    usual for a kiosk or an app; the website key only works from its site.
+  </Claude>
+  <User>Open the public website one</User>
+  <Action run="keys-ficha" />
+  <Claude>
+    The Web pública key (ref 3f9a1c07b2d4e815) loads maps, searches, vector maps, exploration and
+    routes for every map of the client, and only from https://www.ejemplo.cl. It exists since March
+    2025.
+  </Claude>
+</Chat>
+
+## Change it
+
+Each change is a **proposal** at the revision Claude read, with only what changes. If someone
+changes the key in the portal before the approval, the proposal is refused and Claude reads it
+again.
+
+<Chat>
+  <User>Add the staging site https://staging.ejemplo.cl to its origins</User>
+  <Action run="keys-origenes" />
+  <Claude>
+    I asked to add https://staging.ejemplo.cl to Web pública's origins. Nothing has changed yet: the
+    proposal is waiting for MapVX staff's approval in the portal.
+  </Claude>
+  <User>The client thinks the token leaked in a repository. What do we do?</User>
+  <Claude>
+    I suggest **rotating** it: a new key, “Web pública 2027”, with the same grants and origins. The
+    old one keeps working so the website does not go down. Once the website uses the new token, the
+    old one is revoked, and that cannot be undone. Shall I ask for the rotation?
+  </Claude>
+  <User>Yes, rotate it</User>
+  <Action run="keys-rotar" />
+  <Claude>
+    I asked for the rotation. When staff approve it, the new token is revealed in the portal's API
+    keys page, not here. Tell me when the website uses it and I'll ask to revoke the old one.
+  </Claude>
+</Chat>
+
+<Steps>
+
+1. **Creating** a key needs the client, a name, what it may ask for, for which places and from
+   which sites. On approval, the answer carries its ref; the token is revealed in the portal.
+
+2. **Rotating** gives a new key with the same grants and leaves the old one working.
+
+3. **Revoking** is forever: every website, kiosk or app using that token stops loading maps. Claude
+   says so before asking for it, and waits for your yes.
+
+</Steps>
+
+After a key is revoked, the SDK may keep answering from its cache for a few minutes. If the portal
+says it could not drop it, Claude can drop that key's cache: it runs at once, so it asks you first.
+Service keys, which MapVX's own systems use to talk to each other, are not API keys and the
+connector cannot reach them.
+
+## Next
+
+<CardGrid>
+  <LinkCard title="Debug an SDK map that does not load" description="CSP, container and credentials, in order." href="/en/use-cases/debug-sdk/" />
+  <LinkCard title="Security and rules of use" description="How the plugin handles secrets and each client's data." href="/en/guides/security/" />
+</CardGrid>

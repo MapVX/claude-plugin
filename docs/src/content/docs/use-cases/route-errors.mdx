@@ -1,0 +1,116 @@
+---
+title: Investiga los errores de ruta
+description: "Para el staff de MapVX: qué mapas fallan al calcular rutas, qué rutas fallan una y otra vez, por qué, y cómo arreglarlo con el caché de rutas, desde la conversación."
+---
+
+import { Aside, CardGrid, LinkCard, Steps, Tabs, TabItem } from "@astrojs/starlight/components"
+import Chat from "../../../components/chat/Chat.astro"
+import User from "../../../components/chat/User.astro"
+import Claude from "../../../components/chat/Claude.astro"
+import Action from "../../../components/chat/Action.astro"
+
+Cuando un kiosco, la web o una app piden una ruta y MapVX no la encuentra, la falla queda
+registrada: desde dónde, hacia dónde, si era accesible y qué respondió. Con el [conector de
+MapVX](/get-started/connector/), Claude lee esas fallas, encuentra las que se repiten, vuelve a
+probarlas y revisa el **caché de rutas** del mapa, las rutas que MapVX calcula de antemano para
+responder rápido. Es trabajo del **staff de MapVX**, y cada lectura queda en el registro de
+auditoría.
+
+<Aside type="note" title="Datos de ejemplo">
+  Los errores de ruta de un cliente son suyos, así que esta página usa **datos inventados** para un
+  «Mapa de ejemplo» y dos mapas más. Tienen la misma forma que las respuestas reales del conector.
+</Aside>
+
+## Dónde falla
+
+<Chat>
+  <User>¿Qué mapas fallan más al calcular rutas esta semana?</User>
+  <Action run="rutas-mapas" />
+  <Claude>
+    Del 5 al 11 de diciembre hubo 12&nbsp;480 pedidos de ruta y 311 fallas (2,5 %). Casi la mitad
+    son de un solo mapa: el **Mapa de ejemplo** falló 163 de 2140 veces (7,6 %), tres veces más que
+    los siguientes. La mayoría son «sin camino» y el destino que más falla es Baños Piso 2.
+  </Claude>
+  <User>¿Qué rutas fallan una y otra vez en el Mapa de ejemplo?</User>
+  <Action run="rutas-pares" />
+  <Claude>
+    Dos rutas nuevas explican casi todo, y las dos son **accesibles** y salen del kiosco de la
+    entrada norte: hacia Baños Piso 2 (118 fallas) y hacia el Cine (29). Empezaron el 6 de
+    diciembre. La tercera, del patio de comidas al estacionamiento B, falla poco y desde octubre.
+  </Claude>
+</Chat>
+
+## Por qué falla
+
+<Chat>
+  <User>Abre una de las fallas de los baños</User>
+  <Action run="rutas-ficha" />
+  <Claude>
+    Es un «sin camino» de la ruta accesible, pedida desde el kiosco con el SDK 4.10.0. Nadie la
+    volvió a probar todavía. ¿La vuelvo a pedir ahora, desde el servidor? Corre de inmediato y
+    queda en el registro de auditoría.
+  </Claude>
+  <User>Sí, vuelve a probarla</User>
+  <Action run="rutas-reejecutar" />
+  <User>¿Y el caché de rutas del mapa?</User>
+  <Action run="rutas-cache" />
+  <Claude>
+    Sigue sin camino, y el caché lo explica: las rutas del Mapa de ejemplo se calcularon el **1 de
+    diciembre**, pero la red de rutas se publicó de nuevo el **5 de diciembre**, y el caché no se
+    regenera solo con cada publicación. Las fallas empezaron justo después. Te propongo pedir que
+    se regenere completo, sin saltarse ninguno de sus resguardos.
+  </Claude>
+  <User>Sí, pide regenerarlo</User>
+  <Action run="rutas-regenerar" />
+  <Claude>
+    Pedí regenerar el caché de rutas del Mapa de ejemplo. Nada cambió todavía: la propuesta espera
+    la aprobación del staff de MapVX en el portal. Cuando termine, vuelvo a probar la ruta a los
+    baños si quieres.
+  </Claude>
+</Chat>
+
+Para ver la ruta que falla sobre el mapa, pídele a Claude que la dibuje en el viewer: muestra el
+camino estándar y, si existe, el accesible. Si el problema está en la red de rutas (un ascensor sin
+conectar, un arco que falta), sigue con [resuelve una ruta con
+escalera](/use-cases/route-with-stairs/).
+
+## Qué corre al instante y qué espera
+
+<Tabs>
+  <TabItem label="Lecturas">
+    Los errores, las rutas que se repiten, una falla y el estado del caché solo se leen. No cambian
+    nada, pero cada lectura queda en el registro de auditoría: Claude lee lo que la pregunta
+    necesita.
+  </TabItem>
+  <TabItem label="Operaciones">
+    Volver a probar una falla, regenerar algunos lugares de un mapa, cancelar o reintentar una
+    regeneración y vaciar el caché del SDK **corren de inmediato**, con un límite por persona y por
+    hora. Claude dice qué va a correr y espera tu sí cada vez.
+  </TabItem>
+  <TabItem label="Propuestas">
+    Regenerar un mapa completo o varios mapas, regenerar con cada publicación, marcar una falla
+    como esperada y cambiar los avisos de errores son **propuestas** que el staff de MapVX aprueba
+    en el portal.
+  </TabItem>
+</Tabs>
+
+<Steps>
+
+1. Una regeneración solo se salta un resguardo (reescribir todo, aceptar que el mapa pierda rutas o
+   un contenido marcado como anómalo) si lo pides con esas palabras, después de leer la
+   regeneración que lo marcó. La propuesta lo nombra.
+
+2. Una falla que no tiene arreglo (una ruta que no puede existir, tráfico de prueba) se marca como
+   esperada por un tiempo o para siempre: se sigue registrando, pero no avisa.
+
+3. Los avisos de errores muestran sus destinatarios enmascarados y sus webhooks solo como
+   «configurado». Se cambian su frecuencia, sus filtros o si están activos, nunca a quién llegan.
+
+</Steps>
+
+## Sigue con
+
+<CardGrid>
+  <LinkCard title="Resuelve una ruta con escalera" description="El ascensor sin conectar, encontrado y arreglado en el borrador." href="/use-cases/route-with-stairs/" />
+  <LinkCard title="Revisa los cambios del Sync Center" description="Lo que el CMS del cliente propone, aceptado por propuesta." href="/use-cases/sync-center/" />
+</CardGrid>

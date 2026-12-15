@@ -115,7 +115,7 @@ const WORDS = {
     welcome: "Mensaje de bienvenida",
     categories: "Categorías",
     categoriesNote:
-      "Las categorías no tienen borrador: se aplican cuando una persona aprueba la propuesta.",
+      "Las categorías no tienen borrador: se aplican cuando el staff de MapVX aprueba la propuesta.",
     addCategory: "Agregar categoría",
     newCategory: "Nueva categoría",
     iconMode: {
@@ -258,7 +258,7 @@ const WORDS = {
     tileStyle: ["Tile style", { icon: "Icon", image: "Image", name: "Name" }],
     welcome: "Welcome message",
     categories: "Categories",
-    categoriesNote: "Categories have no draft: they apply when a person approves the proposal.",
+    categoriesNote: "Categories have no draft: they apply when MapVX staff approve the proposal.",
     addCategory: "Add category",
     newCategory: "New category",
     iconMode: {

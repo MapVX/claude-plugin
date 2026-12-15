@@ -6,7 +6,7 @@ description: How the plugin protects your account and each client's data, and th
 import { Aside, Card, CardGrid, LinkCard } from "@astrojs/starlight/components"
 
 In short: the plugin reads MapVX with your account and nothing but your account, every change stays as a
-draft and publishing always requires a person to approve it in the portal. In addition, in each
+draft and publishing always requires MapVX staff to approve it in the portal. In addition, in each
 session Claude receives the plugin's [usage rules](/en/reference/rules/), which tell it how to treat
 your secrets, each client's data and changes. This page explains those rules and what
 backs them.
@@ -22,7 +22,7 @@ backs them.
     One client's data does not mix with work for another.
   </Card>
   <Card title="Drafts and proposals" icon="approve-check">
-    Nothing is published without a person approving it in the portal.
+    Nothing is published without MapVX staff approving it in the portal.
   </Card>
 </CardGrid>
 
@@ -56,9 +56,14 @@ minutes after publishing.
 
 The viewer only reads. Changing content goes through the [connector](/en/get-started/connector/), which writes
 drafts, or a person does it in the portal. Publishing is a **proposal**: Claude creates it only
-if you ask, and a person with access to the client approves it in the portal. Claude gives you the link and
+if you ask, and MapVX staff approve it in the portal, under **Approvals**. Claude gives you the link and
 tells you it is waiting for approval. Before a change to many places, Claude tells you what will change and
-waits for your yes.
+waits for your yes. Each change carries the revision of what Claude read: if someone changed it
+first, the connector refuses it, and Claude reads it again and redoes it on what is there.
+
+A few staff operations are not proposals and run at once: trying a route again, regenerating or
+cancelling the route computation, capturing a client's CMS or dropping a cache. They are limited
+per person per hour, recorded in the audit log, and Claude asks before each one.
 
 Access is always your account's. If MapVX denies something (a 403), Claude tells you and does not look for
 a way around it: ask whoever administers the client in the portal for access.
@@ -73,9 +78,19 @@ floor's revision, so if someone saved first, Claude reads the floor again and re
 on what is there. And a store is its place: its polygon is linked to the MapVX place, and its entrance, to the
 store.
 
+### API keys and alerts
+
+API keys are named by their ref and a masked token. Claude does not see or write a token, not even
+when creating or rotating a key: the approver reveals the new token in the portal. Revoking a key
+cannot be undone, and Claude says so before asking for it. Likewise, the route error alerts show
+their recipients masked and their webhooks and secrets only as “configured”: they are changed in
+the portal, never from the chat.
+
 ## MapVX staff
 
-MapVX staff accounts see the maps of every client, so they have extra rules.
+MapVX staff accounts see the maps of every client, and some reads are theirs only: people, access,
+API keys, the audit log, analytics, route errors and the Sync Center. Each one is recorded in the
+audit log, so they have extra rules.
 They open only what the task needs and never share one client's data with another. The results
 of an audit are internal until someone at MapVX reviews them: they are presented as findings to
 review, not as facts about the client's venue. And since unpublished content lives in the

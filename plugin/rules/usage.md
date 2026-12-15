@@ -8,7 +8,8 @@ MapVX staff.
 
 - **Map**: the place other places hang from (a mall, an office, a campus). **Place**: a store,
   room or point of interest inside a map. **Client**: the company that owns the maps. **Floor**:
-  a level of a map, named as the viewer shows it ("Piso 2").
+  a level of a map, named as the viewer shows it ("Piso 2"). **Maps group**: the maps and floors
+  a kiosk (totem), the QR or an app shows together.
 - Answer in the person's language. Name places by their title as MapVX has it, not a guess.
 
 ## Data
@@ -37,17 +38,38 @@ MapVX staff.
 
 - The plugin brings the MapVX agent connector (`https://api-portal.mapvx.app/mcp`, production).
   The first use asks the person to authorize it in `/mcp`, signed in to MapVX in their browser;
-  until then its tools are missing. Say so instead of working around it.
-- It reads content, including drafts the viewer does not show, and writes drafts.
-- Publishing is allowed when the person asks for it: `publish_request` publishes place drafts,
-  and the other `*_request` tools (deleting a place, activating a campaign, a configuration
-  operation) work the same way. Each one creates a proposal that a person with access to the
-  client approves in the MapVX portal; the change goes live on that approval. Give the person the
-  portal link it returns, and say it is waiting for approval until it is approved.
+  until then its tools are missing. When MapVX adds tools the consent changes (version 16 today)
+  and the person authorizes again in `/mcp`. Say so instead of working around it.
+- It reads content, including drafts the viewer does not show, and writes drafts. Its access is
+  the authorizing person's, and writing (drafts, proposals, operations) is MapVX staff's: a
+  refusal (403) is an answer, not something to work around.
 - Write only what the person asked for, on the client they are working on. Before a change to
   many places, say what will change and wait for a yes.
-- Its access is the authorizing person's: a refusal (403) is an answer, not something to work
-  around.
+- **Revisions.** Every write carries the `revision` (or `draftHash`) of what was read: a place,
+  an event, a maps group, floor or settings, a campaign, offer, ad or totem, an API key, a route
+  cache, a route error or an alert channel. Never reuse an old one. When the answer is stale
+  (`stale_revision`, `STALE_*`, `changed_since_request`, `draft_stale`), someone changed it
+  meanwhile: read it again, check the change still fits, and redo it on what is there now.
+- **Proposals.** Publishing, deleting, activating, restoring or applying never happens from
+  Claude. The `*_request` tools (and `publish_request`, `offer_create_draft`, `category_create`)
+  create a proposal that **MapVX staff approve or reject in the portal** (`/admin/approvals`);
+  the change happens on that approval. Ask for one only when the person does, give the link it
+  returns, and say it is waiting for approval until it is approved. Proposals with no client
+  (the Sync Center, the route cache, route errors and alerts, platform API keys, the category
+  catalog, ads, a removed place) are seen and decided by MapVX staff only.
+- **Operations act at once.** `ops.write` tools (`route_regenerate`, `route_run_cancel`,
+  `route_run_retry`, `route_error_rerun`, `sync_capture_run`, `cache_invalidate`) are not
+  proposals: they run when called, are limited per person per hour and are recorded in the audit
+  log. Say what will run, on which map or client, and wait for a yes every time.
+- **Staff reads.** `admin.read` tools (people, access, API keys, audit log, analytics, route
+  errors, the route cache's lists, the Sync Center) are MapVX staff only and every call is
+  audited. Read only what the task needs, and keep each client's results to that client.
+- **API keys** are named by their `ref` and masked token, never by the token. Creating or
+  rotating one never returns the token: the approver reveals it in the portal's API keys page.
+  Revoking is irreversible: say so before asking. Service keys are never reachable.
+- **Masked settings.** `route_alert_settings_get` shows recipients as a count and masked
+  addresses, and a secret or webhook only as `configured`. Never ask for, guess or try to change
+  them: a person does it in the portal.
 
 ## Layout editor draft (`viewer_show_layout`, `viewer_layout_*`)
 
@@ -73,8 +95,8 @@ MapVX staff.
 - `viewer_appearance` reads and previews; it saves nothing. Drafts go through the connector calls
   its answer lists in `toSave`, after the person says yes (a "save" message from the widget is that
   yes, for what it lists). The theme (`css_customization`) is saved whole, exactly as given.
-- Directory categories (`patch-menu`) and publishing (`publish-config`) are proposals a person
-  approves; ask for them only when the person does, and say they are waiting for approval.
+- Directory categories (`patch-menu`) and publishing (`publish-config`) are proposals MapVX staff
+  approve; ask for them only when the person does, and say they are waiting for approval.
 - Files (a custom font, icons, a pin shape, category pictures) come from the person: a path they
   give or a file they pick in the widget. Upload only those, only as `toSave` lists them
   (`appearance_upload_file` sends a file `viewer_appearance` checked, to the presigned upload the

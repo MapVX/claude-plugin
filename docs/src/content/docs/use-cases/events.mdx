@@ -1,0 +1,98 @@
+---
+title: Crea y publica un evento
+description: "Un evento con sus nombres, sus fechas, su imagen y el mapa donde ocurre, armado desde la conversación como borrador y publicado con la aprobación del staff de MapVX."
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
+import Chat from "../../../components/chat/Chat.astro"
+import User from "../../../components/chat/User.astro"
+import Claude from "../../../components/chat/Claude.astro"
+import Action from "../../../components/chat/Action.astro"
+
+Los eventos son lo que pasa en tu recinto en ciertos días: una feria, un concierto, una charla. Los
+kioscos, el QR y las apps los muestran junto al mapa, con sus fechas y el lugar donde ocurren. Con
+el [conector de MapVX](/get-started/connector/), Claude arma el evento completo desde la
+conversación: los nombres en los idiomas del mapa, los horarios, la imagen y el lugar. Lo guarda
+como borrador, y nadie lo ve hasta que el staff de MapVX aprueba su publicación en el portal.
+
+<Aside type="note" title="Datos de ejemplo">
+  Esta página usa el mapa interno de pruebas **QA Prod 26-11** (cliente «MapVX - oficina Chile»),
+  con sus pisos e idiomas reales. El evento, su imagen y las respuestas del conector son de
+  **ejemplo**, con la forma real de sus respuestas. No se publicó nada.
+</Aside>
+
+## Armar el borrador
+
+Dile a Claude qué evento es, dónde y cuándo. Claude revisa los idiomas del mapa y, antes de crear
+nada, te dice cómo va a quedar.
+
+<Chat>
+  <User>Crea el evento «Feria de invierno» en QA Prod 26-11, todos los sábados del 19 de diciembre al 30 de enero, de 10:00 a 18:00. Descripción: «Productores locales y talleres para toda la familia».</User>
+  <Claude>
+    QA Prod 26-11 está en inglés (el idioma principal) y en español, así que el evento necesita un
+    nombre en cada uno. Te propongo «QA Winter Fair» y «Feria de invierno QA», con la descripción
+    traducida al inglés. Ocurre en todo el mapa, los sábados de 10:00 a 18:00, hora de Santiago:
+    siete fechas. Queda como borrador, sin que nadie lo vea. ¿Sigo?
+  </Claude>
+  <User>Sí</User>
+  <Action run="eventos-crear" />
+  <Claude>
+    Listo: el borrador «Feria de invierno QA» está creado, con sus siete sábados. Le falta la imagen
+    que muestran los kioscos (522 × 180 píxeles es el tamaño recomendado).
+  </Claude>
+  <User>Usa esta imagen: https://cdn.example.com/feria-invierno-522x180.png</User>
+  <Action run="eventos-imagen" />
+</Chat>
+
+Un evento puede ser de **toda la cadena** (todos los mapas del cliente), de **un mapa** completo, o
+de **lugares concretos**, como un local o una sala. Los nombres y la descripción van en cada idioma
+del mapa. La imagen se descarga de un enlace público: PNG, JPEG o WebP, de hasta 5 MB.
+
+## Revisar y publicar
+
+Cada cambio de un evento lleva su **revisión**: una marca de cómo estaba cuando Claude lo leyó. Si
+alguien lo cambia en el portal mientras tanto, el conector rechaza el cambio y Claude vuelve a leer
+el evento antes de seguir. Así nadie publica algo distinto de lo que revisó.
+
+<Chat>
+  <User>¿Cómo quedó?</User>
+  <Action run="eventos-revisar" />
+  <Claude>
+    El borrador tiene los dos nombres, la descripción en los dos idiomas, la imagen y siete
+    sábados, del 19 de diciembre al 30 de enero, de 10:00 a 18:00. Ocurre en todo QA Prod 26-11.
+  </Claude>
+  <User>Pide publicarlo</User>
+  <Action run="eventos-publicar" />
+  <Claude>
+    Pedí publicar «Feria de invierno QA». Nada cambió todavía: la propuesta espera que el staff de
+    MapVX la apruebe en el portal, en el enlace de la respuesta. Desde la aprobación, los kioscos,
+    el QR y las apps del mapa muestran el evento.
+  </Claude>
+</Chat>
+
+<Steps>
+
+1. La propuesta guarda el evento tal como Claude lo leyó. Si alguien lo cambia antes de la
+   aprobación, el portal la rechaza y hay que pedirla de nuevo.
+
+2. El staff de MapVX revisa la propuesta en el portal, en **Aprobaciones**, con el evento, sus
+   fechas y su lugar.
+
+3. Al aprobarla, el evento queda activo y aparece en los productos del mapa.
+
+</Steps>
+
+## Lo que también puedes pedir
+
+Con el evento ya publicado, cada cambio es otra propuesta: cambiar sus textos o su visibilidad
+(«corrige la descripción en inglés»), cancelar una fecha («el sábado 26 no hay feria») o
+desactivarlo antes de tiempo. Borrarlo también es una propuesta, y no se puede deshacer. Para ver lo
+que ya tiene el cliente, pregunta «¿qué eventos hay activos este mes?» o «¿qué eventos quedaron en
+borrador?».
+
+## Sigue con
+
+<CardGrid>
+  <LinkCard title="Crea campañas de publicidad" description="Lo que muestran los kioscos entre una búsqueda y otra." href="/use-cases/ad-campaigns/" />
+  <LinkCard title="Herramientas de eventos del conector" description="En la documentación del conector MCP." href="https://docs.mapvx.app/mcp/" />
+</CardGrid>

@@ -1,6 +1,6 @@
 # Audit checks — rules and false positives
 
-Fields come from `sdk_map_places` (per place: `id`, `code`, `title`, `category`,
+Place fields come from `sdk_map_places` (per place: `id`, `code`, `title`, `category`,
 `generalCategory`, `floors`, `position`, `hidden`, `visibility`, `hasDescription`, `hasLogo`,
 `images`, `hasOpeningHours`, `tags`) and `viewer_check_shapes` (per floor: `withoutShape`,
 `withoutPosition`, `checked`). Only visible places (`hidden: false`) are checked unless a rule
@@ -61,3 +61,39 @@ than from the content, and suggest checking one place in the portal.
 ## Info
 
 **Hidden places** — count them and list them only if asked. Hidden is a decision, not a defect.
+
+## Beyond the places (MapVX agent connector)
+
+These read the connector, at the moment of the audit. A tool that is missing (not authorized,
+or the connector predates it) or refused (403) goes under "Not checked", never as a finding.
+Name each item by its name and give the portal link the tool returned.
+
+**Events** (`event_list`, `event_get`) — Medium: an `active` event whose last occurrence or end
+date is past; a `venue` or `specific` event with no place; a published event with no picture or
+no name in one of the map's languages. Info: drafts waiting (count them; a draft is not a defect).
+
+**Kiosks** (`kiosk_list`, `kiosk_get`) — Medium: a kiosk `inactive` or with no floor; a kiosk with
+no campaign when other kiosks of its maps group have some. Low: kiosks of one group with
+different tags when the rest share them. Kiosks show an idle screen and the group's campaigns:
+do not flag a kiosk with no campaign when no kiosk of the group has one (say it once instead).
+
+**Campaigns and ads** (`campaign_list`, `campaign_get`, `ad_list`, `ad_get`) — Medium: `active`
+or `scheduled` past its end date; `active` with no media, or with media only for the other screen
+orientation than its kiosks (`screenOrientation`). Info: drafts, paused and archived ones (count).
+
+**Offers** (`offer_list`) — Low: an offer on a hidden or removed place, or with no weekly hours.
+
+**Route errors** (staff, `route_errors_stats_get`, `route_error_repeated_list`, `route_error_get`)
+— High: a failure rate above 5 % in the period read (default the last 7 days), or a pair that failed more than 10 times and
+is not silenced. Medium: `noPath` failures concentrated on one floor or destination
+(`highlights`). Failures a silence rule marks as expected are not findings. A re-run is not part of
+the audit.
+
+**Route cache** (staff, `route_cache_status_get`) — High: routes served from a cache older than
+the last route graph publish (its status says so). Medium: the newest run failed or was
+cancelled.
+
+**Sync Center** (staff, `sync_company_status_list`, `sync_failure_list`,
+`sync_pending_change_list`) — Medium: a capture failure in the last 7 days (give the stage and
+code, never the message's redacted parts); pending changes older than 14 days, counted by
+operation (CHANGE, CREATE, DELETE). Info: the newest capture and how many changes wait.

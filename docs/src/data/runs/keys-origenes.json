@@ -1,0 +1,32 @@
+{
+  "id": "keys-origenes",
+  "tool": "api_key_update_request",
+  "prompt": "Agrega el sitio de pruebas https://staging.ejemplo.cl a sus orígenes",
+  "arguments": {
+    "ref": "3f9a1c07b2d4e815",
+    "revision": "df6e08570a2a8883c5e96554023860b4536f4851164075f1402e9122d2a0c39f",
+    "origins": [
+      "https://www.ejemplo.cl",
+      "https://staging.ejemplo.cl"
+    ]
+  },
+  "isError": false,
+  "text": "{\"id\":\"89ed8d2e-6b7c-498d-a236-3c30c6f9ecc6\",\"message\":\"Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).\",\"link\":\"https://mapvx.app/admin/approvals/89ed8d2e-6b7c-498d-a236-3c30c6f9ecc6\",\"data\":{\"id\":\"89ed8d2e-6b7c-498d-a236-3c30c6f9ecc6\",\"kind\":\"apikey.update\",\"summary\":\"Change the API key Web pública (3f9a1c07b2d4e815): origins + https://staging.ejemplo.cl\",\"status\":\"pending\",\"expiresAt\":\"2026-12-19T15:00:00.000Z\"}}",
+  "structuredContent": {
+    "id": "89ed8d2e-6b7c-498d-a236-3c30c6f9ecc6",
+    "message": "Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).",
+    "link": "https://mapvx.app/admin/approvals/89ed8d2e-6b7c-498d-a236-3c30c6f9ecc6",
+    "data": {
+      "id": "89ed8d2e-6b7c-498d-a236-3c30c6f9ecc6",
+      "kind": "apikey.update",
+      "summary": "Change the API key Web pública (3f9a1c07b2d4e815): origins + https://staging.ejemplo.cl",
+      "status": "pending",
+      "expiresAt": "2026-12-19T15:00:00.000Z"
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:52:00.000Z",
+  "ms": 0,
+  "example": true
+}

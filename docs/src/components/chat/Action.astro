@@ -16,12 +16,13 @@ if (!action) throw new Error(`No action text for run "${id}": add it to src/data
 const lang = langOf(Astro)
 
 const ICONS: Record<ActionKind, string> = {
-  // A magnifier, a map pin, a chat bubble, a pencil and a person waiting.
+  // A magnifier, a map pin, a chat bubble, a pencil, a person waiting and a bolt.
   look: "M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.2 4.2-1.4 1.4-4.2-4.2A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z",
   map: "M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7Zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5Z",
   chat: "M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 2v9h1v2l2.5-2H19V6H5Z",
   draft: "M15.2 3.6a2 2 0 0 1 2.8 0l2.4 2.4a2 2 0 0 1 0 2.8L9 20.2 3 21l.8-6L15.2 3.6Zm1.4 1.4L5.7 16l-.3 2.6 2.6-.3L19 7.4 16.6 5Z",
   request: "M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm1 3v4.6l3.2 1.9-1 1.7L11 12.7V7h2Z",
+  run: "M13 2 4 14h6l-1 8 9-12h-6l1-8Z",
 }
 const NOTES = {
   chat: { es: "en el chat", en: "in the chat" },
@@ -55,7 +56,8 @@ const NOTES = {
     fill: currentColor;
   }
   .draft svg,
-  .request svg {
+  .request svg,
+  .run svg {
     color: var(--sl-color-text-accent);
   }
   .text {

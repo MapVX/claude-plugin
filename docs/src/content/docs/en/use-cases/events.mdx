@@ -1,0 +1,97 @@
+---
+title: Create and publish an event
+description: "An event with its names, dates, image and the map where it happens, built from the conversation as a draft and published with MapVX staff's approval."
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+
+Events are what happens at your venue on certain days: a fair, a concert, a talk. Kiosks, the QR
+and the apps show them next to the map, with their dates and where they happen. With the [MapVX
+connector](/en/get-started/connector/), Claude builds the whole event from the conversation: the
+names in the map's languages, the schedule, the image and the place. It saves it as a draft, and
+nobody sees it until MapVX staff approve publishing it in the portal.
+
+<Aside type="note" title="Sample data">
+  This page uses the internal test map **QA Prod 26-11** (client “MapVX - oficina Chile”), with its
+  real floors and languages. The event, its image and the connector's answers are **examples**,
+  with the real shape of its answers. Nothing was published.
+</Aside>
+
+## Build the draft
+
+Tell Claude what the event is, where and when. Claude checks the map's languages and, before
+creating anything, tells you how it will look.
+
+<Chat>
+  <User>Create the event “Winter fair” on QA Prod 26-11, every Saturday from December 19 to January 30, 10:00 to 18:00. Description: “Local makers and workshops for the whole family.”</User>
+  <Claude>
+    QA Prod 26-11 is in English (the main language) and Spanish, so the event needs a name in
+    each. I suggest “QA Winter Fair” and “Feria de invierno QA”, with the description translated
+    into Spanish. It happens across the whole map, on Saturdays from 10:00 to 18:00, Santiago time:
+    seven dates. It stays a draft that nobody sees. Shall I go ahead?
+  </Claude>
+  <User>Yes</User>
+  <Action run="eventos-crear" />
+  <Claude>
+    Done: the draft “QA Winter Fair” is created, with its seven Saturdays. It still needs the image
+    the kiosks show (522 × 180 pixels is the recommended size).
+  </Claude>
+  <User>Use this image: https://cdn.example.com/feria-invierno-522x180.png</User>
+  <Action run="eventos-imagen" />
+</Chat>
+
+An event can belong to **the whole chain** (every map of the client), to **one whole map**, or to
+**specific places**, such as a store or a room. The names and description go in each language of
+the map. The image is downloaded from a public link: PNG, JPEG or WebP, up to 5 MB.
+
+## Review and publish
+
+Every change to an event carries its **revision**: a mark of how it was when Claude read it. If
+someone changes it in the portal meanwhile, the connector refuses the change and Claude reads the
+event again before going on. That way nobody publishes something other than what they reviewed.
+
+<Chat>
+  <User>How does it look?</User>
+  <Action run="eventos-revisar" />
+  <Claude>
+    The draft has both names, the description in both languages, the image and seven Saturdays,
+    from December 19 to January 30, 10:00 to 18:00. It happens across all of QA Prod 26-11.
+  </Claude>
+  <User>Ask to publish it</User>
+  <Action run="eventos-publicar" />
+  <Claude>
+    I asked to publish “QA Winter Fair”. Nothing has changed yet: the proposal is waiting for MapVX
+    staff to approve it in the portal, at the link in the answer. From the approval on, the map's
+    kiosks, QR and apps show the event.
+  </Claude>
+</Chat>
+
+<Steps>
+
+1. The proposal keeps the event as Claude read it. If someone changes it before the approval, the
+   portal refuses it and it has to be asked for again.
+
+2. MapVX staff review the proposal in the portal, under **Approvals**, with the event, its dates and
+   its place.
+
+3. On approval, the event becomes active and appears in the map's products.
+
+</Steps>
+
+## What else you can ask
+
+Once the event is published, each change is another proposal: changing its texts or visibility
+(“fix the English description”), cancelling one date (“no fair on Saturday the 26th”) or
+deactivating it early. Deleting it is also a proposal, and it cannot be undone. To see what the
+client already has, ask “which events are active this month?” or “which events are still drafts?”.
+
+## Next
+
+<CardGrid>
+  <LinkCard title="Create ad campaigns" description="What the kiosks show between one search and the next." href="/en/use-cases/ad-campaigns/" />
+  <LinkCard title="The connector's event tools" description="In the MCP connector documentation." href="https://docs.mapvx.app/mcp/" />
+</CardGrid>

@@ -1,6 +1,6 @@
 ---
 title: Crea y agrega campañas de publicidad desde tu agente
-description: "Crear una campaña para los kioscos, subir su video, fijar sus horarios y pedir que se active, desde la conversación, con aprobación en el portal."
+description: "Crear una campaña para los kioscos, subir su video, fijar sus horarios y pedir que se active; cambiarla cuando ya corre, crear anuncios y etiquetar kioscos, con aprobación en el portal."
 ---
 
 import { Aside, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
@@ -12,12 +12,12 @@ import Action from "../../../components/chat/Action.astro"
 Las campañas son la publicidad que muestran los kioscos: imágenes o videos,
 con fechas y horarios. Con el [conector de MapVX](/get-started/connector/), Claude arma la campaña
 completa desde la conversación (el borrador, el video, los horarios) y pide activarla en los kioscos
-que nombres. Ningún kiosco la muestra hasta que una persona con acceso al cliente aprueba esa
-activación en el portal.
+que nombres. Ningún kiosco la muestra hasta que el staff de MapVX aprueba esa activación en el
+portal. Lo mismo vale para los **anuncios** de los kioscos y para los cambios de un **kiosco**.
 
 <Aside type="note" title="Datos de ejemplo">
-  Esta página usa una campaña, un video e ids **inventados**. Las respuestas tienen la forma real de
-  las respuestas del conector.
+  Esta página usa una campaña, un anuncio, kioscos, un video e ids **inventados**. Las respuestas
+  tienen la forma real de las respuestas del conector.
 </Aside>
 
 ## Crear la campaña
@@ -59,15 +59,14 @@ Para que la campaña corra solo algunos días o en algunas horas, dile a Claude 
 
 ## Activarla
 
-Activar una campaña es una **propuesta**: Claude la pide y una persona la aprueba.
+Activar una campaña es una **propuesta**: Claude la pide y el staff de MapVX la aprueba.
 
 <Chat>
   <User>Actívala en los dos kioscos de la entrada norte</User>
   <Action run="campanas-activar" />
   <Claude>
     Pedí activar «Temporada de verano» en los dos kioscos de la entrada norte. Nada cambió todavía:
-    queda esperando que alguien con acceso al cliente la apruebe en el portal, en el enlace de la
-    respuesta.
+    queda esperando que el staff de MapVX la apruebe en el portal, en el enlace de la respuesta.
   </Claude>
 </Chat>
 
@@ -76,19 +75,76 @@ Activar una campaña es una **propuesta**: Claude la pide y una persona la aprue
 1. Claude busca los kioscos del mapa y los nombra en la propuesta. Activarla en todos los kioscos
    del grupo pide que lo digas explícitamente.
 
-2. La persona que aprueba ve la propuesta en el portal, con la campaña, las piezas, los horarios y
-   los kioscos.
+2. El staff de MapVX ve la propuesta en el portal, en **Aprobaciones**, con la campaña, las piezas,
+   los horarios y los kioscos.
 
 3. Al aprobarla, la campaña empieza a correr en esos kioscos, en las fechas y los horarios del
    borrador.
 
 </Steps>
 
+## Cambiar una campaña que ya corre
+
+Mientras la campaña es un borrador, Claude la cambia directamente. Una vez activa, cada cambio es
+otra propuesta, a la **revisión** que Claude leyó: si alguien la cambia en el portal mientras
+tanto, la propuesta se rechaza y Claude la vuelve a leer.
+
+<Chat>
+  <User>Extiende Temporada de verano hasta el 28 de febrero</User>
+  <Action run="campanas-extender" />
+  <Claude>
+    Pedí cambiar el término de «Temporada de verano» del 31 de enero al 28 de febrero. Sigue
+    corriendo hasta el 31 de enero mientras la propuesta espera aprobación.
+  </Claude>
+</Chat>
+
+Desactivarla (vuelve a borrador, con sus piezas), quitarla de un grupo o de un kiosco, cambiar el
+orden de las campañas de un grupo o borrarla funcionan igual. Borrar no se puede deshacer, y Claude
+lo dice antes de pedirlo.
+
+## Anuncios
+
+Un **anuncio** es una pieza corta que los kioscos o las apps muestran en ciertos lugares o kioscos,
+por ejemplo una promoción de un local. Claude lo crea como borrador; su imagen o video se sube en
+el portal, y activarlo es una propuesta.
+
+<Chat>
+  <User>Crea un anuncio de Heladería Polar, «2x1 en conos», los martes de enero en los dos kioscos de la entrada norte</User>
+  <Claude>
+    Voy a crear el borrador «Heladería Polar: 2x1 en conos», del 5 al 26 de enero (los cuatro
+    martes), 15 segundos en pantalla, en los dos kioscos de la entrada norte. La imagen se sube en
+    el portal. ¿Sigo?
+  </Claude>
+  <User>Sí</User>
+  <Action run="anuncios-crear" />
+  <User>Ya subí la imagen en el portal. Pide activarlo</User>
+  <Action run="anuncios-activar" />
+  <Claude>
+    Pedí activar el anuncio. Los anuncios no son de un cliente en particular, así que solo el staff
+    de MapVX ve y aprueba esa propuesta.
+  </Claude>
+</Chat>
+
+## Kioscos
+
+Claude lee los kioscos de un mapa, con su grupo, su piso, su estado y sus etiquetas, y pide cambiar
+su nombre, su estado, su piso, su posición o su pantalla. Las etiquetas sirven para elegir kioscos
+por grupo, por ejemplo todos los de una entrada.
+
+<Chat>
+  <User>Etiqueta el kiosco N1 como «entrada»</User>
+  <Action run="kioscos-etiquetas" />
+  <Claude>
+    Pedí agregar la etiqueta «entrada» al kiosco Entrada norte 1. Queda esperando aprobación.
+  </Claude>
+</Chat>
+
 ## Lo que también puedes pedir
 
 Puedes preguntar qué campañas tiene el cliente y en qué estado están («¿qué campañas corren este
 mes?»), revisar una campaña antes de activarla («muéstrame las piezas y los horarios de Temporada de
-verano») o cambiar sus horarios mientras sea un borrador. El conector se autoriza una vez en `/mcp`,
+verano») o cambiar sus horarios mientras sea un borrador. También las **ofertas** de un local (el
+banner de promociones de su ficha): crear una, cambiarla o quitarla son propuestas. El conector se autoriza una vez en `/mcp`,
 con tu cuenta del portal: ver [autorizar el conector](/get-started/connector/).
 
 <Aside type="tip" title="Próximamente">

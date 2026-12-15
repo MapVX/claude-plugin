@@ -1,0 +1,113 @@
+---
+title: Review the Sync Center changes
+description: "For MapVX staff: the failures of a client's CMS sync and the changes waiting, reviewed in a table and accepted or rejected by proposal."
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
+import Chat from "../../../../components/chat/Chat.astro"
+import User from "../../../../components/chat/User.astro"
+import Claude from "../../../../components/chat/Claude.astro"
+import Action from "../../../../components/chat/Action.astro"
+
+The **Sync Center** brings to the map what a client changes in their own content system (CMS):
+opening hours, phone numbers, new stores or ones that close. Those changes are not published on
+their own: they wait for someone to accept or reject them. With the [MapVX
+connector](/en/get-started/connector/), Claude shows you what failed and what is waiting, in a
+table, and asks to accept or reject what you choose. It is **MapVX staff** work: the connector
+refuses it to other accounts, and every read is recorded in the audit log.
+
+<Aside type="note" title="Sample data">
+  A client's CMS changes belong to them, so this page uses **made-up data** for a “Cliente de
+  ejemplo” and its “Mapa de ejemplo”. They have the same shape as the connector's real answers.
+</Aside>
+
+## What failed and what is waiting
+
+<Chat>
+  <User>How is the Cliente de ejemplo's Sync Center?</User>
+  <Action run="sync-estado" />
+  <Action run="sync-fallas" />
+  <Claude>
+    The Cliente de ejemplo syncs its CMS, and the last capture was today at 3:00. **14 changes**
+    are waiting. There were two failures last week: the December 8 capture did not finish (the CMS
+    did not answer within 30 seconds), and on December 10 its webhook answered with a 502 error
+    five times in a row. The first one may explain changes that have not arrived yet.
+  </Claude>
+  <User>Show me the changes that are waiting</User>
+  <Action run="sync-pendientes" />
+  <Claude>
+    There are 14 changes on six places of the Mapa de ejemplo. The first four:
+
+    | Place | Code | Change | Now | Proposed |
+    | --- | --- | --- | --- | --- |
+    | Café Central | L-112 | Opening hours | Mo-Su 09:00-21:00 | Mo-Su 08:00-22:00 |
+    | Librería Norte | L-120 | Phone | +56 2 2345 6789 | +56 2 2345 6000 |
+    | Tienda Aurora | L-208 | New store | — | Tienda Aurora |
+    | Óptica Sur | L-031 | No longer in the CMS | — | Remove it from the map |
+
+    Óptica Sur deserves a look before deciding: accepting that change removes it from the map, and
+    it has been waiting since November 20.
+  </Claude>
+</Chat>
+
+## Accept or reject
+
+Accepting a change is a **proposal**: Claude asks for it with the changes you choose, and MapVX
+staff approve it in the portal. On approval, MapVX publishes those places (visitors see them),
+copies their images and updates the map once. Rejecting works the same way.
+
+<Chat>
+  <User>Accept the changes of Café Central, Librería Norte and Tienda Aurora. I'll check Óptica Sur with the client.</User>
+  <Action run="sync-aceptar" />
+  <Claude>
+    I asked to accept those three changes. Nothing has changed yet: the proposal is waiting for
+    approval in the portal, at the link in the answer. Óptica Sur stays waiting in the Sync
+    Center.
+  </Claude>
+</Chat>
+
+<Steps>
+
+1. The proposal keeps each change as it was when Claude read it. If the CMS changes it again
+   before the approval, the proposal is refused and Claude reads the list again.
+
+2. MapVX staff review it under **Approvals**, with the places and the values that change.
+
+3. On approval, the places are published with the accepted values. Each place is accepted on its
+   own: one that cannot be (a category with no equivalence, a removed place) is named in the
+   outcome and its changes stay pending.
+
+</Steps>
+
+## Capture now
+
+If the CMS already has changes that do not show yet, Claude can bring them without waiting for the
+next scheduled capture. This is **not a proposal**: it runs as soon as you say yes, is limited per
+person per hour and is recorded in the audit log. That is why Claude always asks first. It
+publishes nothing: it only adds changes to the waiting list.
+
+<Chat>
+  <User>The client says they fixed Óptica Sur's opening hours. Can you bring that in?</User>
+  <Claude>
+    I can capture the Cliente de ejemplo's CMS now. It runs at once and publishes nothing: it only
+    brings what the CMS proposes into the list of changes. Shall I run it?
+  </Claude>
+  <User>Yes, capture now</User>
+  <Action run="sync-capturar" />
+  <Claude>
+    Done: the capture brought two new changes and replaced an older one. If you like, I'll show you
+    Óptica Sur's changes again.
+  </Claude>
+</Chat>
+
+<Aside type="caution" title="No secrets">
+  Failures come with their code and a short message, without addresses, tokens or message contents.
+  The client's connections and their credentials are configured in the portal, never from the chat.
+</Aside>
+
+## Next
+
+<CardGrid>
+  <LinkCard title="Investigate route errors" description="Which maps fail to route, and why." href="/en/use-cases/route-errors/" />
+  <LinkCard title="Sync Center tools" description="In the MCP connector documentation." href="https://docs.mapvx.app/mcp/" />
+</CardGrid>

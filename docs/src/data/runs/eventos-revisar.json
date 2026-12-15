@@ -1,0 +1,94 @@
+{
+  "id": "eventos-revisar",
+  "tool": "event_get",
+  "prompt": "¿Cómo quedó?",
+  "arguments": {
+    "event": "fa2ac136-dd0b-4a96-a1bb-6fcf7a987129",
+    "timezone": "America/Santiago"
+  },
+  "isError": false,
+  "text": "{\"message\":\"Event QA Winter Fair (draft)\",\"link\":\"https://mapvx.app/admin/events/fa2ac136-dd0b-4a96-a1bb-6fcf7a987129\",\"id\":\"fa2ac136-dd0b-4a96-a1bb-6fcf7a987129\",\"data\":{\"id\":\"fa2ac136-dd0b-4a96-a1bb-6fcf7a987129\",\"status\":\"draft\",\"scope\":\"venue\",\"visibility\":\"public\",\"texts\":[{\"langCode\":\"en\",\"type\":\"name\",\"content\":\"QA Winter Fair\"},{\"langCode\":\"es\",\"type\":\"name\",\"content\":\"Feria de invierno QA\"},{\"langCode\":\"en\",\"type\":\"description\",\"content\":\"Local makers and workshops for the whole family.\"},{\"langCode\":\"es\",\"type\":\"description\",\"content\":\"Productores locales y talleres para toda la familia.\"}],\"tags\":{},\"properties\":{},\"schedules\":[{\"timezone\":\"America/Santiago\",\"freq\":\"WEEKLY\",\"byday\":[\"SA\"],\"startDate\":\"2026-12-19\",\"endDate\":\"2027-01-31\",\"timeStart\":\"10:00\",\"timeEnd\":\"18:00\",\"interval\":1}],\"occurrences\":[{\"date\":\"2026-12-19\",\"start\":\"10:00\",\"end\":\"18:00\",\"status\":\"scheduled\"},{\"date\":\"2026-12-26\",\"start\":\"10:00\",\"end\":\"18:00\",\"status\":\"scheduled\"},{\"date\":\"2027-01-02\",\"start\":\"10:00\",\"end\":\"18:00\",\"status\":\"scheduled\"}],\"occurrencesTotal\":7,\"places\":[{\"id\":\"90cef168-d037-42f3-9c5d-4f94a5496926\",\"type\":\"stage\"}],\"hasImage\":true,\"revision\":\"ec42f0224928801c373f\"}}",
+  "structuredContent": {
+    "message": "Event QA Winter Fair (draft)",
+    "link": "https://mapvx.app/admin/events/fa2ac136-dd0b-4a96-a1bb-6fcf7a987129",
+    "id": "fa2ac136-dd0b-4a96-a1bb-6fcf7a987129",
+    "data": {
+      "id": "fa2ac136-dd0b-4a96-a1bb-6fcf7a987129",
+      "status": "draft",
+      "scope": "venue",
+      "visibility": "public",
+      "texts": [
+        {
+          "langCode": "en",
+          "type": "name",
+          "content": "QA Winter Fair"
+        },
+        {
+          "langCode": "es",
+          "type": "name",
+          "content": "Feria de invierno QA"
+        },
+        {
+          "langCode": "en",
+          "type": "description",
+          "content": "Local makers and workshops for the whole family."
+        },
+        {
+          "langCode": "es",
+          "type": "description",
+          "content": "Productores locales y talleres para toda la familia."
+        }
+      ],
+      "tags": {},
+      "properties": {},
+      "schedules": [
+        {
+          "timezone": "America/Santiago",
+          "freq": "WEEKLY",
+          "byday": [
+            "SA"
+          ],
+          "startDate": "2026-12-19",
+          "endDate": "2027-01-31",
+          "timeStart": "10:00",
+          "timeEnd": "18:00",
+          "interval": 1
+        }
+      ],
+      "occurrences": [
+        {
+          "date": "2026-12-19",
+          "start": "10:00",
+          "end": "18:00",
+          "status": "scheduled"
+        },
+        {
+          "date": "2026-12-26",
+          "start": "10:00",
+          "end": "18:00",
+          "status": "scheduled"
+        },
+        {
+          "date": "2027-01-02",
+          "start": "10:00",
+          "end": "18:00",
+          "status": "scheduled"
+        }
+      ],
+      "occurrencesTotal": 7,
+      "places": [
+        {
+          "id": "90cef168-d037-42f3-9c5d-4f94a5496926",
+          "type": "stage"
+        }
+      ],
+      "hasImage": true,
+      "revision": "ec42f0224928801c373f"
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:02:00.000Z",
+  "ms": 0,
+  "example": true
+}

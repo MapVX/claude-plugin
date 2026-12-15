@@ -1,6 +1,6 @@
 ---
 title: Create and add ad campaigns from your agent
-description: "Create a campaign for the kiosks, upload its video, set its schedule and request its activation, from the conversation, with approval in the portal."
+description: "Create a campaign for the kiosks, upload its video, set its schedule and request its activation; change it once it runs, create ads and tag kiosks, with approval in the portal."
 ---
 
 import { Aside, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
@@ -12,12 +12,12 @@ import Action from "../../../../components/chat/Action.astro"
 Campaigns are the ads the kiosks show: images or videos,
 with dates and times. With the [MapVX connector](/en/get-started/connector/), Claude builds the whole
 campaign from the conversation (the draft, the video, the schedule) and requests its activation on
-the kiosks you name. No kiosk shows it until a person with access to the client approves that
-activation in the portal.
+the kiosks you name. No kiosk shows it until MapVX staff approve that activation in the portal. The
+same goes for the kiosks' **ads** and for changes to a **kiosk**.
 
 <Aside type="note" title="Sample data">
-  This page uses a **made-up** campaign, video and ids. The answers have the real shape of the
-  connector's answers.
+  This page uses a **made-up** campaign, ad, kiosks, video and ids. The answers have the real
+  shape of the connector's answers.
 </Aside>
 
 ## Create the campaign
@@ -60,15 +60,15 @@ To have the campaign run only on some days or at some hours, tell Claude which o
 
 ## Activate it
 
-Activating a campaign is a **proposal**: Claude requests it and a person approves it.
+Activating a campaign is a **proposal**: Claude requests it and MapVX staff approve it.
 
 <Chat>
   <User>Activate it on the two kiosks at the north entrance</User>
   <Action run="campanas-activar" />
   <Claude>
     I requested the activation of “Temporada de verano” on the two kiosks at the north entrance.
-    Nothing has changed yet: it is waiting for someone with access to the client to approve it in
-    the portal, at the link in the answer.
+    Nothing has changed yet: it is waiting for MapVX staff to approve it in the portal, at the
+    link in the answer.
   </Claude>
 </Chat>
 
@@ -77,18 +77,75 @@ Activating a campaign is a **proposal**: Claude requests it and a person approve
 1. Claude looks up the map's kiosks and names them in the proposal. Activating it on every kiosk in
    the group requires you to say so explicitly.
 
-2. The person who approves sees the proposal in the portal, with the campaign, the pieces, the
-   schedule and the kiosks.
+2. MapVX staff see the proposal in the portal, under **Approvals**, with the campaign, the pieces,
+   the schedule and the kiosks.
 
 3. Once approved, the campaign starts running on those kiosks, on the draft's dates and times.
 
 </Steps>
 
+## Change a campaign that is running
+
+While the campaign is a draft, Claude changes it directly. Once it is active, each change is
+another proposal, at the **revision** Claude read: if someone changes it in the portal meanwhile,
+the proposal is refused and Claude reads it again.
+
+<Chat>
+  <User>Extend Temporada de verano until February 28</User>
+  <Action run="campanas-extender" />
+  <Claude>
+    I asked to change the end of “Temporada de verano” from January 31 to February 28. It keeps
+    running until January 31 while the proposal waits for approval.
+  </Claude>
+</Chat>
+
+Deactivating it (it goes back to draft, with its pieces), removing it from a group or a kiosk,
+reordering a group's campaigns or deleting it work the same way. Deleting cannot be undone, and
+Claude says so before asking.
+
+## Ads
+
+An **ad** is a short piece the kiosks or the apps show at certain places or kiosks, for example a
+store's promotion. Claude creates it as a draft; its image or video is uploaded in the portal, and
+activating it is a proposal.
+
+<Chat>
+  <User>Create an ad for Heladería Polar, “2x1 on cones”, on Tuesdays in January on the two north entrance kiosks</User>
+  <Claude>
+    I'll create the draft “Heladería Polar: 2x1 en conos”, from January 5 to 26 (the four
+    Tuesdays), 15 seconds on screen, on the two north entrance kiosks. The image is uploaded in the
+    portal. Shall I go ahead?
+  </Claude>
+  <User>Yes</User>
+  <Action run="anuncios-crear" />
+  <User>I uploaded the image in the portal. Ask to activate it</User>
+  <Action run="anuncios-activar" />
+  <Claude>
+    I asked to activate the ad. Ads do not belong to one client, so only MapVX staff see and
+    approve that proposal.
+  </Claude>
+</Chat>
+
+## Kiosks
+
+Claude reads a map's kiosks, with their group, floor, status and tags, and asks to change their
+name, status, floor, position or screen. Tags pick kiosks as a group, for example all of one
+entrance.
+
+<Chat>
+  <User>Tag kiosk N1 as “entrada”</User>
+  <Action run="kioscos-etiquetas" />
+  <Claude>
+    I asked to add the tag “entrada” to the kiosk Entrada norte 1. It is waiting for approval.
+  </Claude>
+</Chat>
+
 ## What else you can ask
 
 You can ask which campaigns the client has and what state they are in (“which campaigns are running
 this month?”), review a campaign before activating it (“show me the pieces and the schedule of
-Temporada de verano”) or change its schedule while it is a draft. You authorize the connector once
+Temporada de verano”) or change its schedule while it is a draft. Also a store's **offers** (the deals banner of its record):
+creating, changing or removing one are proposals. You authorize the connector once
 in `/mcp`, with your portal account: see [authorize the connector](/en/get-started/connector/).
 
 <Aside type="tip" title="Coming soon">

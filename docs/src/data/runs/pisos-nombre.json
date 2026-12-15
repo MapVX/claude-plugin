@@ -1,0 +1,32 @@
+{
+  "id": "pisos-nombre",
+  "tool": "floor_update_request",
+  "prompt": "Sí, pide las dos cosas",
+  "arguments": {
+    "group": "eb6f4642-75b3-4e0b-afec-36f842fd4cd0",
+    "floor": "1979fcb0-3dd5-44c6-8e98-39249dd53148",
+    "revision": "123f40c9b68c3ea3",
+    "nameTranslations": {
+      "es": "Azotea QA"
+    }
+  },
+  "isError": false,
+  "text": "{\"id\":\"c0594a56-1f96-48d7-aefd-328caab827d8\",\"message\":\"Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).\",\"link\":\"https://mapvx.app/admin/approvals/c0594a56-1f96-48d7-aefd-328caab827d8\",\"data\":{\"id\":\"c0594a56-1f96-48d7-aefd-328caab827d8\",\"kind\":\"floor.update\",\"summary\":\"Change floor \\\"Rooftop QA\\\": add the name \\\"Azotea QA\\\" (es)\",\"status\":\"pending\",\"expiresAt\":\"2026-12-19T15:00:00.000Z\"}}",
+  "structuredContent": {
+    "id": "c0594a56-1f96-48d7-aefd-328caab827d8",
+    "message": "Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).",
+    "link": "https://mapvx.app/admin/approvals/c0594a56-1f96-48d7-aefd-328caab827d8",
+    "data": {
+      "id": "c0594a56-1f96-48d7-aefd-328caab827d8",
+      "kind": "floor.update",
+      "summary": "Change floor \"Rooftop QA\": add the name \"Azotea QA\" (es)",
+      "status": "pending",
+      "expiresAt": "2026-12-19T15:00:00.000Z"
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:11:00.000Z",
+  "ms": 0,
+  "example": true
+}

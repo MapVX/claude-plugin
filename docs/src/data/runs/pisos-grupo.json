@@ -1,0 +1,79 @@
+{
+  "id": "pisos-grupo",
+  "tool": "maps_group_get",
+  "prompt": "¿Qué pisos tiene QA Prod 26-11 y en qué idiomas?",
+  "arguments": {
+    "group": "eb6f4642-75b3-4e0b-afec-36f842fd4cd0"
+  },
+  "isError": false,
+  "text": "{\"message\":\"Maps group QA Prod 26-11 editado: 1 map, 3 floors\",\"link\":\"https://mapvx.app/maps/groups/eb6f4642-75b3-4e0b-afec-36f842fd4cd0\",\"id\":\"eb6f4642-75b3-4e0b-afec-36f842fd4cd0\",\"data\":{\"id\":\"eb6f4642-75b3-4e0b-afec-36f842fd4cd0\",\"name\":\"QA Prod 26-11 editado\",\"visibility\":\"public\",\"revision\":\"82a7252d081fa7db\",\"maps\":[{\"id\":\"90cef168-d037-42f3-9c5d-4f94a5496926\",\"name\":\"QA Prod 26-11\"}],\"floors\":[{\"id\":\"b65795d7-65a6-4144-aa68-7c2001a33aef\",\"name\":\"Lobby QA\",\"shortName\":\"G\",\"nameTranslations\":{\"es\":\"Planta baja QA\"},\"level\":1,\"index\":0,\"isDefault\":true,\"revision\":\"53f7739cb8b6e788\"},{\"id\":\"1c0aea97-ee9e-4916-ac03-c3e00a665ac9\",\"name\":\"Second QA\",\"shortName\":\"S2\",\"nameTranslations\":{\"es\":\"Segundo QA\"},\"level\":2,\"index\":1,\"isDefault\":false,\"revision\":\"1e0f1f35f93b836a\"},{\"id\":\"1979fcb0-3dd5-44c6-8e98-39249dd53148\",\"name\":\"Rooftop QA\",\"shortName\":\"R\",\"nameTranslations\":{},\"level\":3,\"index\":2,\"isDefault\":false,\"revision\":\"123f40c9b68c3ea3\"}],\"settings\":{\"defaultLanguageId\":\"en-US\",\"enabledLanguages\":[\"en-US\",\"es-CHL\"],\"welcomeText\":{\"en-US\":\"Welcome to QA Prod\"},\"revision\":\"fddc2ab562c384bb\"}}}",
+  "structuredContent": {
+    "message": "Maps group QA Prod 26-11 editado: 1 map, 3 floors",
+    "link": "https://mapvx.app/maps/groups/eb6f4642-75b3-4e0b-afec-36f842fd4cd0",
+    "id": "eb6f4642-75b3-4e0b-afec-36f842fd4cd0",
+    "data": {
+      "id": "eb6f4642-75b3-4e0b-afec-36f842fd4cd0",
+      "name": "QA Prod 26-11 editado",
+      "visibility": "public",
+      "revision": "82a7252d081fa7db",
+      "maps": [
+        {
+          "id": "90cef168-d037-42f3-9c5d-4f94a5496926",
+          "name": "QA Prod 26-11"
+        }
+      ],
+      "floors": [
+        {
+          "id": "b65795d7-65a6-4144-aa68-7c2001a33aef",
+          "name": "Lobby QA",
+          "shortName": "G",
+          "nameTranslations": {
+            "es": "Planta baja QA"
+          },
+          "level": 1,
+          "index": 0,
+          "isDefault": true,
+          "revision": "53f7739cb8b6e788"
+        },
+        {
+          "id": "1c0aea97-ee9e-4916-ac03-c3e00a665ac9",
+          "name": "Second QA",
+          "shortName": "S2",
+          "nameTranslations": {
+            "es": "Segundo QA"
+          },
+          "level": 2,
+          "index": 1,
+          "isDefault": false,
+          "revision": "1e0f1f35f93b836a"
+        },
+        {
+          "id": "1979fcb0-3dd5-44c6-8e98-39249dd53148",
+          "name": "Rooftop QA",
+          "shortName": "R",
+          "nameTranslations": {},
+          "level": 3,
+          "index": 2,
+          "isDefault": false,
+          "revision": "123f40c9b68c3ea3"
+        }
+      ],
+      "settings": {
+        "defaultLanguageId": "en-US",
+        "enabledLanguages": [
+          "en-US",
+          "es-CHL"
+        ],
+        "welcomeText": {
+          "en-US": "Welcome to QA Prod"
+        },
+        "revision": "fddc2ab562c384bb"
+      }
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:10:00.000Z",
+  "ms": 0,
+  "example": true
+}

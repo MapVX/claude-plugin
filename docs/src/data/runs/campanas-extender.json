@@ -1,0 +1,29 @@
+{
+  "id": "campanas-extender",
+  "tool": "campaign_update_request",
+  "prompt": "Extiende Temporada de verano hasta el 28 de febrero",
+  "arguments": {
+    "campaign": "6f1d2c3a-9b8e-4a7d-b2c1-0e5f4a3b2c1d",
+    "revision": "5487bb8a54da1ef9434bb33904a02b2eed1b64c28d5e036415813f63a04c003b",
+    "endDate": "2027-02-28"
+  },
+  "isError": false,
+  "text": "{\"id\":\"7ca4df25-17f3-472a-adac-ea94b78bdef6\",\"message\":\"Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).\",\"link\":\"https://mapvx.app/admin/approvals/7ca4df25-17f3-472a-adac-ea94b78bdef6\",\"data\":{\"id\":\"7ca4df25-17f3-472a-adac-ea94b78bdef6\",\"kind\":\"campaign.update\",\"summary\":\"Change the campaign \\\"Temporada de verano\\\": end date 2027-01-31 → 2027-02-28\",\"status\":\"pending\",\"expiresAt\":\"2026-12-19T15:00:00.000Z\"}}",
+  "structuredContent": {
+    "id": "7ca4df25-17f3-472a-adac-ea94b78bdef6",
+    "message": "Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).",
+    "link": "https://mapvx.app/admin/approvals/7ca4df25-17f3-472a-adac-ea94b78bdef6",
+    "data": {
+      "id": "7ca4df25-17f3-472a-adac-ea94b78bdef6",
+      "kind": "campaign.update",
+      "summary": "Change the campaign \"Temporada de verano\": end date 2027-01-31 → 2027-02-28",
+      "status": "pending",
+      "expiresAt": "2026-12-19T15:00:00.000Z"
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:20:00.000Z",
+  "ms": 0,
+  "example": true
+}

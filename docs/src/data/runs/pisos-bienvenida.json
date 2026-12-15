@@ -1,0 +1,32 @@
+{
+  "id": "pisos-bienvenida",
+  "tool": "maps_group_settings_update_request",
+  "prompt": "Sí, pide las dos cosas",
+  "arguments": {
+    "group": "eb6f4642-75b3-4e0b-afec-36f842fd4cd0",
+    "revision": "fddc2ab562c384bb",
+    "welcomeText": {
+      "en-US": "Welcome to QA Prod",
+      "es-CHL": "Bienvenido a QA Prod"
+    }
+  },
+  "isError": false,
+  "text": "{\"id\":\"0a116a8e-961c-472f-a8f2-d983685dd536\",\"message\":\"Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).\",\"link\":\"https://mapvx.app/admin/approvals/0a116a8e-961c-472f-a8f2-d983685dd536\",\"data\":{\"id\":\"0a116a8e-961c-472f-a8f2-d983685dd536\",\"kind\":\"mapsgroup.settings-update\",\"summary\":\"Change the settings of \\\"QA Prod 26-11 editado\\\": welcome text in es-CHL\",\"status\":\"pending\",\"expiresAt\":\"2026-12-19T15:00:00.000Z\"}}",
+  "structuredContent": {
+    "id": "0a116a8e-961c-472f-a8f2-d983685dd536",
+    "message": "Proposal created. Nothing has changed yet: a person must approve it in the MapVX portal (the link in the answer).",
+    "link": "https://mapvx.app/admin/approvals/0a116a8e-961c-472f-a8f2-d983685dd536",
+    "data": {
+      "id": "0a116a8e-961c-472f-a8f2-d983685dd536",
+      "kind": "mapsgroup.settings-update",
+      "summary": "Change the settings of \"QA Prod 26-11 editado\": welcome text in es-CHL",
+      "status": "pending",
+      "expiresAt": "2026-12-19T15:00:00.000Z"
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T15:11:01.000Z",
+  "ms": 0,
+  "example": true
+}

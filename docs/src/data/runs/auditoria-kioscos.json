@@ -1,0 +1,66 @@
+{
+  "id": "auditoria-kioscos",
+  "tool": "kiosk_list",
+  "prompt": "Revisa también los kioscos y las campañas del Mapa de ejemplo",
+  "arguments": {
+    "map": "-OejemploMapa00001"
+  },
+  "isError": false,
+  "text": "{\"message\":\"2 totem(s) in Mapa de ejemplo\",\"link\":\"https://mapvx.app/admin/channels/kiosks-qr\",\"data\":{\"map\":{\"id\":\"7c1d9e52-3a4b-4f60-8e27-91b5d6a3f0c8\",\"name\":\"Mapa de ejemplo\"},\"items\":[{\"id\":\"9e8d7c6b-5a49-4382-a1b0-c9d8e7f6a5b4\",\"firebaseId\":\"-OejemploTotem0001\",\"name\":\"Tótem Acceso Norte\",\"status\":\"active\",\"screenOrientation\":\"vertical\",\"mapsGroup\":{\"id\":\"0b7e4c1a-5d2f-4e83-9a16-3c8f7d20b541\",\"name\":\"Mapa de ejemplo\"},\"floor\":{\"id\":\"-OejemploPiso00001\",\"name\":\"Piso 1\",\"level\":1},\"tags\":[]},{\"id\":\"2d4f6a8c-1b3e-4c57-9d70-e2f4a6b8c0d1\",\"firebaseId\":\"-OejemploTotem0002\",\"name\":\"Tótem Acceso Sur\",\"status\":\"inactive\",\"screenOrientation\":\"vertical\",\"mapsGroup\":{\"id\":\"0b7e4c1a-5d2f-4e83-9a16-3c8f7d20b541\",\"name\":\"Mapa de ejemplo\"},\"floor\":{\"id\":\"-OejemploPiso00001\",\"name\":\"Piso 1\",\"level\":1},\"tags\":[]}],\"total\":2,\"limit\":50,\"offset\":0,\"hasMore\":false,\"nextOffset\":null}}",
+  "structuredContent": {
+    "message": "2 totem(s) in Mapa de ejemplo",
+    "link": "https://mapvx.app/admin/channels/kiosks-qr",
+    "data": {
+      "map": {
+        "id": "7c1d9e52-3a4b-4f60-8e27-91b5d6a3f0c8",
+        "name": "Mapa de ejemplo"
+      },
+      "items": [
+        {
+          "id": "9e8d7c6b-5a49-4382-a1b0-c9d8e7f6a5b4",
+          "firebaseId": "-OejemploTotem0001",
+          "name": "Tótem Acceso Norte",
+          "status": "active",
+          "screenOrientation": "vertical",
+          "mapsGroup": {
+            "id": "0b7e4c1a-5d2f-4e83-9a16-3c8f7d20b541",
+            "name": "Mapa de ejemplo"
+          },
+          "floor": {
+            "id": "-OejemploPiso00001",
+            "name": "Piso 1",
+            "level": 1
+          },
+          "tags": []
+        },
+        {
+          "id": "2d4f6a8c-1b3e-4c57-9d70-e2f4a6b8c0d1",
+          "firebaseId": "-OejemploTotem0002",
+          "name": "Tótem Acceso Sur",
+          "status": "inactive",
+          "screenOrientation": "vertical",
+          "mapsGroup": {
+            "id": "0b7e4c1a-5d2f-4e83-9a16-3c8f7d20b541",
+            "name": "Mapa de ejemplo"
+          },
+          "floor": {
+            "id": "-OejemploPiso00001",
+            "name": "Piso 1",
+            "level": 1
+          },
+          "tags": []
+        }
+      ],
+      "total": 2,
+      "limit": 50,
+      "offset": 0,
+      "hasMore": false,
+      "nextOffset": null
+    }
+  },
+  "images": 0,
+  "widget": false,
+  "calledAt": "2026-12-12T23:40:00.000Z",
+  "ms": 0,
+  "example": true
+}
