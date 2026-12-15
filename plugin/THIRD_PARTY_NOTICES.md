@@ -11,11 +11,11 @@ The plugin ships these packages, bundled into `plugin/dist` and `plugin/viewer/v
 | @deck.gl/layers | 9.4.2 | MIT |
 | @deck.gl/mapbox | 9.4.2 | MIT |
 | @deck.gl/mesh-layers | 9.4.2 | MIT |
-| @firebase/app | 0.15.1 | Apache-2.0 |
-| @firebase/auth | 1.13.3 | Apache-2.0 |
-| @firebase/component | 0.7.3 | Apache-2.0 |
-| @firebase/logger | 0.5.1 | Apache-2.0 |
-| @firebase/util | 1.15.1 | Apache-2.0 |
+| @firebase/app | 0.16.8 | Apache-2.0 |
+| @firebase/auth | 1.13.13 | Apache-2.0 |
+| @firebase/component | 0.7.6 | Apache-2.0 |
+| @firebase/logger | 0.5.2 | Apache-2.0 |
+| @firebase/util | 1.15.4 | Apache-2.0 |
 | @fontsource-variable/cabin | 5.3.0 | OFL-1.1 |
 | @fontsource-variable/open-sans | 5.3.0 | OFL-1.1 |
 | @fortawesome/free-regular-svg-icons | 7.3.1 | (CC-BY-4.0 AND MIT) |
@@ -86,7 +86,7 @@ The plugin ships these packages, bundled into `plugin/dist` and `plugin/viewer/v
 | eventsource-parser | 3.1.1 | MIT |
 | fast-xml-builder | 1.3.2 | MIT |
 | fast-xml-parser | 5.12.1 | MIT |
-| firebase | 12.16.0 | Apache-2.0 |
+| firebase | 13.5.1 | Apache-2.0 |
 | flatbuffers | 25.9.23 | Apache-2.0 |
 | h3-js | 4.5.0 | Apache-2.0 |
 | idb | 7.1.1 | ISC |
@@ -137,7 +137,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### @firebase/app@0.15.1, @firebase/auth@1.13.3, @firebase/component@0.7.3, @firebase/logger@0.5.1, @firebase/util@1.15.1, firebase@12.16.0
+### @firebase/app@0.16.8, @firebase/auth@1.13.13, @firebase/component@0.7.6, @firebase/logger@0.5.2, @firebase/util@1.15.4, firebase@13.5.1
 
 ```text
 No license file in the package; it declares Apache-2.0.
