@@ -15,9 +15,8 @@ claude plugin install mapvx@mapvx
 ```
 
 Or inside Claude Code: `/plugin marketplace add MapVX/claude-plugin`, then
-`/plugin install mapvx@mapvx`. Start a new session, then ask for a map or run `/mapvx`. The options
-(environment, language, viewer port) are all optional: set them with
-`/plugin configure mapvx@mapvx`.
+`/plugin install mapvx@mapvx`. Start a new session, then ask for a map or run `/mapvx`. There is
+nothing to configure: the viewer uses MapVX production.
 
 To update:
 
@@ -197,13 +196,20 @@ selected place is marked with a pin only.
 claude --plugin-dir /path/to/claude-plugin/plugin
 ```
 
-Then run `/mapvx` (the options of `/plugin configure` are optional).
+Then run `/mapvx`. The viewer uses production, Spanish and port 47821. To develop against something
+else, set these variables in the shell that starts Claude Code, or under `env` in its
+`settings.json`:
 
-| Option        | What it is                   | Default      |
-| ------------- | ---------------------------- | ------------ |
-| `environment` | `production` or `staging`    | `production` |
-| `lang`        | Language of names and labels | `es`         |
-| `port`        | Local port of the viewer     | `47821`      |
+| Variable            | What it is                   | Default      |
+| ------------------- | ---------------------------- | ------------ |
+| `MAPVX_ENVIRONMENT` | `production` or `staging`    | `production` |
+| `MAPVX_LANG`        | Language of names and labels | `es`         |
+| `MAPVX_VIEWER_PORT` | Local port of the viewer     | `47821`      |
+
+They are not plugin options (`userConfig`) on purpose: in a cloud chat linked to a computer, the
+Claude desktop app does not start a server whose `command`, `args` or `env` reference
+`${user_config.*}` (it reports `user_config_unsupported`), even when every option has a default.
+Those chats always use the defaults.
 
 ## How it works
 
@@ -227,12 +233,12 @@ Claude Code ── stdio ──▶ dist/server.mjs  (MCP server: viewer_open)
 ## Signing in
 
 The viewer shows the maps of your own clients, signed in with your MapVX portal account (Google or
-email and password, the same Firebase project as the portal of the chosen `environment`). There is
-no api key: since 0.6.0 (`@mapvx/web-js` 4.10.0) routes go out with the same sign-in.
+email and password, the same Firebase project as the portal of the chosen environment). There is no
+api key: since 0.6.0 (`@mapvx/web-js` 4.10.0) routes go out with the same sign-in.
 
 - Signing in happens in the page (`plugin/viewer/auth.js`, Firebase Auth vendored in
   `plugin/viewer/vendor/firebase/`). Firebase keeps the session in the browser's storage for the
-  viewer's origin, so changing `port` means signing in again.
+  viewer's origin, so changing the port means signing in again.
 - The client button in the header searches the person's clients. For MapVX staff (a "MapVX Admin" or
   "MapVX View" role, the portal's own test) it also searches every client, through the portal's
   `GET /clients`, to show one they are not a member of. The choice is remembered per environment.

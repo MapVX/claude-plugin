@@ -3,7 +3,7 @@ title: Instalar en la consola
 description: Instala el plugin de MapVX en Claude Code desde la terminal, con el marketplace de MapVX, y configúralo.
 ---
 
-import { Aside, CardGrid, LinkCard, Steps, Tabs, TabItem } from "@astrojs/starlight/components"
+import { Aside, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
 import Terminal from "../../../components/Terminal.astro"
 
 El plugin se instala desde el marketplace de MapVX, que vive en el repositorio
@@ -52,10 +52,7 @@ MapVX** para [iniciar sesión en el viewer](/get-started/sign-in/).
 
 Así se ve en una configuración de Claude Code recién creada (capturado con Claude Code 2.1.332):
 
-<Terminal log="instalacion-consola" only={[1, 2, 4]} title="Instalación desde cero" />
-
-Las tres opciones que aparecen como *not yet set* son opcionales y ya tienen un valor por defecto:
-producción, español y el puerto 47821.
+<Terminal log="instalacion-consola" only={[1, 2]} title="Instalación desde cero" />
 
 ## Desde una sesión abierta
 
@@ -71,34 +68,8 @@ pestañas *Discover*, *Installed*, *Marketplaces* y *Errors*.
 
 ## Configurar
 
-El plugin tiene tres opciones: el **ambiente** de MapVX (producción o staging), el **idioma** de los
-nombres de lugares y etiquetas del mapa, y el **puerto** del viewer. Las tres son opcionales, y los
-cambios se aplican en la siguiente sesión. El detalle de cada una está en
-[Configuración](/reference/configuration/).
-
-<Tabs>
-  <TabItem label="Ver la configuración">
-    Desde la terminal, este comando muestra las opciones y si están fijadas:
-
-    ```bash
-    claude plugin configure mapvx@mapvx
-    ```
-  </TabItem>
-  <TabItem label="Cambiarla">
-    En una sesión de Claude Code, abre el formulario de opciones con:
-
-    ```text
-    /plugin configure mapvx@mapvx
-    ```
-
-    También está en `/plugin` → *Installed* → `mapvx` → *Configure options*.
-  </TabItem>
-</Tabs>
-
-<Aside type="tip" title="Deja el puerto fijo">
-  El navegador guarda la sesión del viewer por dirección. Si el puerto cambia, la dirección cambia,
-  y tienes que volver a iniciar sesión.
-</Aside>
+No hay nada que configurar: el viewer usa MapVX en producción, en español y en el puerto 47821. Si
+necesitas otro idioma u otro puerto, mira [Configuración](/reference/configuration/).
 
 ## Actualizar
 

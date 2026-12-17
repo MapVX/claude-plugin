@@ -16,17 +16,12 @@
     },
     {
       "command": "claude plugin install mapvx@mapvx",
-      "output": "Installing plugin \"mapvx@mapvx\"...✔ Successfully installed plugin: mapvx@mapvx (scope: user)\n3 userConfig options not yet set — run /plugin configure mapvx@mapvx in Claude Code, or pass --config KEY=VALUE.\n",
+      "output": "Installing plugin \"mapvx@mapvx\"...✔ Successfully installed plugin: mapvx@mapvx (scope: user)\n",
       "exitCode": 0
     },
     {
       "command": "claude plugin list",
       "output": "Installed plugins:\n\n  ❯ mapvx@mapvx\n    Version: 0.11.0\n    Scope: user\n    Status: ✔ enabled\n\nBuilt-in plugins:\n\n  ❯ cc-plugin-agents-md@builtin\n    Status: ✔ enabled\n\n  ❯ cc-plugin-plugin-authoring@builtin\n    Status: ✔ enabled\n\n  ❯ cc-plugin-privacy@builtin\n    Status: ✔ enabled\n\n  ❯ cc-plugin-telemetry@builtin\n    Status: ✔ enabled\n\n",
-      "exitCode": 0
-    },
-    {
-      "command": "claude plugin configure mapvx@mapvx",
-      "output": "Options for mapvx (mapvx@mapvx):\n  ❯ environment — Environment (optional, not set)\n  ❯ lang — Language (optional, not set)\n  ❯ port — Viewer port (optional, not set)\n\nSet values with /plugin configure <plugin> in Claude Code, or pipe a JSON object to `claude plugin configure <plugin> --values-stdin`.\n",
       "exitCode": 0
     }
   ]

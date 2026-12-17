@@ -3,7 +3,7 @@ title: Install in the console
 description: Install the MapVX plugin in Claude Code from the terminal, with the MapVX marketplace, and configure it.
 ---
 
-import { Aside, CardGrid, LinkCard, Steps, Tabs, TabItem } from "@astrojs/starlight/components"
+import { Aside, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components"
 import Terminal from "../../../../components/Terminal.astro"
 
 The plugin is installed from the MapVX marketplace, which lives in the
@@ -52,10 +52,7 @@ account** to [sign in to the viewer](/en/get-started/sign-in/).
 
 This is what it looks like in a freshly created Claude Code configuration (captured with Claude Code 2.1.332):
 
-<Terminal log="instalacion-consola" only={[1, 2, 4]} title="Installing from scratch" />
-
-The three options shown as *not yet set* are optional and already have a default value:
-production, Spanish and port 47821.
+<Terminal log="instalacion-consola" only={[1, 2]} title="Installing from scratch" />
 
 ## From an open session
 
@@ -71,34 +68,8 @@ you, this project or this directory). `/plugin` with no arguments opens the same
 
 ## Configure
 
-The plugin has three options: the MapVX **environment** (production or staging), the **language** of
-place names and map labels, and the viewer's **port**. All three are optional, and
-changes apply in the next session. Each one is described in
-[Configuration](/en/reference/configuration/).
-
-<Tabs>
-  <TabItem label="View the configuration">
-    From the terminal, this command shows the options and whether they are set:
-
-    ```bash
-    claude plugin configure mapvx@mapvx
-    ```
-  </TabItem>
-  <TabItem label="Change it">
-    In a Claude Code session, open the options form with:
-
-    ```text
-    /plugin configure mapvx@mapvx
-    ```
-
-    It is also in `/plugin` → *Installed* → `mapvx` → *Configure options*.
-  </TabItem>
-</Tabs>
-
-<Aside type="tip" title="Keep the port fixed">
-  The browser saves the viewer session per address. If the port changes, the address changes,
-  and you have to sign in again.
-</Aside>
+There is nothing to configure: the viewer uses MapVX production, in Spanish and on port 47821. If you
+need another language or port, see [Configuration](/en/reference/configuration/).
 
 ## Update
 
