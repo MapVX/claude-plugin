@@ -50,7 +50,6 @@ export interface PluginReference {
   readonly manifest: {
     readonly name: string
     readonly description: string
-    readonly userConfig: Record<string, Record<string, unknown>>
     readonly mcpServers: Record<string, Record<string, unknown>>
   }
 }
@@ -171,7 +170,6 @@ export const readReference = async (): Promise<PluginReference> => {
     manifest: {
       name: manifest.name,
       description: manifest.description,
-      userConfig: manifest.userConfig,
       mcpServers: manifest.mcpServers,
     },
   }

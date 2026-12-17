@@ -20,8 +20,9 @@ export const API_URLS: Readonly<Record<Environment, string | undefined>> = {
 }
 
 /**
- * A plugin option the person left unset reaches the process either empty or as
- * the unsubstituted `${user_config.x}` template. Both mean "not set".
+ * The `MAPVX_*` variables are optional and the plugin's manifest does not declare them: the Claude
+ * desktop app refuses to start a server whose manifest needs plugin settings. Empty, or an
+ * unsubstituted `${...}` template, means "not set".
  */
 const optionValue = (value: string | undefined): string => {
   const trimmed = (value ?? "").trim()
