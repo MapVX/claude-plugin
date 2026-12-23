@@ -9,77 +9,79 @@ interface Props {
 }
 const { lang } = Astro.props
 const en = lang === "en"
-const options = Object.entries(reference.manifest.userConfig as Record<string, Record<string, unknown>>)
 const servers = Object.entries(reference.manifest.mcpServers)
-const optionNotes: Record<string, { es: string; en: string }> = {
-  environment: {
-    es: "El ambiente de MapVX con el que habla el viewer. El conector usa siempre producción.",
-    en: "The MapVX environment the viewer talks to. The connector always uses production.",
-  },
-  lang: {
+const variables = [
+  {
+    name: "MAPVX_LANG",
+    value: "es",
     es: "El idioma de los nombres de lugares y las etiquetas del mapa (por ejemplo es, en, pt).",
     en: "The language of place names and map labels (for example es, en, pt).",
   },
-  port: {
-    es: "El puerto local del viewer. Déjalo fijo para que el navegador recuerde tu sesión.",
-    en: "The viewer's local port. Keep it fixed so the browser remembers your session.",
+  {
+    name: "MAPVX_VIEWER_PORT",
+    value: "47821",
+    es: "El puerto local del viewer, entre 1024 y 65535.",
+    en: "The viewer's local port, between 1024 and 65535.",
   },
-}
+]
+const example = JSON.stringify({ env: { MAPVX_LANG: "en" } }, null, 2)
 ---
 
 <StarlightPage
   frontmatter={{
     title: en ? "Configuration" : "Configuración",
     description: en
-      ? "The plugin's options and the MCP servers it brings, read from its manifest."
-      : "Las opciones del plugin y los servidores MCP que trae, leídos de su manifest.",
+      ? "The viewer's defaults, how to change them, and the MCP servers the plugin brings."
+      : "Los valores por defecto del viewer, cómo cambiarlos y los servidores MCP que trae el plugin.",
   }}
 >
   {
     en ? (
       <p>
-        Read from <code>plugin/.claude-plugin/plugin.json</code>, version <strong>{reference.version}</strong>. Every
-        option is optional. Change them with <code>/plugin configure mapvx@mapvx</code> in a session, or in
-        <code>/plugin</code> → <em>Installed</em> → <code>mapvx</code> → <em>Configure options</em>. They apply in the
-        next session.
+        There is nothing to configure: the viewer uses MapVX production, in Spanish and on port 47821.
       </p>
     ) : (
       <p>
-        Leído de <code>plugin/.claude-plugin/plugin.json</code>, versión <strong>{reference.version}</strong>. Todas las
-        opciones son opcionales. Se cambian con <code>/plugin configure mapvx@mapvx</code> en una sesión, o en
-        <code>/plugin</code> → <em>Installed</em> → <code>mapvx</code> → <em>Configure options</em>. Se aplican en la
-        siguiente sesión.
+        No hay nada que configurar: el viewer usa MapVX en producción, en español y en el puerto 47821.
       </p>
     )
   }
-  <h2 id={en ? "options" : "opciones"}>{en ? "Options" : "Opciones"}</h2>
+  <h2 id={en ? "options" : "opciones"}>{en ? "Change the language or the port" : "Cambiar el idioma o el puerto"}</h2>
+  {
+    en ? (
+      <p>
+        In a Claude Code session on your machine, set these variables under <code>env</code> in{" "}
+        <code>~/.claude/settings.json</code>. They apply in the next session. A cloud chat linked to your computer
+        always uses the defaults.
+      </p>
+    ) : (
+      <p>
+        En una sesión de Claude Code en tu máquina, define estas variables en <code>env</code>, dentro de{" "}
+        <code>~/.claude/settings.json</code>. Se aplican en la siguiente sesión. Un chat en la nube enlazado a tu
+        computador usa siempre los valores por defecto.
+      </p>
+    )
+  }
+  <Code code={example} lang="json" title="~/.claude/settings.json" />
   <table>
     <thead>
       <tr>
-        <th>{en ? "Option" : "Opción"}</th>
-        <th>{en ? "Values" : "Valores"}</th>
+        <th>Variable</th>
         <th>{en ? "Default" : "Por defecto"}</th>
         <th>{en ? "What it is" : "Qué es"}</th>
       </tr>
     </thead>
     <tbody>
       {
-        options.map(([key, option]) => (
+        variables.map((variable) => (
           <tr>
             <td>
-              <code>{key}</code>
+              <code>{variable.name}</code>
             </td>
             <td>
-              {Array.isArray(option.options)
-                ? (option.options as string[]).map((value) => <code>{value}</code>)
-                : option.type === "number"
-                  ? `${option.min}–${option.max}`
-                  : String(option.type)}
+              <code>{variable.value}</code>
             </td>
-            <td>
-              <code>{String(option.default)}</code>
-            </td>
-            <td>{optionNotes[key]?.[lang] ?? String(option.description)}</td>
+            <td>{variable[lang]}</td>
           </tr>
         ))
       }
