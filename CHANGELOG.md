@@ -2,6 +2,12 @@
 
 Every version of the `mapvx` plugin. semantic-release writes each new section from the commits on `main`; the sections up to 0.7.0 were written by hand.
 
+## [0.15.1](https://github.com/MapVX/claude-plugin/compare/v0.15.0...v0.15.1) (2026-12-23)
+
+### Bug Fixes
+
+* **viewer:** read the portal routes from the portal's host ([#7](https://github.com/MapVX/claude-plugin/issues/7)) ([a6c5f0e](https://github.com/MapVX/claude-plugin/commit/a6c5f0ef4343e28a089f836b46f0b52521f0ded1))
+
 ## [0.15.0](https://github.com/MapVX/claude-plugin/compare/v0.14.1...v0.15.0) (2026-12-15)
 
 ### Features
