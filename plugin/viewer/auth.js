@@ -821,6 +821,8 @@
       prefetchAvailablePlaces: false,
       authToken: initialToken,
       ...(session.apiUrl ? { apiUrl: session.apiUrl } : {}),
+      // The portal's host serves `/api/portal/*`. Without it the SDK sends those requests to `apiUrl`.
+      portalApiUrl: new URL(session.signIn.portalApiUrl).origin,
     })
     let token = initialToken
     // Firebase refreshes the token before it expires. `setAuthToken` renews the SDK and every
